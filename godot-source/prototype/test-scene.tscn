@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dk0jddso52a2q"]
+
+[ext_resource type="Script" uid="uid://immxh3xbwmix" path="res://prototype/test_launch.gd" id="1_32jku"]
+[ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://prototype/planet.tscn" id="1_ly5ar"]
+[ext_resource type="PackedScene" uid="uid://cppcny6hdch23" path="res://prototype/missile.tscn" id="2_r5vl6"]
+
+[node name="TestScene" type="Node2D" unique_id=997773951 node_paths=PackedStringArray("planet")]
+script = ExtResource("1_32jku")
+planet = NodePath("Planet")
+missile = ExtResource("2_r5vl6")
+
+[node name="Planet" parent="." unique_id=1896542680 instance=ExtResource("1_ly5ar")]
+position = Vector2(569, 330)
