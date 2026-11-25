@@ -1,5 +1,4 @@
-class_name Projectile
-extends Node2D
+class_name Projectile extends Node2D
 
 
 @export var speed: float = 10.0

@@ -1,13 +1,25 @@
 [gd_scene format=3 uid="uid://dk0jddso52a2q"]
 
-[ext_resource type="Script" uid="uid://immxh3xbwmix" path="res://prototype/test_launch.gd" id="1_32jku"]
-[ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://prototype/planet.tscn" id="1_ly5ar"]
-[ext_resource type="PackedScene" uid="uid://cppcny6hdch23" path="res://prototype/missile.tscn" id="2_r5vl6"]
+[ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://prototype/prefabs/planet.tscn" id="2_32jku"]
+[ext_resource type="PackedScene" uid="uid://c4eex0xmmlv5b" path="res://prototype/prefabs/player_controller.tscn" id="3_p0hpv"]
+[ext_resource type="PackedScene" uid="uid://drto3obo8rbue" path="res://prototype/prefabs/platform.tscn" id="4_p0hpv"]
 
-[node name="TestScene" type="Node2D" unique_id=997773951 node_paths=PackedStringArray("planet")]
-script = ExtResource("1_32jku")
-planet = NodePath("Planet")
-missile = ExtResource("2_r5vl6")
+[node name="TestScene" type="Node2D" unique_id=997773951]
 
-[node name="Planet" parent="." unique_id=1896542680 instance=ExtResource("1_ly5ar")]
-position = Vector2(569, 330)
+[node name="Planet" parent="." unique_id=1896542680 instance=ExtResource("2_32jku")]
+position = Vector2(707, 487)
+
+[node name="PlayerController" parent="." unique_id=617025088 node_paths=PackedStringArray("planet") instance=ExtResource("3_p0hpv")]
+placementRadius = 350
+planet = NodePath("../Planet")
+
+[node name="Platform" parent="." unique_id=1691118732 node_paths=PackedStringArray("planet") instance=ExtResource("4_p0hpv")]
+position = Vector2(454, 448)
+hp = 15.0
+planet = NodePath("../Planet")
+
+[node name="Platform2" parent="." unique_id=1090346028 node_paths=PackedStringArray("planet") instance=ExtResource("4_p0hpv")]
+position = Vector2(908, 896)
+initial_rotation = 2.094
+hp = 15.0
+planet = NodePath("../Planet")
