@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cppcny6hdch23"]
 
-[ext_resource type="Script" uid="uid://dowqwi0qk0x3p" path="res://prototype/projectile.gd" id="1_3djiy"]
-[ext_resource type="Texture2D" uid="uid://c4t0bec3sf01r" path="res://sprites/missile.png" id="2_3dsma"]
+[ext_resource type="Script" uid="uid://dowqwi0qk0x3p" path="res://scripts/projectile.gd" id="1_pvpod"]
+[ext_resource type="Texture2D" uid="uid://c4t0bec3sf01r" path="res://sprites/missile.png" id="2_leqbe"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_32jku"]
 radius = 8.0
@@ -10,12 +10,12 @@ radius = 8.0
 animations = []
 
 [node name="Missile" type="Node2D" unique_id=1522517304]
-script = ExtResource("1_3djiy")
+script = ExtResource("1_pvpod")
 speed = 400.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2142995952]
 position = Vector2(-1, -1)
-texture = ExtResource("2_3dsma")
+texture = ExtResource("2_leqbe")
 
 [node name="Collider" type="Area2D" parent="." unique_id=2020688258]
 position = Vector2(1, 0)

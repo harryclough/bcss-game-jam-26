@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://di3dbohdudct"]
 
-[ext_resource type="PackedScene" uid="uid://c4eex0xmmlv5b" path="res://prototype/prefabs/player_controller.tscn" id="1_cfuf3"]
-[ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://prototype/prefabs/planet.tscn" id="2_yd2nf"]
+[ext_resource type="PackedScene" uid="uid://c4eex0xmmlv5b" path="res://scenes/units/test/player_controller.tscn" id="1_cfuf3"]
+[ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://scenes/units/test/planet.tscn" id="2_yd2nf"]
 [ext_resource type="PackedScene" uid="uid://dukixkyce1m22" path="res://scripts/units/unit.tscn" id="3_7q5g5"]
 [ext_resource type="Script" uid="uid://dhvdtwgs7pu8n" path="res://scripts/units/unit_setup.gd" id="3_ilbyo"]
 [ext_resource type="PackedScene" uid="uid://do0obbx7gffld" path="res://scenes/units/test/test_body.tscn" id="4_7q5g5"]
