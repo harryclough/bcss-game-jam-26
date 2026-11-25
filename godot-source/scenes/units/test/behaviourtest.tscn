@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://di3dbohdudct"]
+
+[ext_resource type="PackedScene" uid="uid://c4eex0xmmlv5b" path="res://scenes/units/test/player_controller.tscn" id="1_cfuf3"]
+[ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://scenes/units/test/planet.tscn" id="2_yd2nf"]
+[ext_resource type="PackedScene" uid="uid://dukixkyce1m22" path="res://scripts/units/unit.tscn" id="3_7q5g5"]
+[ext_resource type="Script" uid="uid://dhvdtwgs7pu8n" path="res://scripts/units/unit_setup.gd" id="3_ilbyo"]
+[ext_resource type="PackedScene" uid="uid://do0obbx7gffld" path="res://scenes/units/test/test_body.tscn" id="4_7q5g5"]
+[ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://scripts/units/unit_data.gd" id="5_vntwd"]
+[ext_resource type="Script" uid="uid://bq651dodkekh3" path="res://scripts/units/behaviour/movement_orbit.gd" id="6_ilbyo"]
+[ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://scripts/units/behaviour/targeting_behaviour.gd" id="6_ojh4g"]
+
+[sub_resource type="Resource" id="Resource_atx7i"]
+script = ExtResource("6_ilbyo")
+orbit_radians = 3.142
+speed = 90.0
+metadata/_custom_type_script = "uid://bq651dodkekh3"
+
+[sub_resource type="Resource" id="Resource_ilbyo"]
+script = ExtResource("6_ojh4g")
+metadata/_custom_type_script = "uid://cd4nv02oprh8k"
+
+[sub_resource type="Resource" id="Resource_g8wk7"]
+script = ExtResource("5_vntwd")
+movement = SubResource("Resource_atx7i")
+targeting = SubResource("Resource_ilbyo")
+body_scene = ExtResource("4_7q5g5")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
+
+[sub_resource type="Resource" id="Resource_lvhqw"]
+script = ExtResource("6_ilbyo")
+orbit_radius = 300.0
+metadata/_custom_type_script = "uid://bq651dodkekh3"
+
+[sub_resource type="PackedScene" id="PackedScene_h74xq"]
+
+[sub_resource type="Resource" id="Resource_wncnf"]
+script = ExtResource("6_ojh4g")
+metadata/_custom_type_script = "uid://cd4nv02oprh8k"
+
+[sub_resource type="Resource" id="Resource_572si"]
+script = ExtResource("5_vntwd")
+movement = SubResource("Resource_lvhqw")
+targeting = SubResource("Resource_wncnf")
+projectile = SubResource("PackedScene_h74xq")
+body_scene = ExtResource("4_7q5g5")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
+
+[node name="Behaviourtest" type="Node2D" unique_id=861339771]
+
+[node name="PlayerController" parent="." unique_id=617025088 node_paths=PackedStringArray("planet") instance=ExtResource("1_cfuf3")]
+planet = NodePath("../Planet")
+
+[node name="Planet" parent="." unique_id=1896542680 instance=ExtResource("2_yd2nf")]
+position = Vector2(570, 279)
+
+[node name="Units" type="Node" parent="." unique_id=1672112253 node_paths=PackedStringArray("planet")]
+script = ExtResource("3_ilbyo")
+planet = NodePath("../Planet")
+
+[node name="Unit" parent="Units" unique_id=1781613033 instance=ExtResource("3_7q5g5")]
+position = Vector2(688, 227)
+stats = SubResource("Resource_g8wk7")
+
+[node name="Unit2" parent="Units" unique_id=1347098267 instance=ExtResource("3_7q5g5")]
+position = Vector2(510, 452)
+stats = SubResource("Resource_572si")

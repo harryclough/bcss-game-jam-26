@@ -11,7 +11,6 @@ func _ready():
 
 func take_damage(damage: float, damage_type: Hurtbox.DamageType):
 	hp = hp - damage
-	print("Ouchies -", damage, " hp: ", hp)
 	if hp <= 0:
 		print("I dieded :(")
 		queue_free()
