@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dibv6e5i4c28h"]
 
-[ext_resource type="Script" uid="uid://ceyhcfxfxb6v8" path="res://entities/objectives/planet.gd" id="1_p2qn2"]
+[ext_resource type="Script" uid="uid://ceyhcfxfxb6v8" path="res://units/objectives/planet.gd" id="1_p2qn2"]
 [ext_resource type="Texture2D" uid="uid://ckocghdvhsn1i" path="res://sprites/palnet green.png" id="2_p2qn2"]
-[ext_resource type="Script" uid="uid://c335fh5n1hlqa" path="res://entities/units/core/hurtbox.gd" id="3_f2p36"]
+[ext_resource type="Script" uid="uid://c335fh5n1hlqa" path="res://units/core/hurtbox.gd" id="3_f2p36"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p0hpv"]
 radius = 81.3019

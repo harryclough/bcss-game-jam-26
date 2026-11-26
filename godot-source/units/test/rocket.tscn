@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cppcny6hdch23"]
 
-[ext_resource type="Script" uid="uid://dowqwi0qk0x3p" path="res://entities/projectiles/projectile.gd" id="1_pvpod"]
+[ext_resource type="Script" uid="uid://cplapse7lap85" path="res://units/weapons/projectiles/rocket_projectile.gd" id="1_slnp2"]
 [ext_resource type="Texture2D" uid="uid://c4t0bec3sf01r" path="res://sprites/missile.png" id="2_leqbe"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_32jku"]
@@ -9,9 +9,9 @@ radius = 8.0
 [sub_resource type="SpriteFrames" id="SpriteFrames_fixlt"]
 animations = []
 
-[node name="Missile" type="Node2D" unique_id=1522517304]
-script = ExtResource("1_pvpod")
-speed = 400.0
+[node name="Rocket" type="Node2D" unique_id=1522517304]
+script = ExtResource("1_slnp2")
+speed = 250.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2142995952]
 position = Vector2(-1, -1)

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://1hfdd3q64o7p"]
+
+[ext_resource type="Script" uid="uid://d2dxuvc5mru5" path="res://units/weapons/projectiles/homing_projectile.gd" id="1_fh47p"]
+[ext_resource type="Texture2D" uid="uid://c4t0bec3sf01r" path="res://sprites/missile.png" id="2_k67eg"]
+
+[node name="TestMissile" type="Node2D" unique_id=752627334]
+script = ExtResource("1_fh47p")
+speed = 150.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1638069047]
+texture = ExtResource("2_k67eg")

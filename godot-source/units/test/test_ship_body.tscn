@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ok4v4k366arn"]
 
-[ext_resource type="PackedScene" uid="uid://dvaqrrylsh7nl" path="res://entities/units/core/unit_body.tscn" id="1_ajftr"]
+[ext_resource type="PackedScene" uid="uid://dvaqrrylsh7nl" path="res://units/core/unit_body.tscn" id="1_ajftr"]
 [ext_resource type="Texture2D" uid="uid://bqqij6yaoviq3" path="res://sprites/attacker - fighter - laser-firing-Sheet.png" id="2_e1evw"]
 [ext_resource type="Texture2D" uid="uid://bn3qo0l7naq6l" path="res://sprites/attacker - fighter - laser-idealSheet.png" id="3_8ccpc"]
 

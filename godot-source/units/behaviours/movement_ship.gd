@@ -11,7 +11,7 @@ func move(delta: float):
 	unit.body.rotation += PI/2
 	
 	var target_dist = unit.position.distance_to(target.position)
-	var desired_range = DESIRED_RANGE * unit.stats.attack_range
+	var desired_range = DESIRED_RANGE * unit.weapon.range
 	if target_dist >= desired_range:
 		var effective_speed = min(speed * delta, target_dist - desired_range)
 		unit.position += effective_speed * unit.position.direction_to(target.position)

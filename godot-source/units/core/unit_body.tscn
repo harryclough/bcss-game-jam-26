@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dvaqrrylsh7nl"]
 
-[ext_resource type="Script" uid="uid://cc8cn884d11tb" path="res://entities/units/core/unit_body.gd" id="1_v6bls"]
-[ext_resource type="Script" uid="uid://c335fh5n1hlqa" path="res://entities/units/core/hurtbox.gd" id="2_1jrfk"]
+[ext_resource type="Script" uid="uid://cc8cn884d11tb" path="res://units/core/unit_body.gd" id="1_v6bls"]
+[ext_resource type="Script" uid="uid://c335fh5n1hlqa" path="res://units/core/hurtbox.gd" id="2_1jrfk"]
 
 [node name="UnitBody" type="Node2D" unique_id=506580141]
 script = ExtResource("1_v6bls")

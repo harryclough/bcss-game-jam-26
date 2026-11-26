@@ -7,7 +7,9 @@ extends Node2D
 
 @export var planet: Node2D
 
+@export var player_team: TeamData
 @export var missile: PackedScene
+@export var payload: Payload
 @export var ship: PackedScene
 
 func _ready():
@@ -32,4 +34,4 @@ func fire():
 func spawn_missile(pos: Vector2, rot: float):
 	var new_missile: Projectile = missile.instantiate()
 	add_child(new_missile)
-	new_missile.init(pos, rot + PI / 2) # Texture faces upwards
+	new_missile.setup(pos, rot + PI / 2, payload, player_team)

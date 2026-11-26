@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="TeamData" format=3 uid="uid://dumopijeb842s"]
 
-[ext_resource type="Script" uid="uid://cldnnjiwbbjb1" path="res://systems/teams/team_data.gd" id="1_htvi3"]
+[ext_resource type="Script" uid="uid://cldnnjiwbbjb1" path="res://units/teams/team_data.gd" id="1_htvi3"]
 
 [resource]
 script = ExtResource("1_htvi3")
