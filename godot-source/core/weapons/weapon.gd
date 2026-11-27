@@ -2,7 +2,6 @@ class_name Weapon extends Resource
 
 @export var range := 50.0
 @export var base_cooldown := 2.0
-@export var payload: Payload
 
 var cooldown: float
 var unit: Unit
@@ -31,4 +30,4 @@ func fire():
 		_fire()
 
 func _fire(): # Override in subclasses
-	payload.apply(unit.target)
+	push_error("Abstract method called")

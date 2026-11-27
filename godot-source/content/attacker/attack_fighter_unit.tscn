@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dwqt8l2hrug61"]
+
+[ext_resource type="PackedScene" uid="uid://dukixkyce1m22" path="res://core/units/unit.tscn" id="1_fxphu"]
+
+[node name="Unit" unique_id=1781613033 instance=ExtResource("1_fxphu")]

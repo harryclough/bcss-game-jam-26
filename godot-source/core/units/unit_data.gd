@@ -15,6 +15,6 @@ func spawn(planet: Planet, units_root: Node, position: Vector2, rotation: float)
 	if unit == null:
 		push_error("Unit scene is not an instance of a unit.")
 	unit.position = position
-	unit.rotation = rotation
 	unit.setup(self, planet, units_root)
+	unit.body.rotation = rotation
 	units_root.add_child(unit)

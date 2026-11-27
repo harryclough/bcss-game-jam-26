@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cjf2kg5ewaxvf"]
+
+[ext_resource type="Texture2D" uid="uid://dhvevoa367dvo" path="res://ui/elements/white-circle-arrow.png" id="1_ufjfa"]
+[ext_resource type="Script" uid="uid://drjf3e1akcga" path="res://systems/placer/player_placer.gd" id="2_fd05g"]
+
+[node name="UnitPlacer" type="Node2D" unique_id=445580266]
+script = ExtResource("2_fd05g")
+
+[node name="Indicator" type="Sprite2D" parent="." unique_id=656745176]
+modulate = Color(1, 1, 1, 0.54509807)
+texture = ExtResource("1_ufjfa")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1617918062]

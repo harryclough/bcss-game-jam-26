@@ -15,8 +15,8 @@ func setup(unit: Targetable):
 	
 	unit.damaged.connect(_on_damaged)
 
-func _process(delta: float) -> void:
-	rotation = initial_rotation
+#func _process(delta: float) -> void:
+	#rotation = initial_rotation
 
 func _on_damaged(amount: float):
 	value = unit.hp

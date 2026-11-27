@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ProjectileData" format=3 uid="uid://1keursbbnndw"]
+
+[ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://core/weapons/payload.gd" id="1_wm4ct"]
+[ext_resource type="PackedScene" uid="uid://cppcny6hdch23" path="res://content/test/rocket.tscn" id="2_ii6hr"]
+[ext_resource type="Script" uid="uid://c4p4v7ruxlhen" path="res://core/weapons/projectiles/projectile_data.gd" id="3_an5lt"]
+[ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="4_2drti"]
+
+[sub_resource type="Resource" id="Resource_1a401"]
+script = ExtResource("1_wm4ct")
+damage = 1.0
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
+[resource]
+script = ExtResource("3_an5lt")
+scene = ExtResource("2_ii6hr")
+team = ExtResource("4_2drti")
+payload = SubResource("Resource_1a401")
+speed = null
+lifetime = null
+cost = null
+metadata/_custom_type_script = "uid://c4p4v7ruxlhen"

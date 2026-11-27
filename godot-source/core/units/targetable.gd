@@ -33,6 +33,8 @@ func setup_target_data(target_data: TargetData):
 	armor_type = target_data.armor_type
 
 func take_damage(amount: float):
+	if hp <= 0:
+		return
 	hp -= amount
 	damaged.emit.call_deferred(amount)
 	if hp <= 0:

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="bcss-game"
-run/main_scene="uid://di3dbohdudct"
+run/main_scene="uid://blscsqlve0fpc"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 

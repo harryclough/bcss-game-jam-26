@@ -1,0 +1,18 @@
+class_name ProjectileData extends Placeable
+
+@export var scene: PackedScene
+@export var payload: Payload
+@export var speed: float = 250
+@export var lifetime: float = 4
+
+func spawn(team: TeamData, units_root: Node, position: Vector2, rotation: float):
+	launch(team, units_root, position, rotation)
+
+func launch(team: TeamData, units_root: Node, position: Vector2, rotation: float):
+	var projectile = scene.instantiate() as Projectile
+	if projectile == null:
+		push_error("Projectile scene is not an instance of a projectile.")
+	projectile.speed = speed
+	projectile.lifetime = lifetime
+	projectile.setup(position, rotation - PI/2, payload, team)
+	units_root.add_child(projectile)
