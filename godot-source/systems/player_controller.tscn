@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c4eex0xmmlv5b"]
 
 [ext_resource type="Script" uid="uid://e7gjayu7hxr0" path="res://systems/playercontroller.gd" id="1_jeep5"]
-[ext_resource type="PackedScene" uid="uid://cppcny6hdch23" path="res://units/test/rocket.tscn" id="2_ro1yr"]
+[ext_resource type="PackedScene" uid="uid://cppcny6hdch23" path="res://content/test/rocket.tscn" id="2_ro1yr"]
 [ext_resource type="Texture2D" uid="uid://dhvevoa367dvo" path="res://ui/elements/white-circle-arrow.png" id="3_se4jy"]
 
 [node name="PlayerController" type="Node2D" unique_id=617025088]

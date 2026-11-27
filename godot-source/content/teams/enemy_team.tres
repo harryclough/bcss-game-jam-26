@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TeamData" format=3 uid="uid://dumopijeb842s"]
+
+[ext_resource type="Script" uid="uid://cldnnjiwbbjb1" path="res://core/units/team_data.gd" id="1_03vik"]
+
+[resource]
+script = ExtResource("1_03vik")
+team_id = 1
+primary_color = Color(0, 0.78782594, 0.8757974, 1)
+secondary_color = Color(0.99999994, 0.5300996, 0.19338915, 1)
+collision_layer = 2
+collision_mask = 1
+metadata/_custom_type_script = "uid://cldnnjiwbbjb1"
