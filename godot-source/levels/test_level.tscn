@@ -1,0 +1,267 @@
+[gd_scene format=3 uid="uid://di3dbohdudct"]
+
+[ext_resource type="PackedScene" uid="uid://c4eex0xmmlv5b" path="res://systems/player_controller.tscn" id="1_3n233"]
+[ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://content/objectives/planet.tscn" id="2_yuxa3"]
+[ext_resource type="Script" uid="uid://dhvdtwgs7pu8n" path="res://systems/unit_setup.gd" id="3_hldsb"]
+[ext_resource type="PackedScene" uid="uid://dukixkyce1m22" path="res://core/units/unit.tscn" id="4_b341u"]
+[ext_resource type="PackedScene" uid="uid://do0obbx7gffld" path="res://content/test/test_plat_body.tscn" id="5_pe5pm"]
+[ext_resource type="Script" uid="uid://bq651dodkekh3" path="res://core/units/behaviours/movement_orbit.gd" id="6_vid75"]
+[ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://core/units/unit_data.gd" id="7_s5fcp"]
+[ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://core/units/behaviours/targeting_behaviour.gd" id="8_cuo24"]
+[ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://content/teams/enemy_team.tres" id="9_ci3ht"]
+[ext_resource type="Script" uid="uid://ik2gyv4b4ll8" path="res://core/units/behaviours/movement_ship.gd" id="10_3n233"]
+[ext_resource type="Script" uid="uid://cv2fjixmdxhtp" path="res://core/weapons/weapon.gd" id="10_hldsb"]
+[ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="10_o5yuq"]
+[ext_resource type="PackedScene" uid="uid://ok4v4k366arn" path="res://content/test/test_ship_body.tscn" id="10_yuxa3"]
+[ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="11_5ba1g"]
+[ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://core/weapons/payload.gd" id="12_b341u"]
+[ext_resource type="Script" uid="uid://bos0inuhmtwu3" path="res://core/weapons/projectile_weapon.gd" id="13_pe5pm"]
+[ext_resource type="PackedScene" uid="uid://1hfdd3q64o7p" path="res://content/test/test_missile.tscn" id="13_vid75"]
+
+[sub_resource type="Resource" id="Resource_v4ksn"]
+script = ExtResource("12_b341u")
+damage = 25.0
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
+[sub_resource type="Resource" id="Resource_ra35m"]
+script = ExtResource("10_o5yuq")
+display_name = "Planet"
+team = ExtResource("9_ci3ht")
+max_hp = 250.0
+classed_as = 4
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_wncnf"]
+script = ExtResource("6_vid75")
+metadata/_custom_type_script = "uid://bq651dodkekh3"
+
+[sub_resource type="Resource" id="Resource_wjuib"]
+script = ExtResource("10_o5yuq")
+team = ExtResource("9_ci3ht")
+classed_as = 2
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_572si"]
+script = ExtResource("8_cuo24")
+metadata/_custom_type_script = "uid://cd4nv02oprh8k"
+
+[sub_resource type="Resource" id="Resource_s5fcp"]
+script = ExtResource("12_b341u")
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
+[sub_resource type="Resource" id="Resource_5ba1g"]
+script = ExtResource("10_hldsb")
+range = 240.0
+base_cooldown = 1.0
+payload = SubResource("Resource_s5fcp")
+preferred_targets = 16777202
+metadata/_custom_type_script = "uid://cv2fjixmdxhtp"
+
+[sub_resource type="Resource" id="Resource_46j43"]
+script = ExtResource("7_s5fcp")
+body_scene = ExtResource("5_pe5pm")
+target_data = SubResource("Resource_wjuib")
+weapon = SubResource("Resource_5ba1g")
+targeting = SubResource("Resource_572si")
+movement = SubResource("Resource_wncnf")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
+
+[sub_resource type="Resource" id="Resource_cuo24"]
+script = ExtResource("6_vid75")
+orbit_radians = 4.189
+metadata/_custom_type_script = "uid://bq651dodkekh3"
+
+[sub_resource type="Resource" id="Resource_xag4j"]
+script = ExtResource("10_o5yuq")
+team = ExtResource("9_ci3ht")
+classed_as = 2
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_7qpao"]
+script = ExtResource("7_s5fcp")
+body_scene = ExtResource("5_pe5pm")
+target_data = SubResource("Resource_xag4j")
+weapon = SubResource("Resource_5ba1g")
+targeting = SubResource("Resource_572si")
+movement = SubResource("Resource_cuo24")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
+
+[sub_resource type="Resource" id="Resource_se87y"]
+script = ExtResource("6_vid75")
+orbit_radians = 3.142
+metadata/_custom_type_script = "uid://bq651dodkekh3"
+
+[sub_resource type="Resource" id="Resource_pgbyh"]
+script = ExtResource("10_o5yuq")
+team = ExtResource("9_ci3ht")
+classed_as = 2
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_baa2r"]
+script = ExtResource("7_s5fcp")
+body_scene = ExtResource("5_pe5pm")
+target_data = SubResource("Resource_pgbyh")
+weapon = SubResource("Resource_5ba1g")
+targeting = SubResource("Resource_572si")
+movement = SubResource("Resource_se87y")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
+
+[sub_resource type="Resource" id="Resource_sobvd"]
+script = ExtResource("6_vid75")
+orbit_radius = 200.0
+orbit_radians = 1.571
+speed = 75.0
+metadata/_custom_type_script = "uid://bq651dodkekh3"
+
+[sub_resource type="Resource" id="Resource_68kkm"]
+script = ExtResource("10_o5yuq")
+team = ExtResource("9_ci3ht")
+classed_as = 2
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_b341u"]
+script = ExtResource("8_cuo24")
+metadata/_custom_type_script = "uid://cd4nv02oprh8k"
+
+[sub_resource type="Resource" id="Resource_vq7ej"]
+script = ExtResource("12_b341u")
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
+[sub_resource type="Resource" id="Resource_mh85o"]
+script = ExtResource("13_pe5pm")
+projectile_scene = ExtResource("13_vid75")
+range = 500.0
+base_cooldown = 1.0
+payload = SubResource("Resource_vq7ej")
+metadata/_custom_type_script = "uid://bos0inuhmtwu3"
+
+[sub_resource type="Resource" id="Resource_tcg7x"]
+script = ExtResource("7_s5fcp")
+body_scene = ExtResource("5_pe5pm")
+target_data = SubResource("Resource_68kkm")
+weapon = SubResource("Resource_mh85o")
+targeting = SubResource("Resource_b341u")
+movement = SubResource("Resource_sobvd")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
+
+[sub_resource type="Resource" id="Resource_nd8cw"]
+script = ExtResource("6_vid75")
+orbit_radius = 200.0
+speed = 75.0
+metadata/_custom_type_script = "uid://bq651dodkekh3"
+
+[sub_resource type="Resource" id="Resource_n4g7x"]
+script = ExtResource("10_o5yuq")
+team = ExtResource("9_ci3ht")
+classed_as = 2
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_7uyj0"]
+script = ExtResource("7_s5fcp")
+body_scene = ExtResource("5_pe5pm")
+target_data = SubResource("Resource_n4g7x")
+weapon = SubResource("Resource_mh85o")
+targeting = SubResource("Resource_b341u")
+movement = SubResource("Resource_nd8cw")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
+
+[sub_resource type="Resource" id="Resource_vid75"]
+script = ExtResource("10_3n233")
+speed = 120.0
+metadata/_custom_type_script = "uid://ik2gyv4b4ll8"
+
+[sub_resource type="Resource" id="Resource_atrxo"]
+script = ExtResource("10_o5yuq")
+team = ExtResource("9_ci3ht")
+classed_as = 1
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_3n233"]
+script = ExtResource("8_cuo24")
+metadata/_custom_type_script = "uid://cd4nv02oprh8k"
+
+[sub_resource type="Resource" id="Resource_ci3ht"]
+script = ExtResource("12_b341u")
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
+[sub_resource type="Resource" id="Resource_sjcwt"]
+script = ExtResource("10_hldsb")
+payload = SubResource("Resource_ci3ht")
+preferred_targets = 16777203
+metadata/_custom_type_script = "uid://cv2fjixmdxhtp"
+
+[sub_resource type="Resource" id="Resource_o5yuq"]
+script = ExtResource("7_s5fcp")
+body_scene = ExtResource("10_yuxa3")
+target_data = SubResource("Resource_atrxo")
+weapon = SubResource("Resource_sjcwt")
+targeting = SubResource("Resource_3n233")
+movement = SubResource("Resource_vid75")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
+
+[sub_resource type="Resource" id="Resource_vr6yy"]
+script = ExtResource("10_o5yuq")
+team = ExtResource("11_5ba1g")
+max_hp = 25.0
+classed_as = 1
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_yuxa3"]
+script = ExtResource("7_s5fcp")
+body_scene = ExtResource("10_yuxa3")
+target_data = SubResource("Resource_vr6yy")
+weapon = SubResource("Resource_sjcwt")
+targeting = SubResource("Resource_3n233")
+movement = SubResource("Resource_vid75")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
+
+[node name="TestLevel" type="Node2D" unique_id=861339771]
+
+[node name="PlayerController" parent="." unique_id=617025088 node_paths=PackedStringArray("planet") instance=ExtResource("1_3n233")]
+planet = NodePath("../Combatants/Planet")
+player_team = ExtResource("11_5ba1g")
+payload = SubResource("Resource_v4ksn")
+
+[node name="Combatants" type="Node" parent="." unique_id=1672112253 node_paths=PackedStringArray("planet")]
+script = ExtResource("3_hldsb")
+planet = NodePath("Planet")
+
+[node name="Planet" parent="Combatants" unique_id=1896542680 instance=ExtResource("2_yuxa3")]
+position = Vector2(570, 279)
+target_data = SubResource("Resource_ra35m")
+
+[node name="Unit" parent="Combatants" unique_id=1781613033 instance=ExtResource("4_b341u")]
+position = Vector2(689, 227)
+stats = SubResource("Resource_46j43")
+
+[node name="Unit2" parent="Combatants" unique_id=1702506421 instance=ExtResource("4_b341u")]
+position = Vector2(689, 227)
+stats = SubResource("Resource_7qpao")
+
+[node name="Unit3" parent="Combatants" unique_id=1804598745 instance=ExtResource("4_b341u")]
+position = Vector2(689, 227)
+stats = SubResource("Resource_baa2r")
+
+[node name="Unit4" parent="Combatants" unique_id=70890666 instance=ExtResource("4_b341u")]
+position = Vector2(701, 305)
+stats = SubResource("Resource_tcg7x")
+
+[node name="Unit5" parent="Combatants" unique_id=1214108463 instance=ExtResource("4_b341u")]
+position = Vector2(701, 305)
+stats = SubResource("Resource_7uyj0")
+
+[node name="badship" parent="Combatants" unique_id=641379670 instance=ExtResource("4_b341u")]
+position = Vector2(726, 386)
+stats = SubResource("Resource_o5yuq")
+
+[node name="ally" parent="Combatants" unique_id=1248305505 instance=ExtResource("4_b341u")]
+position = Vector2(16, 22)
+stats = SubResource("Resource_yuxa3")
+
+[node name="ally2" parent="Combatants" unique_id=308564952 instance=ExtResource("4_b341u")]
+position = Vector2(0, 69)
+stats = SubResource("Resource_yuxa3")
+
+[node name="ally3" parent="Combatants" unique_id=1757058553 instance=ExtResource("4_b341u")]
+position = Vector2(47, -5)
+stats = SubResource("Resource_yuxa3")

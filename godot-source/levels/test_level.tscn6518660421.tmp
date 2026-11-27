@@ -8,9 +8,9 @@
 [ext_resource type="Script" uid="uid://bq651dodkekh3" path="res://core/units/behaviours/movement_orbit.gd" id="6_vid75"]
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://core/units/unit_data.gd" id="7_s5fcp"]
 [ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://core/units/behaviours/targeting_behaviour.gd" id="8_cuo24"]
-[ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://content/teams/enemy_team.tres" id="9_ci3ht"]
 [ext_resource type="Script" uid="uid://ik2gyv4b4ll8" path="res://core/units/behaviours/movement_ship.gd" id="10_3n233"]
 [ext_resource type="Script" uid="uid://cv2fjixmdxhtp" path="res://core/weapons/weapon.gd" id="10_hldsb"]
+[ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="10_o5yuq"]
 [ext_resource type="PackedScene" uid="uid://ok4v4k366arn" path="res://content/test/test_ship_body.tscn" id="10_yuxa3"]
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="11_5ba1g"]
 [ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://core/weapons/payload.gd" id="12_b341u"]
@@ -25,6 +25,10 @@ metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 [sub_resource type="Resource" id="Resource_wncnf"]
 script = ExtResource("6_vid75")
 metadata/_custom_type_script = "uid://bq651dodkekh3"
+
+[sub_resource type="Resource" id="Resource_wjuib"]
+script = ExtResource("10_o5yuq")
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
 
 [sub_resource type="Resource" id="Resource_572si"]
 script = ExtResource("8_cuo24")
@@ -43,12 +47,11 @@ metadata/_custom_type_script = "uid://cv2fjixmdxhtp"
 
 [sub_resource type="Resource" id="Resource_46j43"]
 script = ExtResource("7_s5fcp")
-team_data = ExtResource("9_ci3ht")
-movement = SubResource("Resource_wncnf")
-target_types = 2
+body_scene = ExtResource("5_pe5pm")
+target_data = SubResource("Resource_wjuib")
 weapon = SubResource("Resource_5ba1g")
 targeting = SubResource("Resource_572si")
-body_scene = ExtResource("5_pe5pm")
+movement = SubResource("Resource_wncnf")
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
 
 [sub_resource type="Resource" id="Resource_cuo24"]
@@ -58,12 +61,10 @@ metadata/_custom_type_script = "uid://bq651dodkekh3"
 
 [sub_resource type="Resource" id="Resource_7qpao"]
 script = ExtResource("7_s5fcp")
-team_data = ExtResource("9_ci3ht")
-movement = SubResource("Resource_cuo24")
-target_types = 2
+body_scene = ExtResource("5_pe5pm")
 weapon = SubResource("Resource_5ba1g")
 targeting = SubResource("Resource_572si")
-body_scene = ExtResource("5_pe5pm")
+movement = SubResource("Resource_cuo24")
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
 
 [sub_resource type="Resource" id="Resource_se87y"]
@@ -73,12 +74,10 @@ metadata/_custom_type_script = "uid://bq651dodkekh3"
 
 [sub_resource type="Resource" id="Resource_baa2r"]
 script = ExtResource("7_s5fcp")
-team_data = ExtResource("9_ci3ht")
-movement = SubResource("Resource_se87y")
-target_types = 2
+body_scene = ExtResource("5_pe5pm")
 weapon = SubResource("Resource_5ba1g")
 targeting = SubResource("Resource_572si")
-body_scene = ExtResource("5_pe5pm")
+movement = SubResource("Resource_se87y")
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
 
 [sub_resource type="Resource" id="Resource_sobvd"]
@@ -106,12 +105,10 @@ metadata/_custom_type_script = "uid://bos0inuhmtwu3"
 
 [sub_resource type="Resource" id="Resource_tcg7x"]
 script = ExtResource("7_s5fcp")
-team_data = ExtResource("9_ci3ht")
-movement = SubResource("Resource_sobvd")
-target_types = 2
+body_scene = ExtResource("5_pe5pm")
 weapon = SubResource("Resource_mh85o")
 targeting = SubResource("Resource_b341u")
-body_scene = ExtResource("5_pe5pm")
+movement = SubResource("Resource_sobvd")
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
 
 [sub_resource type="Resource" id="Resource_nd8cw"]
@@ -122,12 +119,10 @@ metadata/_custom_type_script = "uid://bq651dodkekh3"
 
 [sub_resource type="Resource" id="Resource_7uyj0"]
 script = ExtResource("7_s5fcp")
-team_data = ExtResource("9_ci3ht")
-movement = SubResource("Resource_nd8cw")
-target_types = 2
+body_scene = ExtResource("5_pe5pm")
 weapon = SubResource("Resource_mh85o")
 targeting = SubResource("Resource_b341u")
-body_scene = ExtResource("5_pe5pm")
+movement = SubResource("Resource_nd8cw")
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
 
 [sub_resource type="Resource" id="Resource_vid75"]
@@ -145,22 +140,27 @@ metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 
 [sub_resource type="Resource" id="Resource_sjcwt"]
 script = ExtResource("10_hldsb")
-base_cooldown = 3.0
 payload = SubResource("Resource_ci3ht")
+preferred_targets = 16777203
 metadata/_custom_type_script = "uid://cv2fjixmdxhtp"
+
+[sub_resource type="Resource" id="Resource_o5yuq"]
+script = ExtResource("7_s5fcp")
+body_scene = ExtResource("10_yuxa3")
+weapon = SubResource("Resource_sjcwt")
+targeting = SubResource("Resource_3n233")
+movement = SubResource("Resource_vid75")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
 
 [sub_resource type="Resource" id="Resource_yuxa3"]
 script = ExtResource("7_s5fcp")
-team_data = ExtResource("11_5ba1g")
-max_hp = 25.0
-movement = SubResource("Resource_vid75")
-target_types = 3
+body_scene = ExtResource("10_yuxa3")
 weapon = SubResource("Resource_sjcwt")
 targeting = SubResource("Resource_3n233")
-body_scene = ExtResource("10_yuxa3")
+movement = SubResource("Resource_vid75")
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
 
-[node name="Behaviourtest" type="Node2D" unique_id=861339771]
+[node name="TestLevel" type="Node2D" unique_id=861339771]
 
 [node name="PlayerController" parent="." unique_id=617025088 node_paths=PackedStringArray("planet") instance=ExtResource("1_3n233")]
 planet = NodePath("../Combatants/Planet")
@@ -173,7 +173,6 @@ planet = NodePath("Planet")
 
 [node name="Planet" parent="Combatants" unique_id=1896542680 instance=ExtResource("2_yuxa3")]
 position = Vector2(570, 279)
-_team = ExtResource("9_ci3ht")
 
 [node name="Unit" parent="Combatants" unique_id=1781613033 instance=ExtResource("4_b341u")]
 position = Vector2(689, 227)
@@ -195,8 +194,12 @@ stats = SubResource("Resource_tcg7x")
 position = Vector2(701, 305)
 stats = SubResource("Resource_7uyj0")
 
+[node name="badship" parent="Combatants" unique_id=641379670 instance=ExtResource("4_b341u")]
+position = Vector2(726, 386)
+stats = SubResource("Resource_o5yuq")
+
 [node name="ally" parent="Combatants" unique_id=1248305505 instance=ExtResource("4_b341u")]
-position = Vector2(3, 0)
+position = Vector2(16, 22)
 stats = SubResource("Resource_yuxa3")
 
 [node name="ally2" parent="Combatants" unique_id=308564952 instance=ExtResource("4_b341u")]

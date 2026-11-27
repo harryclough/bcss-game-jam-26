@@ -3,19 +3,36 @@ class_name Targetable extends Node2D
 signal damaged(amount: float)
 signal died(unit: Unit)
 
+var display_name: String
 var hp: float
 var team: TeamData
 var target_types: int = 0
+var armor_type: ArmorType = ArmorType.NONE
 
 enum TargetType {
 	SHIP      = 1 << 0,  # 1
 	PLATFORM  = 1 << 1,  # 2
-	STRUCTURE = 1 << 2,  # 4
-	#SHIELDED  = 1 << 3,  # 8
-	#UNDEAD    = 1 << 4,  # 16
+	PLANET    = 1 << 2,  # 4
+	BARRIER   = 1 << 3,  # 8
+	#ETC    = 1 << 4,  # 16
 }
 
-func take_damage(amount: float, type: Payload.DamageType):
+enum ArmorType {
+	NONE,
+	SMALL_SHIP,
+	PLATFORM,
+	PLANET,
+	BARRIER,
+}
+
+func setup_target_data(target_data: TargetData):
+	display_name = target_data.display_name
+	hp = target_data.max_hp
+	team = target_data.team
+	target_types = target_data.classed_as
+	armor_type = target_data.armor_type
+
+func take_damage(amount: float):
 	hp -= amount
 	damaged.emit.call_deferred(amount)
 	if hp <= 0:

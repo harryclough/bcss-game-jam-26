@@ -4,7 +4,7 @@ var unit: Unit
 
 func setup(unit: Unit):
 	self.unit = unit
-	self.max_value = unit.stats.max_hp
+	self.max_value = unit.hp
 	
 	var sb = StyleBoxFlat.new()
 	sb.bg_color = unit.team.secondary_color

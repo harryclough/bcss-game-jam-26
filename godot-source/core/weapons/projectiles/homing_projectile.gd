@@ -11,7 +11,7 @@ func _physics_process(delta: float) -> void:
 	var offset = target.position - position
 	var dist = offset.length()
 	if dist < delta * speed:
-		payload.trigger(target)
+		payload.apply(target)
 		queue_free()
 		return
 	position += delta * speed * (offset / dist)

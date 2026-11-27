@@ -12,7 +12,7 @@ func setup(pos: Vector2, rot: float, payload: Payload, team: TeamData,
 
 func on_collision(area: Area2D):
 	if area is Hurtbox:
-		payload.trigger(area)
+		payload.apply(area.target)
 		queue_free()
 
 func _physics_process(delta: float) -> void:

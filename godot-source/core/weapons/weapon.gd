@@ -8,11 +8,11 @@ var cooldown: float
 var unit: Unit
 
 
-@export_flags("Ship", "Platform", "Structure")
-var valid_target_types: int = 0xFFFFFF
+@export_flags("Ship", "Platform", "Planet", "Barrier")
+var preferred_targets: int = 0xFFFFFF
 
-func can_target(target: Targetable) -> bool:
-	return (target.target_types & valid_target_types) != 0
+func is_preferred(target: Targetable) -> bool:
+	return (target.target_types & preferred_targets) != 0
 
 
 func setup(unit: Unit):
@@ -31,4 +31,4 @@ func fire():
 		_fire()
 
 func _fire(): # Override in subclasses
-	payload.trigger(unit.target)
+	payload.apply(unit.target)

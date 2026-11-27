@@ -10,7 +10,7 @@ signal attack_finished
 
 func setup(unit: Unit, team_data: TeamData):
 	unit.state_changed.connect(_on_state)
-	hurtbox.damaged.connect(unit.take_damage)
+	hurtbox.setup(unit)
 	hurtbox.collision_layer = team_data.collision_layer
 	hurtbox.collision_mask = team_data.collision_mask
 	

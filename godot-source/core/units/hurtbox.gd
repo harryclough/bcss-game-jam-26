@@ -5,7 +5,6 @@ enum DamageType {
 	STANDARD,
 }
 
-signal damaged(amount: float, type: DamageType)
-
-func take_damage(damage: float, type: DamageType):
-	damaged.emit(damage, type)
+var target: Targetable
+func setup(target: Targetable):
+	self.target = target
