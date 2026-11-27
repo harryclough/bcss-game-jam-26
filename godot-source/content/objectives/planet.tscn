@@ -1,14 +1,22 @@
 [gd_scene format=3 uid="uid://dibv6e5i4c28h"]
 
-[ext_resource type="Script" uid="uid://ceyhcfxfxb6v8" path="res://content/objectives/planet.gd" id="1_p2qn2"]
+[ext_resource type="Script" uid="uid://ceyhcfxfxb6v8" path="res://core/units/planet.gd" id="1_p2qn2"]
 [ext_resource type="Texture2D" uid="uid://ckocghdvhsn1i" path="res://sprites/palnet green.png" id="2_p2qn2"]
 [ext_resource type="Script" uid="uid://c335fh5n1hlqa" path="res://core/units/hurtbox.gd" id="3_f2p36"]
+[ext_resource type="Script" uid="uid://c5maniu40dnnv" path="res://core/units/health_bar.gd" id="4_rs65v"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p0hpv"]
-radius = 81.3019
+radius = 80.00625
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mr0i5"]
+bg_color = Color(0.12546855, 0, 0.019083628, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqh3v"]
+bg_color = Color(0.8150196, 3.5857408e-06, 7.70092e-07, 1)
 
 [node name="Planet" type="Node2D" unique_id=1896542680]
 script = ExtResource("1_p2qn2")
+radius = 80
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=738671329]
 position = Vector2(42, -3.000004)
@@ -22,3 +30,26 @@ script = ExtResource("3_f2p36")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2002612913]
 shape = SubResource("CircleShape2D_p0hpv")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1307448049]
+z_index = 10
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -4.0
+offset_right = 105.678314
+offset_bottom = 4.176285
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5707964
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_mr0i5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qqh3v")
+value = 23.22
+show_percentage = false
+script = ExtResource("4_rs65v")

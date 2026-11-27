@@ -3,7 +3,6 @@ class_name ShipOrbitMovement extends MovementBehaviour
 const DESIRED_RANGE = 0.95
 
 func move(delta: float):
-	print("bang")
 	if !unit.target:
 		return
 	var target: Unit = unit.target

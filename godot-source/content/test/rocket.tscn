@@ -11,7 +11,6 @@ animations = []
 
 [node name="Rocket" type="Node2D" unique_id=1522517304]
 script = ExtResource("1_slnp2")
-speed = 240.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2142995952]
 position = Vector2(-1, -1)

@@ -1,6 +1,5 @@
-class_name UnitData extends Resource
+class_name UnitData extends Placeable
 
-@export var cost := 10.
 @export var body_scene: PackedScene
 @export var target_data: TargetData
 
@@ -8,3 +7,14 @@ class_name UnitData extends Resource
 @export var weapon: Weapon
 @export var targeting: TargetingBehaviour
 @export var movement: MovementBehaviour
+
+var unit_base_scene = preload("res://core/units/unit.tscn")
+
+func spawn(planet: Planet, units_root: Node, position: Vector2, rotation: float):
+	var unit = unit_base_scene.instantiate() as Unit
+	if unit == null:
+		push_error("Unit scene is not an instance of a unit.")
+	unit.position = position
+	unit.rotation = rotation
+	unit.setup(self, planet, units_root)
+	units_root.add_child(unit)

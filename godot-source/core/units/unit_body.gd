@@ -1,7 +1,7 @@
-class_name UnitBody extends Targetable
+class_name UnitBody extends Node2D
 
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var hurtbox: Hurtbox = $Area2D
+var sprite: AnimatedSprite2D
+var hurtbox: Hurtbox
 
 @export var hit_frame: int = 1
 
@@ -9,6 +9,9 @@ signal attack_hit
 signal attack_finished
 
 func setup(unit: Unit, team_data: TeamData):
+	sprite = $AnimatedSprite2D
+	hurtbox = $Area2D
+	
 	unit.state_changed.connect(_on_state)
 	hurtbox.setup(unit)
 	hurtbox.collision_layer = team_data.collision_layer

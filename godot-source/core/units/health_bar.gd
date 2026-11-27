@@ -1,10 +1,13 @@
 extends ProgressBar
 
-var unit: Unit
+var unit: Targetable
+var initial_rotation: float
 
-func setup(unit: Unit):
+func setup(unit: Targetable):
 	self.unit = unit
 	self.max_value = unit.hp
+	self.value = unit.hp
+	self.initial_rotation = rotation
 	
 	var sb = StyleBoxFlat.new()
 	sb.bg_color = unit.team.secondary_color
@@ -13,7 +16,8 @@ func setup(unit: Unit):
 	unit.damaged.connect(_on_damaged)
 
 func _process(delta: float) -> void:
-	rotation = 0
+	rotation = initial_rotation
 
 func _on_damaged(amount: float):
 	value = unit.hp
+  

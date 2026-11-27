@@ -3,7 +3,7 @@ class_name ColliderProjectile extends Projectile
 var velocity = Vector2()
 
 func setup(pos: Vector2, rot: float, payload: Payload, team: TeamData,
-		at: Unit = null):
+		at: Targetable = null):
 	super.setup(pos, rot, payload, team, at)
 	velocity = Vector2.UP.rotated(rot) * speed
 	$Collider.area_entered.connect(on_collision)

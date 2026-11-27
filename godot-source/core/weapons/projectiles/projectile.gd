@@ -5,10 +5,10 @@ class_name Projectile extends Node2D
 
 var team: TeamData
 var payload: Payload
-var target: Unit
+var target: Targetable
 
 func setup(pos: Vector2, rot: float, payload: Payload, team: TeamData,
-		at: Unit = null):
+		at: Targetable = null):
 	self.position = pos
 	self.rotation = rot
 	self.team = team
