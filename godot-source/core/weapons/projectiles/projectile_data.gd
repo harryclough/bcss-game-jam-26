@@ -1,5 +1,6 @@
 class_name ProjectileData extends Placeable
 
+
 @export var scene: PackedScene
 @export var payload: Payload
 @export var speed: float = 250

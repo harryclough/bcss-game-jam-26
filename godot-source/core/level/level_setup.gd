@@ -1,15 +1,17 @@
 extends Node
 
-@export var planet_data: PlanetData
-@export var player_data: PlayerData
-@export var enemies: LevelEnemies
+@export var level_data: LevelData
 
 @onready var placer: PlayerPlacer = $PlayerPlacer
 @onready var combatants: Node = $Combatants
 
 func _ready():
+	var planet_data = level_data.planet_data
+	var player_data = level_data.player_data
+	var enemies = level_data.enemies
+	
 	var planet = planet_data.spawn(combatants)
-	placer.setup(player_data.placeables, planet, combatants, player_data.player_team)
+	placer.setup(player_data, planet, combatants)
 	enemies.spawn_all(planet, combatants)
 
 func _unhandled_input(event: InputEvent) -> void:

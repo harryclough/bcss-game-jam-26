@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://core/units/unit_data.gd" id="1_5og6p"]
 [ext_resource type="PackedScene" uid="uid://cffadu5l8dk3g" path="res://content/attacker/red_fighter_laser_body.tscn" id="1_kecuo"]
 [ext_resource type="Script" uid="uid://ik2gyv4b4ll8" path="res://core/units/behaviours/movement_ship.gd" id="2_vhk78"]
+[ext_resource type="SpriteFrames" uid="uid://gw22x5xsltuu" path="res://sprites/sprite_frames/Red_Fighter_laser.tres" id="3_vhk78"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="4_0sq2d"]
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="5_ujabx"]
 [ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://core/units/behaviours/targeting_behaviour.gd" id="6_0v1pq"]
@@ -16,7 +17,6 @@ metadata/_custom_type_script = "uid://ik2gyv4b4ll8"
 
 [sub_resource type="Resource" id="Resource_tyyhd"]
 script = ExtResource("4_0sq2d")
-display_name = "fighter"
 team = ExtResource("5_ujabx")
 max_hp = 20.0
 armor_type = 1
@@ -45,4 +45,6 @@ target_data = SubResource("Resource_tyyhd")
 weapon = SubResource("Resource_vlbbh")
 targeting = SubResource("Resource_uw6ia")
 movement = SubResource("Resource_cvgqa")
+display_name = "Laser Fighter"
+preview = ExtResource("3_vhk78")
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"

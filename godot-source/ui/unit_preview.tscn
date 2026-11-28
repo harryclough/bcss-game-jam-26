@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d136n4swimull"]
+
+[ext_resource type="Script" uid="uid://blvaxc1jih53n" path="res://ui/unit_preview.gd" id="1_kwwcs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwwcs"]
+bg_color = Color(1, 1, 1, 0)
+
+[node name="UnitPreview" type="PanelContainer" unique_id=1733865175]
+offset_right = 92.0
+offset_bottom = 118.0
+script = ExtResource("1_kwwcs")
+default_color = Color(0.10747988, 0.107479654, 0.10747973, 1)
+selected_color = Color(0.3392253, 0.2285189, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1383612209]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="VBoxContainer" unique_id=822265793]
+layout_mode = 2
+text = "SpriteName"
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=679252796]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kwwcs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VBoxContainer/PanelContainer" unique_id=1231820837]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1778598847]
+layout_mode = 2
+
+[node name="CostText" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1457263175]
+layout_mode = 2
+text = "Cost: "
+horizontal_alignment = 2
+
+[node name="CostValue" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=627108357]
+layout_mode = 2

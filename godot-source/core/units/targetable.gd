@@ -3,7 +3,6 @@ class_name Targetable extends Node2D
 signal damaged(amount: float)
 signal died(t: Targetable)
 
-var display_name: String
 var hp: float
 var team: TeamData
 var target_types: int = 0
@@ -26,7 +25,6 @@ enum ArmorType {
 }
 
 func setup_target_data(target_data: TargetData):
-	display_name = target_data.display_name
 	hp = target_data.max_hp
 	team = target_data.team
 	target_types = target_data.classed_as
