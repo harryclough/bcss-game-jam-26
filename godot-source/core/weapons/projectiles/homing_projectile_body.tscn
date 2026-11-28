@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bmw3p77ksnrft"]
 
-[ext_resource type="Script" uid="uid://cplapse7lap85" path="res://core/weapons/projectiles/collider_projectile.gd" id="1_p3yjy"]
+[ext_resource type="Script" uid="uid://d2dxuvc5mru5" path="res://core/weapons/projectiles/homing_projectile.gd" id="1_p3yjy"]
 
 [node name="HomingProjectileBody" type="Node2D" unique_id=1522517304]
 script = ExtResource("1_p3yjy")
