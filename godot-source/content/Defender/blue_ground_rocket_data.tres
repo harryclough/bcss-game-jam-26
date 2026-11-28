@@ -30,6 +30,7 @@ metadata/_custom_type_script = "uid://bcfugb5pm1642"
 
 [sub_resource type="Resource" id="Resource_eekuu"]
 script = ExtResource("7_bacmi")
+damage = 10.0
 metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 
 [sub_resource type="Resource" id="Resource_6ff52"]

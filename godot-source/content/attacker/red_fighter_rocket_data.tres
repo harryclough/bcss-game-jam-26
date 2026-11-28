@@ -31,6 +31,7 @@ metadata/_custom_type_script = "uid://cd4nv02oprh8k"
 
 [sub_resource type="Resource" id="Resource_n0gej"]
 script = ExtResource("7_8l64g")
+damage = 10.0
 metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 
 [sub_resource type="Resource" id="Resource_f71ym"]

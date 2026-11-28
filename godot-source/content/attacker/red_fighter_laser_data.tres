@@ -34,6 +34,7 @@ metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 [sub_resource type="Resource" id="Resource_vlbbh"]
 script = ExtResource("8_14qc1")
 payload = SubResource("Resource_uedb8")
+base_cooldown = 1.0
 shield_pen = 1
 preferred_targets = 16777203
 metadata/_custom_type_script = "uid://d045avau7xf1i"
