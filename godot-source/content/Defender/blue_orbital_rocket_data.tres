@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://cml7tenxfksbt"]
+
+[ext_resource type="PackedScene" uid="uid://rx8fxp2ml3lm" path="res://content/Defender/blue_orbital_rocket_body.tscn" id="1_35sfr"]
+[ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://core/units/unit_data.gd" id="1_c8bnf"]
+[ext_resource type="Script" uid="uid://bq651dodkekh3" path="res://core/units/behaviours/movement_orbit.gd" id="2_q41a6"]
+[ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="4_uph27"]
+[ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://content/teams/enemy_team.tres" id="5_1wmkb"]
+[ext_resource type="Script" uid="uid://bcfugb5pm1642" path="res://core/units/behaviours/in_range_targeting.gd" id="6_7id77"]
+[ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://core/weapons/payload.gd" id="7_r4qi3"]
+[ext_resource type="PackedScene" uid="uid://brwm2cs6icy1o" path="res://content/Defender/blue_rocket_body.tscn" id="8_setww"]
+[ext_resource type="Script" uid="uid://c4p4v7ruxlhen" path="res://core/weapons/projectiles/projectile_data.gd" id="9_su7ex"]
+[ext_resource type="Script" uid="uid://bos0inuhmtwu3" path="res://core/weapons/projectile_weapon.gd" id="10_k8e1i"]
+
+[sub_resource type="Resource" id="Resource_pxndc"]
+script = ExtResource("2_q41a6")
+metadata/_custom_type_script = "uid://bq651dodkekh3"
+
+[sub_resource type="Resource" id="Resource_16ru3"]
+script = ExtResource("4_uph27")
+display_name = "orital"
+team = ExtResource("5_1wmkb")
+max_hp = 50.0
+armor_type = 2
+classed_as = 2
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_8j305"]
+script = ExtResource("6_7id77")
+metadata/_custom_type_script = "uid://bcfugb5pm1642"
+
+[sub_resource type="Resource" id="Resource_vy2hi"]
+script = ExtResource("7_r4qi3")
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
+[sub_resource type="Resource" id="Resource_md141"]
+script = ExtResource("9_su7ex")
+scene = ExtResource("8_setww")
+payload = SubResource("Resource_vy2hi")
+lifetime = 10.0
+metadata/_custom_type_script = "uid://c4p4v7ruxlhen"
+
+[sub_resource type="Resource" id="Resource_jstwa"]
+script = ExtResource("10_k8e1i")
+data = SubResource("Resource_md141")
+range = 200.0
+base_cooldown = 3.0
+preferred_targets = 16777201
+metadata/_custom_type_script = "uid://bos0inuhmtwu3"
+
+[resource]
+script = ExtResource("1_c8bnf")
+body_scene = ExtResource("1_35sfr")
+target_data = SubResource("Resource_16ru3")
+weapon = SubResource("Resource_jstwa")
+targeting = SubResource("Resource_8j305")
+movement = SubResource("Resource_pxndc")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
