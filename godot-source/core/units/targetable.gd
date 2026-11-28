@@ -1,7 +1,7 @@
 class_name Targetable extends Node2D
 
 signal damaged(amount: float)
-signal died(unit: Unit)
+signal died(t: Targetable)
 
 var display_name: String
 var hp: float

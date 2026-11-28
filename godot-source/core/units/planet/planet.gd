@@ -20,7 +20,6 @@ func setup(data: PlanetData, units_root: Node) -> void:
 
 	hurtbox.setup(self)
 	setup_target_data(data.target_data)
-	$HealthBar.setup(self)
 
 	var shield_radius := radius
 	for template in data.shields:
@@ -36,13 +35,18 @@ func setup(data: PlanetData, units_root: Node) -> void:
 		shield.play(Unit.STATE_IDLE)
 		
 		if data.generator_unit:
-			var gen_rad = shield_radius + data.generator_radius
+			var gen_rad = shield_radius - shield_data.extra_radius + data.generator_radius
 			var pos = position + gen_rad * Vector2.UP
 			var generator = data.generator_unit.spawn(self, units_root, pos, 0)
+			generator.died.connect(_on_generator_died.bind(shield_data))
 		shield_nodes.append(shield)
 
 	collision_circle.radius = outer_radius()
 	update_target_class()
+	$HealthBar.setup(self, data.shield_bar_color)
+
+func outer_hp() -> float:
+	return hp if shields.is_empty() else shields.back().hp
 
 func outer_radius() -> float:
 	return radius if shields.is_empty() else shields.back().actual_radius
@@ -92,8 +96,17 @@ func damage_shield(amount: float) -> void:
 	shield.hp -= amount
 	shield_damaged.emit.call_deferred(amount)
 	if shield.hp <= 0:
-		shields.pop_back()
-		shield_nodes.pop_back().queue_free()
-		collision_circle.set_deferred("radius", outer_radius())
-		shield_broken.emit.call_deferred(shields.size())
-		update_target_class()
+		_remove_shield(shields.size() - 1)
+
+func _remove_shield(index: int):
+	shields.remove_at(index)
+	shield_nodes.pop_at(index).queue_free()
+	collision_circle.set_deferred("radius", outer_radius())
+	shield_broken.emit.call_deferred(shields.size())
+	update_target_class()
+
+func _on_generator_died(_generator: Targetable, shield_data: ShieldData) -> void:
+	var i := shields.find(shield_data)
+	if i == -1:
+		return
+	_remove_shield(i)

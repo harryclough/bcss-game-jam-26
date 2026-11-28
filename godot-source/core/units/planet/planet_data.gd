@@ -11,6 +11,7 @@ class_name PlanetData extends Resource
 @export_range(0, 360, 1, "radians_as_degrees")
 var generator_angle: float = 0.0
 @export var shields: Array[ShieldData] = []
+@export var shield_bar_color: Color
 
 func spawn(units_root: Node) -> Planet:
 	var planet = scene.instantiate() as Planet

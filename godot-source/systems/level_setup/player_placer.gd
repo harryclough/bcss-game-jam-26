@@ -19,12 +19,7 @@ func setup(placeables: Array[Placeable], planet: Planet, units_root: Node, playe
 	indicator.scale = indicator_scale * Vector2.ONE
 	self.units_root = units_root
 	self.player_team = player_team
-	
-	# TEMP
-	for child in units_root.get_children():
-		if child is Unit:
-			var unit: Unit = child
-			unit.setup(unit.stats, planet, units_root)
+
 
 func _process(delta: float):
 	var mouse_pos = get_global_mouse_position()
