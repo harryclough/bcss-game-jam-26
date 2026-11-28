@@ -5,22 +5,30 @@ var unit: Unit
 func setup(unit: Unit):
 	self.unit = unit
 
-func find_target(delta: float):
-	var closest = INF
-	var current_preferred = false
-	for target in unit.units_root.get_children():
-		var is_valid_target = (
-			target is Targetable and
-			unit.is_hostile(target)
-		)
-		if !is_valid_target:
+func update(delta: float):
+	if not is_instance_valid(unit.target):
+		unit.target = null
+	if should_retarget():
+		unit.target = find_best()
+
+# Override points
+func should_retarget() -> bool:
+	return unit.target == null
+
+func is_candidate(t: Targetable) -> bool:
+	return unit.is_hostile(t)
+
+func find_best() -> Targetable:
+	var best: Targetable = null
+	var best_preferred := false
+	var best_dist := INF
+	for node in unit.units_root.get_children():
+		if node is not Targetable or not is_candidate(node):
 			continue
-		var target_preferred = unit.weapon.is_preferred(target)
-		if current_preferred and not target_preferred:
-			continue
-			
-		var dist_sqr = unit.position.distance_squared_to(target.position)
-		if dist_sqr < closest or (target_preferred and not current_preferred):
-			unit.target = target
-			closest = dist_sqr
-			current_preferred = target_preferred
+		var preferred := unit.weapon.is_preferred(node)
+		var dist := unit.position.distance_squared_to(node.position)
+		if (preferred and not best_preferred) or (preferred == best_preferred and dist < best_dist):
+			best = node
+			best_preferred = preferred
+			best_dist = dist
+	return best

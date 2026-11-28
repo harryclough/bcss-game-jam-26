@@ -1,4 +1,4 @@
-extends Weapon
+class_name DirectWeapon extends Weapon
 
 @export var payload: Payload
 

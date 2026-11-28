@@ -4,4 +4,4 @@ class_name ProjectileWeapon extends Weapon
 
 func _fire():
 	var rot = (unit.target.position - unit.position).angle() + PI/2
-	data.launch(unit.team, unit.units_root, unit.position, rot)
+	data.launch(unit.team, unit.units_root, unit.position, rot, unit.target)

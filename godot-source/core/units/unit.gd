@@ -62,26 +62,23 @@ func _enter_tree():
 func is_hostile(target: Targetable) -> bool:
 	return target.team.team_id != team.team_id
 
+func can_reach(t: Targetable) -> bool:
+	var offset = t.radius if t is Planet else 0.0
+	return position.distance_to(t.position) <= weapon.range + offset
+
 func in_range() -> bool:
-	var offset = 0
-	if target is Planet:
-		offset = target.radius
-	return position.distance_to(target.position) <= weapon.range + offset
+	return can_reach(target)
 
 func _physics_process(delta):
 	if state != STATE_ATTACK:
 		weapon.tick(delta)
-	if not is_instance_valid(target):
-		target = null
+	targeting.update(delta)
 	if target == null:
 		state = STATE_IDLE
-		targeting.find_target(delta)
 	elif !in_range() and state != STATE_ATTACK:
 		state = STATE_MOVE
-	else:
-		if weapon.can_fire():
-			state = STATE_ATTACK
-			# This will active the attack animation
+	elif weapon.can_fire():
+		state = STATE_ATTACK
 	movement.move(delta)
 
 func _on_attack_finished():

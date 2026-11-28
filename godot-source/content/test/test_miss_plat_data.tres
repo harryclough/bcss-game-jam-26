@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://bg3olis5nbqxk"]
+
+[ext_resource type="PackedScene" uid="uid://do0obbx7gffld" path="res://content/test/test_plat_body.tscn" id="1_0hmux"]
+[ext_resource type="Script" uid="uid://bq651dodkekh3" path="res://core/units/behaviours/movement_orbit.gd" id="2_fdeug"]
+[ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://core/units/unit_data.gd" id="3_0mgal"]
+[ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="4_j24b5"]
+[ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://content/teams/enemy_team.tres" id="5_jw08p"]
+[ext_resource type="Script" uid="uid://bcfugb5pm1642" path="res://core/units/behaviours/in_range_targetting.gd" id="6_0hmux"]
+[ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://core/weapons/payload.gd" id="7_wyw8l"]
+[ext_resource type="PackedScene" uid="uid://1hfdd3q64o7p" path="res://content/test/test_missile.tscn" id="8_lkfcd"]
+[ext_resource type="Script" uid="uid://c4p4v7ruxlhen" path="res://core/weapons/projectiles/projectile_data.gd" id="9_vcgfv"]
+[ext_resource type="Script" uid="uid://bos0inuhmtwu3" path="res://core/weapons/projectile_weapon.gd" id="10_xhl1a"]
+
+[sub_resource type="Resource" id="Resource_ksywi"]
+script = ExtResource("2_fdeug")
+combat_slow_factor = 0.4
+speed = 90.0
+metadata/_custom_type_script = "uid://bq651dodkekh3"
+
+[sub_resource type="Resource" id="Resource_aod8a"]
+script = ExtResource("4_j24b5")
+display_name = "Platform"
+team = ExtResource("5_jw08p")
+max_hp = 25.0
+armor_type = 2
+classed_as = 2
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_fdeug"]
+script = ExtResource("6_0hmux")
+metadata/_custom_type_script = "uid://bcfugb5pm1642"
+
+[sub_resource type="Resource" id="Resource_wtlwc"]
+script = ExtResource("7_wyw8l")
+damage = 10.0
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
+[sub_resource type="Resource" id="Resource_8tq5b"]
+script = ExtResource("9_vcgfv")
+scene = ExtResource("8_lkfcd")
+payload = SubResource("Resource_wtlwc")
+speed = 160.0
+lifetime = 8.0
+metadata/_custom_type_script = "uid://c4p4v7ruxlhen"
+
+[sub_resource type="Resource" id="Resource_qmhlf"]
+script = ExtResource("10_xhl1a")
+data = SubResource("Resource_8tq5b")
+range = 400.0
+base_cooldown = 2.5
+metadata/_custom_type_script = "uid://bos0inuhmtwu3"
+
+[resource]
+script = ExtResource("3_0mgal")
+body_scene = ExtResource("1_0hmux")
+target_data = SubResource("Resource_aod8a")
+weapon = SubResource("Resource_qmhlf")
+targeting = SubResource("Resource_fdeug")
+movement = SubResource("Resource_ksywi")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"

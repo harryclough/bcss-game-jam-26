@@ -6,7 +6,8 @@
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="4_1p60g"]
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="5_tqnav"]
 [ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://core/units/behaviours/targeting_behaviour.gd" id="6_g6jl5"]
-[ext_resource type="Script" uid="uid://cv2fjixmdxhtp" path="res://core/weapons/weapon.gd" id="8_c1vao"]
+[ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://core/weapons/payload.gd" id="7_sqclr"]
+[ext_resource type="Script" uid="uid://d045avau7xf1i" path="res://core/weapons/direct_weapon.gd" id="8_sqclr"]
 
 [sub_resource type="Resource" id="Resource_j8wfg"]
 script = ExtResource("2_j0mau")
@@ -21,21 +22,27 @@ armor_type = 1
 classed_as = 1
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
 
-[sub_resource type="Resource" id="Resource_p2xaa"]
+[sub_resource type="Resource" id="Resource_sqclr"]
 script = ExtResource("6_g6jl5")
 metadata/_custom_type_script = "uid://cd4nv02oprh8k"
 
-[sub_resource type="Resource" id="Resource_br6cx"]
-script = ExtResource("8_c1vao")
+[sub_resource type="Resource" id="Resource_cjpxt"]
+script = ExtResource("7_sqclr")
+damage = 10.0
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
+[sub_resource type="Resource" id="Resource_1p60g"]
+script = ExtResource("8_sqclr")
+payload = SubResource("Resource_cjpxt")
 base_cooldown = 1.5
 preferred_targets = 16777203
-metadata/_custom_type_script = "uid://cv2fjixmdxhtp"
+metadata/_custom_type_script = "uid://d045avau7xf1i"
 
 [resource]
 script = ExtResource("3_cjpxt")
 body_scene = ExtResource("1_sqclr")
 target_data = SubResource("Resource_a2awe")
-weapon = SubResource("Resource_br6cx")
-targeting = SubResource("Resource_p2xaa")
+weapon = SubResource("Resource_1p60g")
+targeting = SubResource("Resource_sqclr")
 movement = SubResource("Resource_j8wfg")
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"

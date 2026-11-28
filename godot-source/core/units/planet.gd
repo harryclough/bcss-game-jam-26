@@ -6,7 +6,8 @@ class_name Planet extends Targetable
 
 @onready var hurtbox: Hurtbox = $Hurtbox
 
-func _ready():
+func setup(data: TargetData):
+	target_data = data
 	hurtbox.setup(self)
 	setup_target_data(target_data)
 	$HealthBar.setup(self)
