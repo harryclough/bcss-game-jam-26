@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfcidc4l2sq1g"
-path="res://.godot/imported/attacker- fighter-rockets-idle-Sheet.png-8756117c3632aa8ff5f4e6d19741ce7e.ctex"
+uid="uid://6f5pldkmlhuq"
+path="res://.godot/imported/Attacker-Bombarbment-v2-death-Sheet.png-238b8473ed4c5fe8eeb02a9184843769.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/attacker- fighter-rockets-idle-Sheet.png"
-dest_files=["res://.godot/imported/attacker- fighter-rockets-idle-Sheet.png-8756117c3632aa8ff5f4e6d19741ce7e.ctex"]
+source_file="res://sprites/Attacker-Bombarbment-v2-death-Sheet.png"
+dest_files=["res://.godot/imported/Attacker-Bombarbment-v2-death-Sheet.png-238b8473ed4c5fe8eeb02a9184843769.ctex"]
 
 [params]
 

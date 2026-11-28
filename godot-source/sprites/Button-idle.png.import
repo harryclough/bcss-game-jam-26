@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bn3qo0l7naq6l"
-path="res://.godot/imported/attacker - fighter - laser-idealSheet.png-0d99abe824a7d6a4ae7ac4b616a34d44.ctex"
+uid="uid://4lx7tefrbisv"
+path="res://.godot/imported/Button-idle.png-8de9b312021cb8f96128dbf2778c5349.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/attacker - fighter - laser-idealSheet.png"
-dest_files=["res://.godot/imported/attacker - fighter - laser-idealSheet.png-0d99abe824a7d6a4ae7ac4b616a34d44.ctex"]
+source_file="res://sprites/Button-idle.png"
+dest_files=["res://.godot/imported/Button-idle.png-8de9b312021cb8f96128dbf2778c5349.ctex"]
 
 [params]
 
