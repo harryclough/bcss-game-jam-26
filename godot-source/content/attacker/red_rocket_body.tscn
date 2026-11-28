@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://byeo3vuomxev1"]
+
+[ext_resource type="PackedScene" uid="uid://dvaqrrylsh7nl" path="res://core/units/unit_body.tscn" id="1_7820g"]
+[ext_resource type="SpriteFrames" uid="uid://by1um2tw4mgc3" path="res://sprites/sprite_frames/Red_Rocket.tres" id="2_q1osr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3bh58"]
+size = Vector2(2, 4)
+
+[node name="UnitBody" unique_id=506580141 instance=ExtResource("1_7820g")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1230997534]
+sprite_frames = ExtResource("2_q1osr")
+animation = &"die"
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(1282907758) index="0" unique_id=708515912]
+shape = SubResource("RectangleShape2D_3bh58")

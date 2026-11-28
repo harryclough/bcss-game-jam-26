@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://njwvl3s7uwet"]
+
+[ext_resource type="PackedScene" uid="uid://dvaqrrylsh7nl" path="res://core/units/unit_body.tscn" id="1_5lc4i"]
+[ext_resource type="SpriteFrames" uid="uid://bip6wxd5bbser" path="res://sprites/sprite_frames/Blue_Orbital_Shield_Gen.tres" id="2_khd8i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q435q"]
+size = Vector2(25, 33)
+
+[node name="UnitBody" unique_id=506580141 instance=ExtResource("1_5lc4i")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1230997534]
+position = Vector2(-4, 4)
+sprite_frames = ExtResource("2_khd8i")
+animation = &"die"
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(1282907758) index="0" unique_id=708515912]
+position = Vector2(-0.5, 2.5)
+shape = SubResource("RectangleShape2D_q435q")
