@@ -34,7 +34,7 @@ metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 [sub_resource type="Resource" id="Resource_30m3j"]
 script = ExtResource("8_7o5px")
 payload = SubResource("Resource_tjk1m")
-range = 200.0
+range = 400.0
 preferred_targets = 16777201
 metadata/_custom_type_script = "uid://d045avau7xf1i"
 

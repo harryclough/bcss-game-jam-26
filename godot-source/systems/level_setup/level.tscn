@@ -20,6 +20,7 @@
 [ext_resource type="Resource" uid="uid://k7qxanfuwclm" path="res://content/attacker/red_dropship_data.tres" id="12_8wu4k"]
 [ext_resource type="Resource" uid="uid://cml7tenxfksbt" path="res://content/Defender/blue_orbital_rocket_data.tres" id="16_62uwe"]
 [ext_resource type="Resource" uid="uid://lne4v6jb5c1c" path="res://content/Defender/blue_orbital_laser_data.tres" id="18_lisdo"]
+[ext_resource type="Resource" uid="uid://dq22b5fxjybia" path="res://content/Defender/blue_fighter_laser_data.tres" id="19_1kjce"]
 
 [sub_resource type="Resource" id="Resource_yddg5"]
 script = ExtResource("3_1wdqx")
@@ -72,9 +73,15 @@ count = 4
 enemy_data = ExtResource("18_lisdo")
 metadata/_custom_type_script = "uid://jspvolwilg2f"
 
+[sub_resource type="Resource" id="Resource_axjxp"]
+script = ExtResource("10_yjenp")
+count = 4
+enemy_data = ExtResource("19_1kjce")
+metadata/_custom_type_script = "uid://jspvolwilg2f"
+
 [sub_resource type="Resource" id="Resource_1wdqx"]
 script = ExtResource("11_ohpxe")
-placements = Array[ExtResource("9_pdku5")]([SubResource("Resource_ohpxe"), SubResource("Resource_nife0")])
+placements = Array[ExtResource("9_pdku5")]([SubResource("Resource_ohpxe"), SubResource("Resource_nife0"), SubResource("Resource_axjxp")])
 metadata/_custom_type_script = "uid://bjqjycy4ykyx3"
 
 [node name="Level" type="Node2D" unique_id=2056537644]
@@ -88,3 +95,4 @@ enemies = SubResource("Resource_1wdqx")
 [node name="Combatants" type="Node" parent="." unique_id=1363524752]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=237572929]
+zoom = Vector2(0.1, 0.1)

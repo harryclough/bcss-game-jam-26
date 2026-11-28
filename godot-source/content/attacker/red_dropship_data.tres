@@ -48,7 +48,6 @@ script = ExtResource("8_pyjtd")
 data = SubResource("Resource_d7pma")
 range = 80.0
 base_cooldown = 3.0
-shield_pen = 1
 preferred_targets = 16777204
 metadata/_custom_type_script = "uid://bos0inuhmtwu3"
 

@@ -1,6 +1,27 @@
 [gd_scene format=3 uid="uid://32hhesvgi35f"]
 
 [ext_resource type="Texture2D" uid="uid://b53e52jas6pst" path="res://sprites/Shield Layer-idle-Sheet.png" id="1_afnee"]
+[ext_resource type="Texture2D" uid="uid://6h4hjhubpa37" path="res://sprites/Shield Layer-death-Sheet.png" id="1_v6q3w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bb1f5"]
+atlas = ExtResource("1_v6q3w")
+region = Rect2(0, 0, 673, 673)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flvmf"]
+atlas = ExtResource("1_v6q3w")
+region = Rect2(673, 0, 673, 673)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcltj"]
+atlas = ExtResource("1_v6q3w")
+region = Rect2(1346, 0, 673, 673)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxfor"]
+atlas = ExtResource("1_v6q3w")
+region = Rect2(2019, 0, 673, 673)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u54qn"]
+atlas = ExtResource("1_v6q3w")
+region = Rect2(2692, 0, 673, 673)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v6q3w"]
 atlas = ExtResource("1_afnee")
@@ -22,6 +43,26 @@ region = Rect2(2019, 0, 673, 673)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_bb1f5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flvmf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mcltj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vxfor")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u54qn")
+}],
+"loop": true,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_v6q3w")
 }, {
 "duration": 1.0,
@@ -40,4 +81,4 @@ animations = [{
 
 [node name="Shield" type="AnimatedSprite2D" unique_id=134424768]
 sprite_frames = SubResource("SpriteFrames_bb1f5")
-animation = &"idle"
+animation = &"die"
