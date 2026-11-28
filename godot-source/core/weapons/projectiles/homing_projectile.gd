@@ -12,13 +12,14 @@ func _physics_process(delta: float) -> void:
 	look_at(target.position)
 	rotation += PI/2
 	
-	var offset = target.position - position
-	var dist = offset.length()
-	if dist < delta * speed:
+	var diff = target.position - position
+	var dist = diff.length()
+	var offset = target.outer_radius() if target is Planet else 0.0
+	if (dist - offset) < delta * speed:
 		payload.apply(target)
 		queue_free()
 		return
-	position += delta * speed * (offset / dist)
+	position += delta * speed * (diff / dist)
 
 
 func _ready():

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cplapse7lap85" path="res://core/weapons/projectiles/collider_projectile.gd" id="1_uo3wt"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqjfs"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_32jku"]
 radius = 15.0
 
@@ -9,7 +11,7 @@ radius = 15.0
 script = ExtResource("1_uo3wt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1569999699]
-animation = &""
+sprite_frames = SubResource("SpriteFrames_hqjfs")
 
 [node name="Collider" type="Area2D" parent="." unique_id=2020688258]
 position = Vector2(1, 0)
