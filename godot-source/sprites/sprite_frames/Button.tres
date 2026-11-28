@@ -1,3 +1,31 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://b3t8em08rmsdb"]
 
+[ext_resource type="Texture2D" uid="uid://4lx7tefrbisv" path="res://sprites/Button-idle.png" id="1_3vtuv"]
+[ext_resource type="Texture2D" uid="uid://vw32oebxigk8" path="res://sprites/Button-pressed.png" id="2_l4o3f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2r2t"]
+atlas = ExtResource("1_3vtuv")
+region = Rect2(0, 0, 115, 115)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lqqc"]
+atlas = ExtResource("2_l4o3f")
+region = Rect2(0, 0, 115, 115)
+
 [resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2r2t")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lqqc")
+}],
+"loop": false,
+"name": &"pressed",
+"speed": 5.0
+}]

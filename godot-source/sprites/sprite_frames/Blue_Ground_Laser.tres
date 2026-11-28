@@ -1,3 +1,79 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://b32fsmfyqeccl"]
 
+[ext_resource type="Texture2D" uid="uid://dvxawqlte70h0" path="res://sprites/Defender-ground-laser-firing-Sheet.png" id="1_ukekw"]
+[ext_resource type="Texture2D" uid="uid://46666npa7b3n" path="res://sprites/Defender-ground-laser-death-Sheet.png" id="2_xsnqs"]
+[ext_resource type="Texture2D" uid="uid://7g7k0jjd8mj2" path="res://sprites/Defender-ground-laser-idle-Sheet.png" id="3_muu7y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7si4b"]
+atlas = ExtResource("1_ukekw")
+region = Rect2(0, 0, 27, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6fvu"]
+atlas = ExtResource("1_ukekw")
+region = Rect2(27, 0, 27, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7ia6"]
+atlas = ExtResource("1_ukekw")
+region = Rect2(54, 0, 27, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c35y4"]
+atlas = ExtResource("1_ukekw")
+region = Rect2(81, 0, 27, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aqtvs"]
+atlas = ExtResource("2_xsnqs")
+region = Rect2(0, 0, 27, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kuxdb"]
+atlas = ExtResource("2_xsnqs")
+region = Rect2(27, 0, 27, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckvr7"]
+atlas = ExtResource("2_xsnqs")
+region = Rect2(54, 0, 27, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_euqgt"]
+atlas = ExtResource("3_muu7y")
+region = Rect2(0, 0, 27, 27)
+
 [resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7si4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6fvu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7ia6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c35y4")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aqtvs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kuxdb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ckvr7")
+}],
+"loop": false,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_euqgt")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]

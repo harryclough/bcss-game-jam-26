@@ -1,3 +1,52 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://rpigv4wdyh8n"]
 
+[ext_resource type="Texture2D" uid="uid://cxwxysmvliciv" path="res://sprites/Attacker- Droppod-die-Sheet.png" id="1_e1f04"]
+[ext_resource type="Texture2D" uid="uid://dtt1oq5f8aqhj" path="res://sprites/Attacker- Droppod-idle-Sheet.png" id="2_yuqwl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sre0"]
+atlas = ExtResource("1_e1f04")
+region = Rect2(0, 0, 6, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8u76v"]
+atlas = ExtResource("1_e1f04")
+region = Rect2(6, 0, 6, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqk3o"]
+atlas = ExtResource("1_e1f04")
+region = Rect2(12, 0, 6, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpqlk"]
+atlas = ExtResource("2_yuqwl")
+region = Rect2(0, 0, 6, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssk0w"]
+atlas = ExtResource("2_yuqwl")
+region = Rect2(6, 0, 6, 8)
+
 [resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sre0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8u76v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqk3o")
+}],
+"loop": false,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpqlk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssk0w")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
