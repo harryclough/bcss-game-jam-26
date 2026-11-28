@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://dq22b5fxjybia"]
+
+[ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://core/units/unit_data.gd" id="1_pcwmk"]
+[ext_resource type="PackedScene" uid="uid://db2n0tlsmrp60" path="res://content/Defender/blue_fighter_laser_body.tscn" id="1_qqvdv"]
+[ext_resource type="Script" uid="uid://ik2gyv4b4ll8" path="res://core/units/behaviours/movement_ship.gd" id="2_7iapv"]
+[ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="4_35gb0"]
+[ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://content/teams/enemy_team.tres" id="5_o3b36"]
+[ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://core/units/behaviours/targeting_behaviour.gd" id="6_afw76"]
+[ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://core/weapons/payload.gd" id="7_j3dte"]
+[ext_resource type="Script" uid="uid://d045avau7xf1i" path="res://core/weapons/direct_weapon.gd" id="8_ogg45"]
+
+[sub_resource type="Resource" id="Resource_ux3cd"]
+script = ExtResource("2_7iapv")
+speed = 100.0
+metadata/_custom_type_script = "uid://ik2gyv4b4ll8"
+
+[sub_resource type="Resource" id="Resource_0efsc"]
+script = ExtResource("4_35gb0")
+display_name = "fighter"
+team = ExtResource("5_o3b36")
+armor_type = 1
+classed_as = 1
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_d1n66"]
+script = ExtResource("6_afw76")
+metadata/_custom_type_script = "uid://cd4nv02oprh8k"
+
+[sub_resource type="Resource" id="Resource_7vych"]
+script = ExtResource("7_j3dte")
+damage = 2.0
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
+[sub_resource type="Resource" id="Resource_q5ash"]
+script = ExtResource("8_ogg45")
+payload = SubResource("Resource_7vych")
+preferred_targets = 16777203
+metadata/_custom_type_script = "uid://d045avau7xf1i"
+
+[resource]
+script = ExtResource("1_pcwmk")
+body_scene = ExtResource("1_qqvdv")
+target_data = SubResource("Resource_0efsc")
+weapon = SubResource("Resource_q5ash")
+targeting = SubResource("Resource_d1n66")
+movement = SubResource("Resource_ux3cd")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
