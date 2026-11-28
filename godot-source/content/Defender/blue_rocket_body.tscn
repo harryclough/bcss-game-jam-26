@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://brwm2cs6icy1o"]
+
+[ext_resource type="PackedScene" uid="uid://bmw3p77ksnrft" path="res://core/weapons/projectiles/homing_projectile_body.tscn" id="1_lsmc7"]
+[ext_resource type="SpriteFrames" uid="uid://bayt6el5lc6sg" path="res://sprites/sprite_frames/Blue_Rocket.tres" id="2_cq12a"]
+
+[node name="HomingProjectileBody" unique_id=1522517304 instance=ExtResource("1_lsmc7")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1569999699]
+sprite_frames = ExtResource("2_cq12a")
+animation = &"die"
