@@ -18,7 +18,6 @@ metadata/_custom_type_script = "uid://ik2gyv4b4ll8"
 
 [sub_resource type="Resource" id="Resource_56mv8"]
 script = ExtResource("4_103o4")
-display_name = "fighter"
 team = ExtResource("5_frfo4")
 armor_type = 1
 classed_as = 1

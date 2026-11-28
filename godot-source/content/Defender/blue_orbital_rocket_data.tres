@@ -17,7 +17,6 @@ metadata/_custom_type_script = "uid://bq651dodkekh3"
 
 [sub_resource type="Resource" id="Resource_16ru3"]
 script = ExtResource("4_uph27")
-display_name = "orital"
 team = ExtResource("5_1wmkb")
 max_hp = 50.0
 armor_type = 2

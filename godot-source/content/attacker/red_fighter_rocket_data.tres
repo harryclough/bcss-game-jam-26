@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://myx0avyiq23s" path="res://content/attacker/red_fighter_rocket_body.tscn" id="1_3r7e4"]
 [ext_resource type="Script" uid="uid://ik2gyv4b4ll8" path="res://core/units/behaviours/movement_ship.gd" id="2_1ibx7"]
-[ext_resource type="SpriteFrames" uid="uid://gw22x5xsltuu" path="res://sprites/sprite_frames/Red_Fighter_laser.tres" id="3_1ibx7"]
+[ext_resource type="SpriteFrames" uid="uid://b7frgyrw3o5y0" path="res://sprites/sprite_frames/Red_Fighter_Rocket.tres" id="3_1ibx7"]
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://core/units/unit_data.gd" id="3_ic2si"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="4_8jopo"]
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="5_igfqe"]
