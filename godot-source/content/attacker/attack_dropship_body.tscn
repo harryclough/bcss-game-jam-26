@@ -3,22 +3,22 @@
 [ext_resource type="PackedScene" uid="uid://dvaqrrylsh7nl" path="res://core/units/unit_body.tscn" id="1_fd10d"]
 [ext_resource type="Texture2D" uid="uid://bpm2l7fvj8ho6" path="res://sprites/Attackers-dropship-idle-Sheet.png" id="2_mokug"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ybn3y"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_mokug"]
 atlas = ExtResource("2_mokug")
-region = Rect2(0, 0, 59, 17)
+region = Rect2(0, 0, 76, 41)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3n3n4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_j33dh"]
 atlas = ExtResource("2_mokug")
-region = Rect2(59, 0, 59, 17)
+region = Rect2(76, 0, 76, 41)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j33dh"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ybn3y")
+"texture": SubResource("AtlasTexture_mokug")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3n3n4")
+"texture": SubResource("AtlasTexture_j33dh")
 }],
 "loop": true,
 "name": &"idle",

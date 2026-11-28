@@ -10,5 +10,6 @@ func spawn(planet: Planet, units_root: Node):
 		return
 	for i in count:
 		var angle = initial_angle + i * TAU / count
-		var pos = planet.position + radius * Vector2.UP.rotated(angle)
+		var offset = (planet.radius + radius) * Vector2.UP.rotated(angle)
+		var pos = planet.position + offset
 		enemy_data.spawn(planet, units_root, pos, 0)

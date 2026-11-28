@@ -1,0 +1,91 @@
+class_name Planet extends Targetable
+
+signal shield_damaged(amount: float)
+signal shield_broken(remaining: int)
+
+@onready var collision: CollisionShape2D = $Hurtbox/CollisionCircle
+@onready var hurtbox: Hurtbox = $Hurtbox
+
+var collision_circle: CircleShape2D
+var radius: float
+var shields: Array[ShieldData] = []
+var shield_nodes: Array[Node2D] = []
+
+
+func setup(data: PlanetData) -> void:
+	# Give this planet its own shape so resizing doesn't affect others
+	collision_circle = collision.shape.duplicate()
+	collision.shape = collision_circle
+	radius = collision_circle.radius
+
+	hurtbox.setup(self)
+	setup_target_data(data.target_data)
+	$HealthBar.setup(self)
+
+	var shield_radius := radius
+	for template in data.shields:
+		var shield_data: ShieldData = template.duplicate()
+		shield_radius += shield_data.extra_radius
+		shield_data.actual_radius = shield_radius
+		shields.append(shield_data)
+
+		var shield = data.shield_scene.instantiate() as AnimatedSprite2D
+		shield.scale = Vector2.ONE * (shield_radius / data.shield_sprite_radius)
+		add_child(shield)
+		shield.position = position
+		shield_nodes.append(shield)
+
+	collision_circle.radius = outer_radius()
+	update_target_class()
+
+func outer_radius() -> float:
+	return radius if shields.is_empty() else shields.back().actual_radius
+
+func shield_depth() -> int:
+	return shields.size()
+
+func target_shield_depth(target: Targetable) -> int:
+	if target == self:
+		return 0
+	if target.team.team_id != team.team_id:
+		return 0
+	return point_shield_depth(target.global_position)
+
+func point_shield_depth(point: Vector2) -> int:
+	var dist_sqr := global_position.distance_squared_to(point)
+	# shields are ordered inner -> outer; count the ones containing the point
+	for i in shields.size():
+		var r := shields[i].actual_radius
+		if dist_sqr <= r * r:
+			return shields.size() - i
+	return 0
+
+func update_target_class():
+	if shields.size() > 0:
+		target_types = TargetType.BARRIER
+	else:
+		target_types = TargetType.PLANET
+
+func take_damage(amount: float) -> void:
+	if not shields.is_empty():
+		damage_shield(amount)
+		return
+
+	if hp <= 0:
+		return
+	hp -= amount
+	damaged.emit.call_deferred(amount)
+	if hp <= 0:
+		died.emit(self)
+		_die.call_deferred()
+
+func damage_shield(amount: float) -> void:
+	var shield: ShieldData = shields.back()
+	shield.hp -= amount
+	shield_damaged.emit.call_deferred(amount)
+	if shield.hp <= 0:
+		shields.pop_back()
+		shield_nodes.pop_back().queue_free()
+		collision_circle.set_deferred("radius", outer_radius())
+		shield_broken.emit.call_deferred(shields.size())
+		update_target_class()

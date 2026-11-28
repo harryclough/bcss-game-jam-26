@@ -4,7 +4,7 @@ class_name Payload extends Resource
 @export var damage_type: DamageType = DamageType.STANDARD
 
 enum DamageType {
-	STANDARD,     
+	STANDARD,
 	FLAK,
 	PENETRATING,
 	BOARDING,
@@ -20,7 +20,6 @@ const NEGLIGABLE  = 0.05
 
 func apply(target: Targetable):
 	var effective_damage = damage * damage_mult(target)
-	print(effective_damage)
 	target.take_damage(effective_damage)
 
 func damage_mult(target: Targetable):

@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://core/units/unit_data.gd" id="3_cloil"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="4_txy31"]
 [ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://content/teams/enemy_team.tres" id="5_4kpvu"]
-[ext_resource type="Script" uid="uid://bcfugb5pm1642" path="res://core/units/behaviours/in_range_targetting.gd" id="6_kaol5"]
+[ext_resource type="Script" uid="uid://bcfugb5pm1642" path="res://core/units/behaviours/in_range_targeting.gd" id="6_kaol5"]
 [ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://core/weapons/payload.gd" id="7_owor6"]
 [ext_resource type="Script" uid="uid://d045avau7xf1i" path="res://core/weapons/direct_weapon.gd" id="8_kaol5"]
 

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://32hhesvgi35f"]
+
+[ext_resource type="Texture2D" uid="uid://b53e52jas6pst" path="res://sprites/Shield Layer-idle-Sheet.png" id="1_afnee"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6q3w"]
+atlas = ExtResource("1_afnee")
+region = Rect2(0, 0, 673, 673)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_04dhs"]
+atlas = ExtResource("1_afnee")
+region = Rect2(673, 0, 673, 673)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qeiq5"]
+atlas = ExtResource("1_afnee")
+region = Rect2(1346, 0, 673, 673)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nkre1"]
+atlas = ExtResource("1_afnee")
+region = Rect2(2019, 0, 673, 673)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bb1f5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6q3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_04dhs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qeiq5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nkre1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Shield" type="AnimatedSprite2D" unique_id=134424768]
+sprite_frames = SubResource("SpriteFrames_bb1f5")
+animation = &"idle"

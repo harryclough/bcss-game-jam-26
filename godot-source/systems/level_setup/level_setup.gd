@@ -1,7 +1,6 @@
 extends Node
 
-@export var planet: Planet
-@export var planet_data: TargetData
+@export var planet_data: PlanetData
 @export var player_data: PlayerData
 @export var enemies: LevelEnemies
 
@@ -9,6 +8,8 @@ extends Node
 @onready var combatants: Node = $Combatants
 
 func _ready():
+	var planet = planet_data.scene.instantiate() as Planet
+	combatants.add_child(planet)
 	planet.setup(planet_data)
 	placer.setup(player_data.placeables, planet, combatants, player_data.player_team)
 	enemies.spawn_all(planet, combatants)

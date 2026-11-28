@@ -16,7 +16,7 @@ func should_retarget() -> bool:
 	return unit.target == null
 
 func is_candidate(t: Targetable) -> bool:
-	return unit.is_hostile(t)
+	return unit.is_hostile(t) and unit.weapon.can_pen_shield(t)
 
 func find_best() -> Targetable:
 	var best: Targetable = null

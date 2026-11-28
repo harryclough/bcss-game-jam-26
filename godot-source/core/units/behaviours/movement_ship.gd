@@ -13,7 +13,7 @@ func move(delta: float):
 	var target_dist = unit.position.distance_to(target.position)
 	var desired_range = DESIRED_RANGE * unit.weapon.range
 	if target is Planet:
-		desired_range += target.radius
+		desired_range += target.outer_radius()
 	if target_dist >= desired_range:
 		var effective_speed = min(speed * delta, target_dist - desired_range)
 		unit.position += effective_speed * unit.position.direction_to(target.position)

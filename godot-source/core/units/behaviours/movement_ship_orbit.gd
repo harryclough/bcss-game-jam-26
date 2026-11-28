@@ -12,7 +12,6 @@ func move(delta: float):
 	
 	var theta = unit.planet.get_angle_to(unit.position)
 	var t = sin(theta)
-	print(theta)
 	var tangent = sign(t) * Vector2((-target.position.y + unit.position.y), target.position.x - unit.position.x)
 	#var direction = lerp()
 	unit.position += speed * delta * tangent.normalized()

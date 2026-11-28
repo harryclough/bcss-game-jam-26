@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://dibv6e5i4c28h"]
 
-[ext_resource type="Script" uid="uid://ceyhcfxfxb6v8" path="res://core/units/planet.gd" id="1_p2qn2"]
+[ext_resource type="Script" uid="uid://ceyhcfxfxb6v8" path="res://core/units/planet/planet.gd" id="1_p2qn2"]
 [ext_resource type="Texture2D" uid="uid://ckocghdvhsn1i" path="res://sprites/palnet green.png" id="2_p2qn2"]
 [ext_resource type="Script" uid="uid://c335fh5n1hlqa" path="res://core/units/hurtbox.gd" id="3_f2p36"]
 [ext_resource type="Script" uid="uid://c5maniu40dnnv" path="res://core/units/health_bar.gd" id="4_rs65v"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p0hpv"]
+resource_local_to_scene = true
 radius = 80.00625
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mr0i5"]
@@ -27,7 +28,7 @@ collision_layer = 2
 monitoring = false
 script = ExtResource("3_f2p36")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2002612913]
+[node name="CollisionCircle" type="CollisionShape2D" parent="Hurtbox" unique_id=2002612913]
 shape = SubResource("CircleShape2D_p0hpv")
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1307448049]

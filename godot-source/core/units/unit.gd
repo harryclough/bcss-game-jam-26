@@ -63,7 +63,7 @@ func is_hostile(target: Targetable) -> bool:
 	return target.team.team_id != team.team_id
 
 func can_reach(t: Targetable) -> bool:
-	var offset = t.radius if t is Planet else 0.0
+	var offset = t.outer_radius() if t is Planet else 0.0
 	return position.distance_to(t.position) <= weapon.range + offset
 
 func in_range() -> bool:

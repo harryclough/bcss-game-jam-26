@@ -2,19 +2,44 @@
 
 [ext_resource type="Script" uid="uid://bq2ucyg16bufi" path="res://systems/level_setup/level_setup.gd" id="1_80o5a"]
 [ext_resource type="Script" uid="uid://yr0jv8srgjgc" path="res://systems/level_setup/placeable.gd" id="2_2haax"]
-[ext_resource type="Resource" uid="uid://1muefmya4hml" path="res://content/objectives/planet_target_data.tres" id="2_oh2ad"]
+[ext_resource type="Script" uid="uid://b5scbffu75uvn" path="res://core/units/planet/planet_data.gd" id="2_nife0"]
+[ext_resource type="Script" uid="uid://b3qbkwgms1wp0" path="res://core/units/planet/shield_data.gd" id="3_1wdqx"]
 [ext_resource type="Script" uid="uid://dqdxform8tn2g" path="res://systems/level_setup/player_data.gd" id="3_cepji"]
 [ext_resource type="Resource" uid="uid://0rqjk0gapfm4" path="res://content/attacker/attack_fighter_data.tres" id="4_oh2ad"]
 [ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://content/objectives/planet.tscn" id="4_p6jq5"]
+[ext_resource type="PackedScene" uid="uid://32hhesvgi35f" path="res://content/objectives/shield.tscn" id="4_yddg5"]
+[ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="5_3hwif"]
 [ext_resource type="PackedScene" uid="uid://cjf2kg5ewaxvf" path="res://systems/level_setup/placer.tscn" id="5_tu6bm"]
 [ext_resource type="Resource" uid="uid://1keursbbnndw" path="res://content/attacker/attack_rocket_data.tres" id="6_rcgrk"]
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="6_yblo2"]
+[ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://content/teams/enemy_team.tres" id="6_yddg5"]
 [ext_resource type="Resource" uid="uid://dw2qy3i8q6rhi" path="res://content/attacker/attack_dropship_data.tres" id="8_bjvnu"]
 [ext_resource type="Script" uid="uid://d4nyamf0u0771" path="res://systems/level_setup/enemy_placement.gd" id="9_pdku5"]
 [ext_resource type="Resource" uid="uid://bg3olis5nbqxk" path="res://content/test/test_miss_plat_data.tres" id="10_ohpxe"]
-[ext_resource type="Script" uid="uid://jspvolwilg2f" path="res://systems/level_setup/radial_enemies.gd" id="10_yjenp"]
+[ext_resource type="Script" uid="uid://jspvolwilg2f" path="res://systems/level_setup/radial_enemy_placement.gd" id="10_yjenp"]
 [ext_resource type="Script" uid="uid://bjqjycy4ykyx3" path="res://systems/level_setup/level_enemies.gd" id="11_ohpxe"]
 [ext_resource type="Resource" uid="uid://tajlod3re2oq" path="res://content/test/test_direct_plat_data.tres" id="12_ohpxe"]
+
+[sub_resource type="Resource" id="Resource_yddg5"]
+script = ExtResource("3_1wdqx")
+metadata/_custom_type_script = "uid://b3qbkwgms1wp0"
+
+[sub_resource type="Resource" id="Resource_vjwto"]
+script = ExtResource("5_3hwif")
+display_name = "Planet"
+team = ExtResource("6_yddg5")
+max_hp = 250.0
+armor_type = 3
+classed_as = 4
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_3hwif"]
+script = ExtResource("2_nife0")
+scene = ExtResource("4_p6jq5")
+target_data = SubResource("Resource_vjwto")
+shield_scene = ExtResource("4_yddg5")
+shields = Array[ExtResource("3_1wdqx")]([SubResource("Resource_yddg5")])
+metadata/_custom_type_script = "uid://b5scbffu75uvn"
 
 [sub_resource type="Resource" id="Resource_2haax"]
 script = ExtResource("3_cepji")
@@ -22,35 +47,32 @@ placeables = Array[ExtResource("2_2haax")]([ExtResource("8_bjvnu"), ExtResource(
 player_team = ExtResource("6_yblo2")
 metadata/_custom_type_script = "uid://dqdxform8tn2g"
 
-[sub_resource type="Resource" id="Resource_nife0"]
+[sub_resource type="Resource" id="Resource_ohpxe"]
 script = ExtResource("10_yjenp")
-radius = 120
+radius = 80
 count = 3
 enemy_data = ExtResource("10_ohpxe")
 metadata/_custom_type_script = "uid://jspvolwilg2f"
 
-[sub_resource type="Resource" id="Resource_yjenp"]
+[sub_resource type="Resource" id="Resource_nife0"]
 script = ExtResource("10_yjenp")
-radius = 200
-initial_angle = 0.2617993877991494
+radius = 160
+initial_angle = 0.5235987755982988
 count = 4
 enemy_data = ExtResource("12_ohpxe")
 metadata/_custom_type_script = "uid://jspvolwilg2f"
 
 [sub_resource type="Resource" id="Resource_1wdqx"]
 script = ExtResource("11_ohpxe")
-placements = Array[ExtResource("9_pdku5")]([SubResource("Resource_nife0"), SubResource("Resource_yjenp")])
+placements = Array[ExtResource("9_pdku5")]([SubResource("Resource_ohpxe"), SubResource("Resource_nife0")])
 metadata/_custom_type_script = "uid://bjqjycy4ykyx3"
 
-[node name="Level" type="Node2D" unique_id=2056537644 node_paths=PackedStringArray("planet")]
+[node name="Level" type="Node2D" unique_id=2056537644]
 script = ExtResource("1_80o5a")
-planet = NodePath("Combatants/Planet")
-planet_data = ExtResource("2_oh2ad")
+planet_data = SubResource("Resource_3hwif")
 player_data = SubResource("Resource_2haax")
 enemies = SubResource("Resource_1wdqx")
 
 [node name="PlayerPlacer" parent="." unique_id=975032318 instance=ExtResource("5_tu6bm")]
 
 [node name="Combatants" type="Node" parent="." unique_id=1363524752]
-
-[node name="Planet" parent="Combatants" unique_id=1896542680 instance=ExtResource("4_p6jq5")]

@@ -2,6 +2,7 @@ class_name Weapon extends Resource
 
 @export var range := 50.0
 @export var base_cooldown := 2.0
+@export var shield_pen = 0
 
 var cooldown: float
 var unit: Unit
@@ -13,6 +14,11 @@ var preferred_targets: int = 0xFFFFFF
 func is_preferred(target: Targetable) -> bool:
 	return (target.target_types & preferred_targets) != 0
 
+func can_pen_shield(target: Targetable) -> bool:
+	if not unit.planet or not is_instance_valid(unit.planet):
+		return true
+	var target_depth = unit.planet.target_shield_depth(target)
+	return target_depth <= shield_pen
 
 func setup(unit: Unit):
 	self.unit = unit
