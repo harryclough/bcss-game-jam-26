@@ -7,7 +7,7 @@
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="5_igfqe"]
 [ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://core/units/behaviours/targeting_behaviour.gd" id="6_cvchq"]
 [ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://core/weapons/payload.gd" id="7_8l64g"]
-[ext_resource type="PackedScene" uid="uid://byeo3vuomxev1" path="res://content/attacker/Red_rocket_body.tscn" id="8_aivd5"]
+[ext_resource type="PackedScene" uid="uid://byeo3vuomxev1" path="res://content/attacker/red_rocket_body.tscn" id="8_aivd5"]
 [ext_resource type="Script" uid="uid://c4p4v7ruxlhen" path="res://core/weapons/projectiles/projectile_data.gd" id="9_qcb0x"]
 [ext_resource type="Script" uid="uid://bos0inuhmtwu3" path="res://core/weapons/projectile_weapon.gd" id="10_glkei"]
 

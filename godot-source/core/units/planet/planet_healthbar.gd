@@ -27,6 +27,7 @@ func _on_damaged(amount: float):
 	value = planet.outer_hp()
 
 func _on_shield_destroyed(remaining: int):
+	max_value = planet.outer_hp()
 	value = planet.outer_hp()
 	recolor(remaining > 0)
 

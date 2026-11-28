@@ -9,7 +9,19 @@ func update(delta: float):
 	if not is_instance_valid(unit.target):
 		unit.target = null
 	if should_retarget():
-		unit.target = find_best()
+		var target = find_best()
+		unit.target = target
+		if target is Planet:
+			target.shield_broken.connect(_on_shield_broken)
+
+func deselect_target():
+	if unit.target is Planet:
+		unit.target.shield_broken.disconnect(_on_shield_broken)
+	unit.target = null
+
+func _on_shield_broken(remaining: int):
+	if is_instance_valid(unit):
+		deselect_target()
 
 # Override points
 func should_retarget() -> bool:
