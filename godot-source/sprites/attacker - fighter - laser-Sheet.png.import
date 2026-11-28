@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfcidc4l2sq1g"
-path="res://.godot/imported/attacker- fighter-rockets-idle-Sheet.png-8756117c3632aa8ff5f4e6d19741ce7e.ctex"
+uid="uid://d3mcqdw1108s8"
+path="res://.godot/imported/attacker - fighter - laser-Sheet.png-9c22d4cf3ab372c08a4e29714697f7f2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/attacker- fighter-rockets-idle-Sheet.png"
-dest_files=["res://.godot/imported/attacker- fighter-rockets-idle-Sheet.png-8756117c3632aa8ff5f4e6d19741ce7e.ctex"]
+source_file="res://sprites/attacker - fighter - laser-Sheet.png"
+dest_files=["res://.godot/imported/attacker - fighter - laser-Sheet.png-9c22d4cf3ab372c08a4e29714697f7f2.ctex"]
 
 [params]
 
