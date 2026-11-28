@@ -35,6 +35,7 @@ metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 script = ExtResource("8_sqclr")
 payload = SubResource("Resource_cjpxt")
 base_cooldown = 1.5
+shield_pen = 1
 preferred_targets = 16777203
 metadata/_custom_type_script = "uid://d045avau7xf1i"
 

@@ -10,11 +10,13 @@ class_name UnitData extends Placeable
 
 var unit_base_scene = preload("res://core/units/unit.tscn")
 
-func spawn(planet: Planet, units_root: Node, position: Vector2, rotation: float):
+func spawn(planet: Planet, units_root: Node, position: Vector2, rotation: float) -> Unit:
 	var unit = unit_base_scene.instantiate() as Unit
 	if unit == null:
 		push_error("Unit scene is not an instance of a unit.")
+		return null
 	unit.position = position
 	unit.setup(self, planet, units_root)
 	unit.body.rotation = rotation
 	units_root.add_child(unit)
+	return unit

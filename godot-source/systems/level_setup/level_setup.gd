@@ -8,9 +8,7 @@ extends Node
 @onready var combatants: Node = $Combatants
 
 func _ready():
-	var planet = planet_data.scene.instantiate() as Planet
-	combatants.add_child(planet)
-	planet.setup(planet_data)
+	var planet = planet_data.spawn(combatants)
 	placer.setup(player_data.placeables, planet, combatants, player_data.player_team)
 	enemies.spawn_all(planet, combatants)
 

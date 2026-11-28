@@ -12,7 +12,7 @@ var shields: Array[ShieldData] = []
 var shield_nodes: Array[Node2D] = []
 
 
-func setup(data: PlanetData) -> void:
+func setup(data: PlanetData, units_root: Node) -> void:
 	# Give this planet its own shape so resizing doesn't affect others
 	collision_circle = collision.shape.duplicate()
 	collision.shape = collision_circle
@@ -33,6 +33,12 @@ func setup(data: PlanetData) -> void:
 		shield.scale = Vector2.ONE * (shield_radius / data.shield_sprite_radius)
 		add_child(shield)
 		shield.position = position
+		shield.play(Unit.STATE_IDLE)
+		
+		if data.generator_unit:
+			var gen_rad = shield_radius + data.generator_radius
+			var pos = position + gen_rad * Vector2.UP
+			var generator = data.generator_unit.spawn(self, units_root, pos, 0)
 		shield_nodes.append(shield)
 
 	collision_circle.radius = outer_radius()
@@ -61,10 +67,12 @@ func point_shield_depth(point: Vector2) -> int:
 	return 0
 
 func update_target_class():
-	if shields.size() > 0:
-		target_types = TargetType.BARRIER
-	else:
+	if shields.is_empty():
 		target_types = TargetType.PLANET
+		armor_type = ArmorType.PLANET
+	else:
+		target_types = TargetType.BARRIER
+		armor_type = ArmorType.BARRIER
 
 func take_damage(amount: float) -> void:
 	if not shields.is_empty():

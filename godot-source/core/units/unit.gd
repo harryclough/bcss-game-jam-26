@@ -34,6 +34,7 @@ func setup(data: UnitData, planet: Planet, units_root: Node, upgrades=[]):
 	movement.setup(self)
 	targeting = stats.targeting.duplicate()
 	targeting.setup(self)
+	
 	weapon = stats.weapon.duplicate()
 	weapon.setup(self)
 	

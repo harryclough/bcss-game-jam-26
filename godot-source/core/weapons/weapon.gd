@@ -36,4 +36,4 @@ func fire():
 		_fire()
 
 func _fire(): # Override in subclasses
-	push_error("Abstract method called")
+	pass

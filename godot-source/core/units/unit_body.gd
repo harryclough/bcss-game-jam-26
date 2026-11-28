@@ -44,7 +44,7 @@ func _on_anim_finished():
 
 func become_corpse():
 	hurtbox.monitorable = false
-	reparent(get_tree().current_scene)   # keeps its global position
+	reparent(get_tree().current_scene)
 	if sprite.sprite_frames.has_animation(Unit.STATE_DIE):
 		play_state(Unit.STATE_DIE)
 		await sprite.animation_finished
