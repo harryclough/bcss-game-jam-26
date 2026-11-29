@@ -18,6 +18,7 @@ func setup(data: PlanetData, units_root: Node) -> void:
 	collision_circle = collision.shape.duplicate()
 	collision.shape = collision_circle
 	radius = collision_circle.radius
+	rotation_speed = data.rotation_speed
 
 	hurtbox.setup(self)
 	setup_target_data(data.target_data)
@@ -44,7 +45,7 @@ func setup(data: PlanetData, units_root: Node) -> void:
 
 	collision_circle.radius = outer_radius()
 	update_target_class()
-	%HealthBar.setup(self, data.shield_bar_color)
+	%HealthBar.setup(self, data.base_hp_color, data.shield_hp_color)
 
 func _process(delta: float):
 	%Body.rotate(delta * rotation_speed)

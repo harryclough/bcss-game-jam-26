@@ -40,7 +40,7 @@ func take_damage(amount: float):
 		died.emit(self)
 		_die.call_deferred()
 
-func can_target() -> bool:
+func is_targetable() -> bool:
 	return targetable
 
 func kill():

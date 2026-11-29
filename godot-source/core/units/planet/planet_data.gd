@@ -2,6 +2,7 @@ class_name PlanetData extends Resource
 
 @export var scene: PackedScene
 @export var target_data: TargetData
+@export var rotation_speed: float = 0.5
 
 @export_category("Shields")
 @export var shield_scene: PackedScene
@@ -11,7 +12,9 @@ class_name PlanetData extends Resource
 @export_range(0, 360, 1, "radians_as_degrees")
 var generator_angle: float = 0.0
 @export var shields: Array[ShieldData] = []
-@export var shield_bar_color: Color
+
+@export var base_hp_color: Color
+@export var shield_hp_color: Color
 
 func spawn(units_root: Node) -> Planet:
 	var planet = scene.instantiate() as Planet

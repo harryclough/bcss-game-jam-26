@@ -24,5 +24,6 @@ target_data = ExtResource("6_oi8pd")
 shield_scene = ExtResource("4_uufmp")
 generator_unit = ExtResource("1_rtj2r")
 shields = Array[ExtResource("5_6iljc")]([SubResource("Resource_l6irx"), SubResource("Resource_i5rwx")])
-shield_bar_color = Color(1.1551381e-06, 0.41461322, 0.9922262, 1)
+base_hp_color = Color(0.80813736, 3.272891e-06, 7.70092e-07, 1)
+shield_hp_color = Color(0.86116445, 0.7560202, 0, 1)
 metadata/_custom_type_script = "uid://b5scbffu75uvn"
