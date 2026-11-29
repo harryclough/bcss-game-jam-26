@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://ysnpfps3mlvy"]
 
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://core/units/unit_data.gd" id="1_5tdpr"]
-[ext_resource type="PackedScene" uid="uid://njwvl3s7uwet" path="res://content/Defender/blue_orbital_shield_gen_body.tscn" id="1_vt8p5"]
+[ext_resource type="PackedScene" uid="uid://njwvl3s7uwet" path="res://content/defender/blue_orbital_shield_gen_body.tscn" id="1_vt8p5"]
 [ext_resource type="Script" uid="uid://bq651dodkekh3" path="res://core/units/behaviours/movement_orbit.gd" id="2_nrv7x"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="4_j7011"]
 [ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://content/teams/enemy_team.tres" id="5_0utc7"]

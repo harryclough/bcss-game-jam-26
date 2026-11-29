@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://dksjnexc4e0xj"]
+
+[ext_resource type="Script" uid="uid://d4nyamf0u0771" path="res://core/level/enemy_placement.gd" id="1_bn41e"]
+[ext_resource type="Resource" uid="uid://b75v2gnvyx3vf" path="res://content/defender/blue_ground_rocket_data.tres" id="2_uyt05"]
+[ext_resource type="Script" uid="uid://jspvolwilg2f" path="res://core/level/radial_enemy_placement.gd" id="3_avhg7"]
+[ext_resource type="Resource" uid="uid://ysnpfps3mlvy" path="res://content/defender/blue_orbital_shield_gen_data.tres" id="4_61a5q"]
+[ext_resource type="Resource" uid="uid://dq22b5fxjybia" path="res://content/defender/blue_fighter_laser_data.tres" id="4_avhg7"]
+[ext_resource type="Resource" uid="uid://dg2xd3uc81qm6" path="res://content/defender/blue_fighter_rocket_data.tres" id="5_61a5q"]
+[ext_resource type="Script" uid="uid://bjqjycy4ykyx3" path="res://core/level/level_enemies.gd" id="5_kliag"]
+[ext_resource type="Resource" uid="uid://bcxhqo4utjga7" path="res://content/default_player_data.tres" id="7_ml0cc"]
+[ext_resource type="Resource" uid="uid://ecmxey72b1nt" path="res://content/defender/blue_ground_shield_gen_data.tres" id="8_hf4v1"]
+[ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://core/level/level_data.gd" id="8_m1m1u"]
+[ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://content/objectives/planet.tscn" id="9_vn867"]
+[ext_resource type="Script" uid="uid://b5scbffu75uvn" path="res://core/units/planet/planet_data.gd" id="10_uark2"]
+[ext_resource type="PackedScene" uid="uid://32hhesvgi35f" path="res://content/objectives/shield.tscn" id="11_pa4nv"]
+[ext_resource type="Script" uid="uid://b3qbkwgms1wp0" path="res://core/units/planet/shield_data.gd" id="12_ep7sm"]
+[ext_resource type="Resource" uid="uid://1muefmya4hml" path="res://content/objectives/planet_target_data.tres" id="13_wl7y6"]
+
+[sub_resource type="Resource" id="Resource_f2hq7"]
+script = ExtResource("3_avhg7")
+enemy_data = ExtResource("4_61a5q")
+metadata/_custom_type_script = "uid://jspvolwilg2f"
+
+[sub_resource type="Resource" id="Resource_pwrc5"]
+script = ExtResource("3_avhg7")
+count = 2
+enemy_data = ExtResource("4_avhg7")
+metadata/_custom_type_script = "uid://jspvolwilg2f"
+
+[sub_resource type="Resource" id="Resource_ml0cc"]
+script = ExtResource("3_avhg7")
+enemy_data = ExtResource("5_61a5q")
+metadata/_custom_type_script = "uid://jspvolwilg2f"
+
+[sub_resource type="Resource" id="Resource_avhg7"]
+script = ExtResource("3_avhg7")
+enemy_data = ExtResource("2_uyt05")
+metadata/_custom_type_script = "uid://jspvolwilg2f"
+
+[sub_resource type="Resource" id="Resource_jcmed"]
+script = ExtResource("5_kliag")
+placements = Array[ExtResource("1_bn41e")]([SubResource("Resource_f2hq7"), SubResource("Resource_pwrc5"), SubResource("Resource_ml0cc"), SubResource("Resource_avhg7")])
+metadata/_custom_type_script = "uid://bjqjycy4ykyx3"
+
+[sub_resource type="Resource" id="Resource_7endv"]
+script = ExtResource("12_ep7sm")
+hp = 100.0
+metadata/_custom_type_script = "uid://b3qbkwgms1wp0"
+
+[sub_resource type="Resource" id="Resource_ksi33"]
+script = ExtResource("10_uark2")
+scene = ExtResource("9_vn867")
+target_data = ExtResource("13_wl7y6")
+shield_scene = ExtResource("11_pa4nv")
+generator_unit = ExtResource("8_hf4v1")
+shields = Array[ExtResource("12_ep7sm")]([SubResource("Resource_7endv")])
+base_hp_color = Color(0.80813736, 3.272891e-06, 7.70092e-07, 1)
+shield_hp_color = Color(0.86116445, 0.7560202, 0, 1)
+metadata/_custom_type_script = "uid://b5scbffu75uvn"
+
+[resource]
+script = ExtResource("8_m1m1u")
+level_name = "BaseLevel"
+planet_data = SubResource("Resource_ksi33")
+player_data = ExtResource("7_ml0cc")
+enemies = SubResource("Resource_jcmed")
+metadata/_custom_type_script = "uid://bcb1mlpgo1yte"

@@ -1,16 +1,30 @@
 [gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://bms8ovonyve4y"]
 
+[ext_resource type="Script" uid="uid://yr0jv8srgjgc" path="res://core/level/placeable.gd" id="2_awx70"]
+[ext_resource type="Resource" uid="uid://dfsx2l4kf4q27" path="res://content/attacker/red_fighter_laser_data.tres" id="3_hipwj"]
+[ext_resource type="Resource" uid="uid://bed18ubw3xwuk" path="res://content/attacker/red_fighter_rocket_data.tres" id="4_de06q"]
+[ext_resource type="Resource" uid="uid://k7qxanfuwclm" path="res://content/attacker/red_dropship_data.tres" id="5_g7wgc"]
+[ext_resource type="Resource" uid="uid://birsomvjsdura" path="res://content/attacker/red_missile_data.tres" id="6_4htkv"]
+[ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="7_cqq3e"]
 [ext_resource type="Resource" uid="uid://cqq1d3vc40pam" path="res://content/objectives/default_planet_data.tres" id="7_wjqoj"]
-[ext_resource type="Resource" uid="uid://bcxhqo4utjga7" path="res://content/default_player_data.tres" id="8_1353y"]
+[ext_resource type="Script" uid="uid://dqdxform8tn2g" path="res://core/level/player_data.gd" id="8_wjqoj"]
 [ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://core/level/level_data.gd" id="9_ay15c"]
 
 [sub_resource type="Resource" id="Resource_8oun2"]
 metadata/_custom_type_script = "uid://bjqjycy4ykyx3"
 
+[sub_resource type="Resource" id="Resource_1353y"]
+script = ExtResource("8_wjqoj")
+placeables = Array[ExtResource("2_awx70")]([ExtResource("3_hipwj"), ExtResource("4_de06q"), ExtResource("5_g7wgc"), ExtResource("6_4htkv")])
+budget = 100.0
+cost_mult = 1.0
+player_team = ExtResource("7_cqq3e")
+metadata/_custom_type_script = "uid://dqdxform8tn2g"
+
 [resource]
 script = ExtResource("9_ay15c")
 level_name = "BaseLevel"
 planet_data = ExtResource("7_wjqoj")
-player_data = ExtResource("8_1353y")
+player_data = SubResource("Resource_1353y")
 enemies = SubResource("Resource_8oun2")
 metadata/_custom_type_script = "uid://bcb1mlpgo1yte"

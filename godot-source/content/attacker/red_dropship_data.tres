@@ -58,6 +58,7 @@ target_data = SubResource("Resource_8ido8")
 weapon = SubResource("Resource_s3tn7")
 targeting = SubResource("Resource_6rjb1")
 movement = SubResource("Resource_5yxop")
+cost = 15.0
 display_name = "Dropship"
 preview = ExtResource("3_5miq6")
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"

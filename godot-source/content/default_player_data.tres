@@ -11,7 +11,7 @@
 [resource]
 script = ExtResource("7_vywhm")
 placeables = Array[ExtResource("1_ekkn5")]([ExtResource("2_qebgf"), ExtResource("3_507c3"), ExtResource("4_orebp"), ExtResource("5_eo2bn")])
-budget = 400.0
+budget = 150.0
 cost_mult = 1.0
 player_team = ExtResource("6_levy4")
 metadata/_custom_type_script = "uid://dqdxform8tn2g"
