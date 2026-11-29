@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://fp560b08g18r"]
+
+[ext_resource type="Script" uid="uid://bq2ucyg16bufi" path="res://core/level/level_setup.gd" id="1_781o6"]
+[ext_resource type="Resource" uid="uid://b6ac8j3k85w2k" path="res://content/levels/tutorial_1.tres" id="2_2vdcl"]
+[ext_resource type="PackedScene" uid="uid://cjf2kg5ewaxvf" path="res://core/level/placer.tscn" id="3_i2nsw"]
+
+[node name="Level" type="Node2D" unique_id=2056537644]
+script = ExtResource("1_781o6")
+level_data = ExtResource("2_2vdcl")
+
+[node name="PlayerPlacer" parent="." unique_id=975032318 instance=ExtResource("3_i2nsw")]
+
+[node name="Combatants" type="Node" parent="." unique_id=1363524752]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=237572929]
+
+[node name="Label" type="Label" parent="." unique_id=1463163432]
+offset_left = 282.0
+offset_top = -376.0
+offset_right = 639.0
+offset_bottom = 115.0
+text = "Laser fighter units are fast but weak by themselves. 
+
+
+
+Rocket fighters are more expensive but fire homing rockets that deal more damage than the laser fighter.
+
+
+
+
+
+
+Missiles are fired in a straight line from where you place them to the planet so time your placement carefully to hit your target!
+"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="." unique_id=1947980574]
+anchors_preset = -1
+anchor_left = -2.331
+anchor_bottom = 0.72700006
+offset_left = -795.0
+offset_top = -453.0
+offset_right = -344.0
+offset_bottom = -166.0
+text = "
+The goal of each mission is to destroy the planet. You could destroy all the defences first, or go straight for the planet itself, its up to you!
+
+On the right here are your avalible units. Each unit has a cost, and each level has a bugdet, as seen at the top right. Press tab to switch between the units.
+"
+autowrap_mode = 3
+
+[node name="Label3" type="Label" parent="." unique_id=1850770358]
+offset_left = -280.0
+offset_top = 84.0
+offset_right = -51.0
+offset_bottom = 211.0
+text = "This orbital defence unit will automatically attack the first unit that comes into range, so think about which unit you want to send in first!"
+autowrap_mode = 3
