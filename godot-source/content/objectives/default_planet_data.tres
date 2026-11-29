@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PlanetData" format=3 uid="uid://cqq1d3vc40pam"]
 
-[ext_resource type="Resource" uid="uid://ysnpfps3mlvy" path="res://content/defender/blue_orbital_shield_gen_data.tres" id="1_rtj2r"]
+[ext_resource type="Resource" uid="uid://ysnpfps3mlvy" path="res://content/Defender/blue_orbital_shield_gen_data.tres" id="1_rtj2r"]
 [ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://content/objectives/planet.tscn" id="2_appdb"]
 [ext_resource type="Script" uid="uid://b5scbffu75uvn" path="res://core/units/planet/planet_data.gd" id="3_a15ay"]
 [ext_resource type="PackedScene" uid="uid://32hhesvgi35f" path="res://content/objectives/shield.tscn" id="4_uufmp"]
