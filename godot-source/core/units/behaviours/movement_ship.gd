@@ -2,7 +2,19 @@ class_name ShipMovement extends MovementBehaviour
 
 const DESIRED_RANGE = 0.95
 
+@export var separation_radius := 25.0
+@export var separation_strength := 1.5
+
+@export var planet_margin := 16.0
+@export var planet_strength := 3.0
+@export var planet_tangent_strength := 1.0   # relative to speed
+
+var _orbit_side := 0   # remembered while in the band: +1 or -1, 0 = not chosen yet
+
 func move(delta: float):
+	var seek_dir := Vector2.ZERO
+	var velocity := Vector2.ZERO
+	
 	if !unit.target:
 		return
 	var target: Targetable = unit.target
@@ -10,11 +22,60 @@ func move(delta: float):
 	unit.body.look_at(target.position)
 	unit.body.rotation += PI/2
 	
+	seek_dir = unit.position.direction_to(unit.target.position)
 	var target_dist = unit.position.distance_to(target.position)
 	var desired_range = DESIRED_RANGE * unit.weapon.range
 	if target is Planet:
 		desired_range += target.outer_radius()
+	
 	if target_dist >= desired_range:
-		var effective_speed = min(speed * delta, target_dist - desired_range)
-		unit.position += effective_speed * unit.position.direction_to(target.position)
+		velocity = speed * seek_dir
+	velocity += _separation() * speed * separation_strength
+	velocity += _planet_push(seek_dir) * speed
+	unit.position += velocity.limit_length(speed) * delta
+
+
+func _planet_push(seek_dir: Vector2) -> Vector2:
+	var planet := unit.planet
+	if planet == null or planet.team.team_id == unit.team.team_id:
+		return Vector2.ZERO
+	var offset: Vector2 = unit.position - planet.position
+	var d := offset.length()
+	var surface := planet.radius_at_depth(unit.weapon.shield_pen)
+	if d >= surface + planet_margin:
+		_orbit_side = 0
+		return Vector2.ZERO
+	if d < 0.01:
+		offset = Vector2.RIGHT.rotated(randf() * TAU)
+		d = 1.0
+	var out := offset / d
+	var depth := clampf((surface + planet_margin - d) / planet_margin, 0.0, 1.0)
+	var push := out * depth * planet_strength
+
+	# Tangential nudge: only if we're trying to go *through* the planet,
+	# and not when the planet is the target itself.
+	var heading_in := seek_dir.dot(-out) > 0.0
+	if heading_in and unit.target != planet:
+		var tangent := out.orthogonal()
+		if _orbit_side == 0:
+			var to_target := unit.target.position - planet.position
+			_orbit_side = 1 if tangent.dot(to_target) >= 0.0 else -1
+		push += tangent * _orbit_side * planet_tangent_strength
+	return push
+
+func _separation() -> Vector2:
+	var push := Vector2.ZERO
+	var rad_2 := separation_radius * separation_radius
+	for other in unit.units_root.get_children():
+		if other == unit or other is not Unit:
+			continue
 		
+		var offset: Vector2 = unit.position - other.position
+		var dist_2 := offset.length_squared()
+		if dist_2 >= rad_2:
+			continue
+		if dist_2 < 0.01:   # exactly stacked, e.g. spawned on the same spot
+			offset = Vector2.RIGHT.rotated(randf() * TAU)
+			dist_2 = 1.0
+		push += offset / sqrt(dist_2) * (1.0 - dist_2 / rad_2)   # stronger when closer
+	return push

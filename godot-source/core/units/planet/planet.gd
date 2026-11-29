@@ -59,6 +59,11 @@ func outer_hp() -> float:
 func outer_radius() -> float:
 	return radius if shields.is_empty() else shields.back().actual_radius
 
+func radius_at_depth(depth: int) -> float:
+	if depth >= shields.size():
+		return radius
+	return shields[shields.size() - 1 - depth].actual_radius
+
 func shield_depth() -> int:
 	return shields.size()
 

@@ -3,9 +3,9 @@ class_name TargetingBehaviour extends Resource
 var unit: Unit
 
 const NEAR_THRESHOLD = 2.0
-const NEAR_NOISE = 0.25
-const FAR_NOISE = 1.5
-const NOISE = 0.5
+const NEAR_NOISE     = 0.25
+const FAR_NOISE      = 1.5
+const NOISE          = 0.5
 
 func setup(unit: Unit):
 	self.unit = unit
@@ -46,10 +46,10 @@ func find_best() -> Targetable:
 		var dist := unit.position.distance_squared_to(node.position)
 		
 		# Add slight randomness
-		if dist < unit.weapon.range * NEAR_THRESHOLD:
-			dist = randf_range(NEAR_NOISE, FAR_NOISE) * (unit.weapon.range * NEAR_THRESHOLD)
-		else:
-			dist *= 1 + randf_range(-NOISE, 2 * NOISE)
+		#if dist < unit.weapon.range * NEAR_THRESHOLD:
+			#dist = randf_range(NEAR_NOISE, FAR_NOISE) * (unit.weapon.range * NEAR_THRESHOLD)
+		#else:
+		dist *= 1 + randf_range(-NOISE, 2 * NOISE)
 		
 		if (preferred and not best_preferred) or (preferred == best_preferred and dist < best_dist):
 			best = node
