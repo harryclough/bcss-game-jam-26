@@ -6,6 +6,9 @@ extends Node
 @onready var combatants: Node = $Combatants
 
 func _ready():
+	if Game.current_level:
+		level_data = level_data
+	
 	var planet_data = level_data.planet_data
 	var player_data = level_data.player_data
 	var enemies = level_data.enemies

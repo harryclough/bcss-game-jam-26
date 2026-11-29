@@ -14,8 +14,6 @@ var planet: Planet
 var units_root: Node
 var player_team: TeamData
 var budget: float
-var cost_mult: float
-var current_mult: float = 1.0
 
 
 func setup(player_data: PlayerData, planet: Planet, units_root: Node, placement_radius: float = -1):
@@ -27,7 +25,6 @@ func setup(player_data: PlayerData, planet: Planet, units_root: Node, placement_
 	self.units_root = units_root
 	self.player_team = player_data.player_team
 	self.budget = player_data.budget
-	self.cost_mult = player_data.cost_mult
 	
 	if placement_radius > 0:
 		self.placementRadius = placement_radius
@@ -41,11 +38,10 @@ func _process(delta: float):
 func place():
 	var current = placeables[selected_index]
 	
-	var cost = current.cost * current_mult
+	var cost = current.cost
 	if cost > budget:
 		return
 	budget -= cost
-	current_mult *= cost_mult
 	budget_spent.emit(budget)
 	
 	var rot = indicator.rotation

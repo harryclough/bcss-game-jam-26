@@ -38,7 +38,8 @@ func setup(data: UnitData, planet: Planet, units_root: Node, upgrades=[]):
 	weapon = stats.weapon.duplicate()
 	weapon.setup(self)
 	
-	$HealthBar.setup(self)
+	%HealthBar.setup(self, data.size)
+	%HpHeight.custom_minimum_size *= Vector2(1.0, data.size)
 	
 	body = stats.body_scene.instantiate()
 	if body is not UnitBody:
@@ -47,6 +48,7 @@ func setup(data: UnitData, planet: Planet, units_root: Node, upgrades=[]):
 	body.attack_finished.connect(_on_attack_finished)
 	body.attack_hit.connect(weapon.fire)
 	body.setup(self, self.team)
+	body.scale = Vector2.ONE * data.size
 
 func _enter_tree():
 	if !stats:

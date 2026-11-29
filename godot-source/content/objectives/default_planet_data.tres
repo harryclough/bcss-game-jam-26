@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="PlanetData" format=3 uid="uid://cqq1d3vc40pam"]
+
+[ext_resource type="Resource" uid="uid://ysnpfps3mlvy" path="res://content/defender/blue_orbital_shield_gen_data.tres" id="1_rtj2r"]
+[ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://content/objectives/planet.tscn" id="2_appdb"]
+[ext_resource type="Script" uid="uid://b5scbffu75uvn" path="res://core/units/planet/planet_data.gd" id="3_a15ay"]
+[ext_resource type="PackedScene" uid="uid://32hhesvgi35f" path="res://content/objectives/shield.tscn" id="4_uufmp"]
+[ext_resource type="Script" uid="uid://b3qbkwgms1wp0" path="res://core/units/planet/shield_data.gd" id="5_6iljc"]
+[ext_resource type="Resource" uid="uid://1muefmya4hml" path="res://content/objectives/planet_target_data.tres" id="6_oi8pd"]
+
+[sub_resource type="Resource" id="Resource_l6irx"]
+script = ExtResource("5_6iljc")
+extra_radius = 120.0
+metadata/_custom_type_script = "uid://b3qbkwgms1wp0"
+
+[sub_resource type="Resource" id="Resource_i5rwx"]
+script = ExtResource("5_6iljc")
+extra_radius = 120.0
+metadata/_custom_type_script = "uid://b3qbkwgms1wp0"
+
+[resource]
+script = ExtResource("3_a15ay")
+scene = ExtResource("2_appdb")
+target_data = ExtResource("6_oi8pd")
+shield_scene = ExtResource("4_uufmp")
+generator_unit = ExtResource("1_rtj2r")
+shields = Array[ExtResource("5_6iljc")]([SubResource("Resource_l6irx"), SubResource("Resource_i5rwx")])
+shield_bar_color = Color(1.1551381e-06, 0.41461322, 0.9922262, 1)
+metadata/_custom_type_script = "uid://b5scbffu75uvn"

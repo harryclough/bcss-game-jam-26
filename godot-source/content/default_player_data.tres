@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://bcxhqo4utjga7"]
+
+[ext_resource type="Script" uid="uid://yr0jv8srgjgc" path="res://core/level/placeable.gd" id="1_ekkn5"]
+[ext_resource type="Resource" uid="uid://dfsx2l4kf4q27" path="res://content/attacker/red_fighter_laser_data.tres" id="2_qebgf"]
+[ext_resource type="Resource" uid="uid://bed18ubw3xwuk" path="res://content/attacker/red_fighter_rocket_data.tres" id="3_507c3"]
+[ext_resource type="Resource" uid="uid://k7qxanfuwclm" path="res://content/attacker/red_dropship_data.tres" id="4_orebp"]
+[ext_resource type="Resource" uid="uid://birsomvjsdura" path="res://content/attacker/red_missile_data.tres" id="5_eo2bn"]
+[ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="6_levy4"]
+[ext_resource type="Script" uid="uid://dqdxform8tn2g" path="res://core/level/player_data.gd" id="7_vywhm"]
+
+[resource]
+script = ExtResource("7_vywhm")
+placeables = Array[ExtResource("1_ekkn5")]([ExtResource("2_qebgf"), ExtResource("3_507c3"), ExtResource("4_orebp"), ExtResource("5_eo2bn")])
+player_team = ExtResource("6_levy4")
+metadata/_custom_type_script = "uid://dqdxform8tn2g"

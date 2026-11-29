@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://tydk7vyffen3"]
+
+[ext_resource type="Script" uid="uid://bwtwh1a1j80ug" path="res://ui/main_menu/tutorial_menu.gd" id="1_wd0ky"]
+[ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://core/level/level_data.gd" id="2_efg28"]
+[ext_resource type="Resource" uid="uid://bms8ovonyve4y" path="res://content/levels/test_level.tres" id="3_y31tn"]
+
+[node name="TutorialMenu" type="Control" unique_id=1976823096]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wd0ky")
+levels = Array[ExtResource("2_efg28")]([ExtResource("3_y31tn"), ExtResource("3_y31tn")])
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1003755761]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LevelsList" type="VBoxContainer" parent="CenterContainer" unique_id=230659521]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Tutorial" type="Label" parent="CenterContainer/LevelsList" unique_id=603718619]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+text = "Tutorial Levels"
+
+[node name="ReturnButton" type="Button" parent="." unique_id=338240579]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -110.0
+offset_right = 269.0
+offset_bottom = -44.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Main Menu
+"

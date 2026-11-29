@@ -44,7 +44,7 @@ metadata/_custom_type_script = "uid://c4p4v7ruxlhen"
 [sub_resource type="Resource" id="Resource_owd3l"]
 script = ExtResource("10_glkei")
 data = SubResource("Resource_f71ym")
-range = 80.0
+range = 120.0
 base_cooldown = 4.0
 preferred_targets = 16777203
 metadata/_custom_type_script = "uid://bos0inuhmtwu3"

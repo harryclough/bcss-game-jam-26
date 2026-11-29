@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dup6nrlx76jlt"]
+
+[ext_resource type="Script" uid="uid://c38ohc6crwk55" path="res://ui/main_menu/main_menu.gd" id="1_uhj5c"]
+
+[node name="MainMenu" type="Control" unique_id=362648979]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_uhj5c")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=878789225]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 120.0
+offset_right = 1480.0
+offset_bottom = 780.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=594085039]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1605165368]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 64
+text = "PLANET ATTACK GAME"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=441906936]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="TutorialBtn" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1965930303]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 48
+text = "Tutorial"
+
+[node name="NewGameBtn" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=2035348140]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 48
+text = "New Game"

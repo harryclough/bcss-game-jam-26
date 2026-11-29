@@ -1,20 +1,16 @@
 [gd_scene format=3 uid="uid://d136n4swimull"]
 
-[ext_resource type="Script" uid="uid://blvaxc1jih53n" path="res://ui/unit_preview.gd" id="1_kwwcs"]
+[ext_resource type="Script" uid="uid://blvaxc1jih53n" path="res://ui/level/unit_preview.gd" id="1_kwwcs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwwcs"]
 bg_color = Color(1, 1, 1, 0)
 
-[node name="UnitPreview" type="PanelContainer" unique_id=1733865175 node_paths=PackedStringArray("sprite", "name_label", "cost_value", "sprite_panel")]
+[node name="UnitPreview" type="PanelContainer" unique_id=1733865175]
 offset_right = 92.0
 offset_bottom = 118.0
 script = ExtResource("1_kwwcs")
 default_color = Color(0.10747988, 0.107479654, 0.10747973, 1)
 selected_color = Color(0.3392253, 0.2285189, 0, 1)
-sprite = NodePath("MarginContainer/VBoxContainer/SpriteContainer/AnimatedSprite2D")
-name_label = NodePath("MarginContainer/VBoxContainer/Name")
-cost_value = NodePath("MarginContainer/VBoxContainer/HBoxContainer/CostValue")
-sprite_panel = NodePath("MarginContainer/VBoxContainer/SpriteContainer")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=198418821]
 layout_mode = 2
@@ -28,17 +24,20 @@ layout_mode = 2
 alignment = 1
 
 [node name="Name" type="Label" parent="MarginContainer/VBoxContainer" unique_id=822265793]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 text = "SpriteName"
 
 [node name="SpriteContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=679252796]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(90, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_kwwcs")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MarginContainer/VBoxContainer/SpriteContainer" unique_id=1231820837]
+unique_name_in_owner = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1778598847]
 layout_mode = 2
@@ -51,4 +50,5 @@ text = "Cost: "
 horizontal_alignment = 2
 
 [node name="CostValue" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=627108357]
+unique_name_in_owner = true
 layout_mode = 2

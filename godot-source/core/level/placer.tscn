@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dhvevoa367dvo" path="res://ui/elements/white-circle-arrow.png" id="1_ufjfa"]
 [ext_resource type="Script" uid="uid://drjf3e1akcga" path="res://core/level/player_placer.gd" id="2_fd05g"]
-[ext_resource type="PackedScene" uid="uid://bkqrstj24ydh1" path="res://ui/placement_ui.tscn" id="3_uqlla"]
+[ext_resource type="PackedScene" uid="uid://bkqrstj24ydh1" path="res://ui/level/placement_ui.tscn" id="3_uqlla"]
 
 [node name="PlayerPlacer" type="Node2D" unique_id=445580266]
 script = ExtResource("2_fd05g")
