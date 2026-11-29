@@ -51,6 +51,10 @@ func place():
 	if current is ProjectileData:
 		current.spawn(player_team, units_root, pos, rot)
 
+func select(index: int):
+	selected_index = index
+	new_selection.emit(selected_index)
+
 func next():
 	if not placeables.is_empty():
 		selected_index = (selected_index + 1) % placeables.size()

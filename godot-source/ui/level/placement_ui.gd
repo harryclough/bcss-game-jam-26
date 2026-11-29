@@ -14,6 +14,7 @@ func setup(placer: PlayerPlacer):
 		var preview = preview_scene.instantiate() as UnitPreview
 		%Previews.add_child(preview)
 		preview.setup(p, i == placer.selected_index)
+		preview.pressed.connect(func(): placer.select(i))
 		previews.append(preview)
 
 func on_new_selection(index: int):

@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://b75v2gnvyx3vf" path="res://content/defender/blue_ground_rocket_data.tres" id="2_nomgr"]
 [ext_resource type="Script" uid="uid://jspvolwilg2f" path="res://core/level/radial_enemy_placement.gd" id="3_nomgr"]
 [ext_resource type="Script" uid="uid://bjqjycy4ykyx3" path="res://core/level/level_enemies.gd" id="4_j65ms"]
+[ext_resource type="Resource" uid="uid://bed18ubw3xwuk" path="res://content/attacker/red_fighter_rocket_data.tres" id="4_r2rnr"]
 [ext_resource type="Resource" uid="uid://ysnpfps3mlvy" path="res://content/defender/blue_orbital_shield_gen_data.tres" id="5_0a7up"]
 [ext_resource type="Resource" uid="uid://bcxhqo4utjga7" path="res://content/default_player_data.tres" id="6_0a7up"]
 [ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://core/level/level_data.gd" id="7_r2rnr"]
@@ -15,20 +16,28 @@
 
 [sub_resource type="Resource" id="Resource_r2rnr"]
 script = ExtResource("3_nomgr")
+count = 2
 enemy_data = ExtResource("2_nomgr")
+metadata/_custom_type_script = "uid://jspvolwilg2f"
+
+[sub_resource type="Resource" id="Resource_vvf2g"]
+script = ExtResource("3_nomgr")
+radius = 250
+count = 4
+enemy_data = ExtResource("4_r2rnr")
 metadata/_custom_type_script = "uid://jspvolwilg2f"
 
 [sub_resource type="Resource" id="Resource_x3hxl"]
 script = ExtResource("4_j65ms")
-placements = Array[ExtResource("1_pjdiq")]([SubResource("Resource_r2rnr")])
+placements = Array[ExtResource("1_pjdiq")]([SubResource("Resource_r2rnr"), SubResource("Resource_vvf2g")])
 metadata/_custom_type_script = "uid://bjqjycy4ykyx3"
 
 [sub_resource type="Resource" id="Resource_58l3d"]
 script = ExtResource("10_ik50x")
-hp = 100.0
+hp = 400.0
 metadata/_custom_type_script = "uid://b3qbkwgms1wp0"
 
-[sub_resource type="Resource" id="Resource_aoklr"]
+[sub_resource type="Resource" id="Resource_f2hq7"]
 script = ExtResource("8_f2hq7")
 scene = ExtResource("7_vvf2g")
 target_data = ExtResource("11_12ky1")
@@ -41,7 +50,7 @@ metadata/_custom_type_script = "uid://b5scbffu75uvn"
 
 [resource]
 script = ExtResource("7_r2rnr")
-planet_data = SubResource("Resource_aoklr")
+planet_data = SubResource("Resource_f2hq7")
 player_data = ExtResource("6_0a7up")
 enemies = SubResource("Resource_x3hxl")
 metadata/_custom_type_script = "uid://bcb1mlpgo1yte"

@@ -1,5 +1,7 @@
 class_name UnitPreview extends Control
 
+signal pressed()
+
 @export var default_color: Color
 @export var selected_color: Color
 
@@ -15,6 +17,7 @@ func setup(placeable: Placeable, selected: bool):
 	sprite = %AnimatedSprite2D
 	%Name.text = placeable.display_name
 	%CostValue.text = str(int(placeable.cost))
+	%Button.pressed.connect(pressed.emit)
 	if placeable.preview:
 		sprite.sprite_frames = placeable.preview
 		sprite.play(Unit.STATE_IDLE)

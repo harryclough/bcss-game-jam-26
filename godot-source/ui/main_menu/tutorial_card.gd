@@ -13,7 +13,7 @@ func setup(index: int, level: PackedScene, completed: bool):
 	self.completed = completed
 	self.index = index
 	%Name.text = "Tutorial %s" % (index + 1)
-	%Played.text = "Completed!" if completed else "Tutorial not completed"
+	%Played.text = "Completed!" if completed else "Click to play tutorial"
 	if completed:
 		%Played.add_theme_color_override("font_color", completed_font_color)
 	%Button.pressed.connect(load_level)

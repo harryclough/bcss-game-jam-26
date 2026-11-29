@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://d136n4swimull"]
 
 [ext_resource type="Script" uid="uid://blvaxc1jih53n" path="res://ui/level/unit_preview.gd" id="1_kwwcs"]
+[ext_resource type="Theme" uid="uid://ddg7mfg8gqtra" path="res://ui/themes/pixel_theme.tres" id="2_j6am3"]
+[ext_resource type="FontVariation" uid="uid://br1ivkjj2mem1" path="res://ui/themes/saira-standard.tres" id="2_k1a35"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_06bu6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwwcs"]
 bg_color = Color(1, 1, 1, 0)
@@ -8,12 +12,15 @@ bg_color = Color(1, 1, 1, 0)
 [node name="UnitPreview" type="PanelContainer" unique_id=1733865175]
 offset_right = 92.0
 offset_bottom = 118.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_06bu6")
 script = ExtResource("1_kwwcs")
 default_color = Color(0.10747988, 0.107479654, 0.10747973, 1)
 selected_color = Color(0.3392253, 0.2285189, 0, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=198418821]
 layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("2_j6am3")
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
@@ -51,4 +58,12 @@ horizontal_alignment = 2
 
 [node name="CostValue" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=627108357]
 unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_k1a35")
+theme_override_font_sizes/font_size = 20
+text = "xx"
+
+[node name="Button" type="Button" parent="." unique_id=181204311]
+unique_name_in_owner = true
+z_index = -20
 layout_mode = 2

@@ -16,6 +16,7 @@ level_data = ExtResource("2_781o6")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=237572929]
 
 [node name="Control" type="Control" parent="." unique_id=1964225219]
+z_index = 20
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

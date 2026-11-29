@@ -1,0 +1,10 @@
+[gd_resource type="FontVariation" format=3 uid="uid://br1ivkjj2mem1"]
+
+[ext_resource type="FontFile" uid="uid://dk1d8fgl5ofw5" path="res://ui/fonts/Saira-VariableFont_wdth,wght.ttf" id="1_cnl62"]
+
+[resource]
+base_font = ExtResource("1_cnl62")
+variation_opentype = {
+2003072104: 100,
+2003265652: 400
+}

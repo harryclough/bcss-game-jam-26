@@ -1,16 +1,12 @@
 [gd_scene format=3 uid="uid://bkqrstj24ydh1"]
 
+[ext_resource type="Theme" uid="uid://beyywj5whlfj" path="res://ui/themes/body_theme.tres" id="1_1qrt4"]
 [ext_resource type="Script" uid="uid://bjv20r0skd30w" path="res://ui/level/placement_ui.gd" id="1_vsx8m"]
 [ext_resource type="PackedScene" uid="uid://d136n4swimull" path="res://ui/level/unit_preview.tscn" id="2_o3kc0"]
-[ext_resource type="Theme" uid="uid://ddg7mfg8gqtra" path="res://ui/themes/pixel_theme.tres" id="4_3gt7d"]
-
-[sub_resource type="SystemFont" id="SystemFont_5yq2s"]
-font_names = PackedStringArray("Sans-Serif")
-font_italic = true
-subpixel_positioning = 0
+[ext_resource type="FontVariation" uid="uid://d3c2rglryh73s" path="res://ui/themes/saira-italic.tres" id="4_3gt7d"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1qrt4"]
-font = SubResource("SystemFont_5yq2s")
+font = ExtResource("4_3gt7d")
 font_size = 14
 
 [node name="PlacementUI" type="MarginContainer" unique_id=1532903661]
@@ -21,7 +17,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme = ExtResource("4_3gt7d")
+theme = ExtResource("1_1qrt4")
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
