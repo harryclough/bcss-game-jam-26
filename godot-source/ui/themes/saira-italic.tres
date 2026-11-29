@@ -1,0 +1,10 @@
+[gd_resource type="FontVariation" format=3 uid="uid://d3c2rglryh73s"]
+
+[ext_resource type="FontFile" uid="uid://boien2uln34yg" path="res://ui/fonts/Saira-Italic-VariableFont_wdth,wght.ttf" id="1_2wclw"]
+
+[resource]
+base_font = ExtResource("1_2wclw")
+variation_opentype = {
+2003072104: 100,
+2003265652: 400
+}

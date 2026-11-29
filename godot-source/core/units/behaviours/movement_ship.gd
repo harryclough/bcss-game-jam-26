@@ -1,6 +1,7 @@
 class_name ShipMovement extends MovementBehaviour
 
-const DESIRED_RANGE = 0.95
+const DESIRED_RANGE := 0.9
+const SLOW_RADIUS   := 20.0
 
 @export var separation_radius := 25.0
 @export var separation_strength := 1.5
@@ -28,10 +29,13 @@ func move(delta: float):
 	if target is Planet:
 		desired_range += target.outer_radius()
 	
+	var diff: float = target_dist - desired_range
+	var seek_speed := speed * clampf(diff / SLOW_RADIUS, 0.0, 1.0)
+	
 	if target_dist >= desired_range:
-		velocity = speed * seek_dir
-	velocity += _separation() * speed * separation_strength
-	velocity += _planet_push(seek_dir) * speed
+		velocity = seek_speed * seek_dir
+	velocity += _separation() * seek_speed * separation_strength
+	velocity += _planet_push(seek_dir) * seek_speed
 	unit.position += velocity.limit_length(speed) * delta
 
 

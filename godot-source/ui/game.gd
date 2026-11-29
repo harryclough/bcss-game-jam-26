@@ -8,19 +8,27 @@ const LEVEL          := preload("res://core/level/level.tscn")
 
 var player_data: PlayerData
 var current_level: LevelData
+var is_tutorial := false
 
 func _ready():
 	new_run()
 
 func goto_main_menu():
-	get_tree().change_scene_to_packed(MAIN_MENU)
+	_load_packed_level(MAIN_MENU)
 
 func goto_tutorial_menu():
-	get_tree().change_scene_to_packed(TUTORIAL_MENU)
+	_load_packed_level(TUTORIAL_MENU)
+
+func load_tutorial_level(level: PackedScene):
+	_load_packed_level(level, true)
 
 func start_level(level: LevelData):
 	current_level = level
-	get_tree().change_scene_to_packed(LEVEL)
+	_load_packed_level(LEVEL)
 
 func new_run():
 	player_data = DEFAULT_PLAYER.duplicate(true)
+
+func _load_packed_level(level: PackedScene, is_tutorial=false):
+	self.is_tutorial = is_tutorial
+	get_tree().change_scene_to_packed(level)

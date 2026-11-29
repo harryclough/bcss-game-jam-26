@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://btnmenj5at4ak"]
+
+[ext_resource type="FontFile" uid="uid://bahj8rg7sipue" path="res://ui/fonts/Limelight-Regular.ttf" id="1_5nudt"]
+
+[resource]
+default_font = ExtResource("1_5nudt")
+default_font_size = 24

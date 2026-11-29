@@ -1,8 +1,8 @@
 extends Control
 
-@export var levels: Array[LevelData] = []
+@export var levels: Array[PackedScene] = []
 static var completed: Array[bool] = []
-@onready var level_card = preload("res://ui/main_menu/level_card.tscn")
+var level_card = preload("res://ui/main_menu/tutorial_card.tscn")
 
 func _ready():
 	while levels.size() > completed.size():
@@ -10,8 +10,12 @@ func _ready():
 	
 	for i in range(levels.size()):
 		var level = levels[i]
-		var card = level_card.instantiate()
+		var card = level_card.instantiate() as TutorialCard
 		%LevelsList.add_child(card)
-		card.setup(i + 1, level, completed[i])
+		card.level_selected.connect(_on_completed)
+		card.setup(i, level, completed[i])
 	
 	%ReturnButton.pressed.connect(Game.goto_main_menu)
+
+func _on_completed(index: int):
+	completed[index] = true

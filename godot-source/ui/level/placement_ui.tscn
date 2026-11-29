@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bjv20r0skd30w" path="res://ui/level/placement_ui.gd" id="1_vsx8m"]
 [ext_resource type="PackedScene" uid="uid://d136n4swimull" path="res://ui/level/unit_preview.tscn" id="2_o3kc0"]
+[ext_resource type="Theme" uid="uid://ddg7mfg8gqtra" path="res://ui/themes/pixel_theme.tres" id="4_3gt7d"]
 
 [sub_resource type="SystemFont" id="SystemFont_5yq2s"]
 font_names = PackedStringArray("Sans-Serif")
 font_italic = true
+subpixel_positioning = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_1qrt4"]
 font = SubResource("SystemFont_5yq2s")
@@ -19,6 +21,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme = ExtResource("4_3gt7d")
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
@@ -37,14 +40,14 @@ size_flags_vertical = 8
 
 [node name="BudgetLabel" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1290666239]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 32
 text = "Budget: "
 horizontal_alignment = 2
 
 [node name="BudgetValue" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=154460954]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 32
 text = "xxxx"
 
 [node name="Previews" type="VBoxContainer" parent="VBoxContainer" unique_id=593783292]

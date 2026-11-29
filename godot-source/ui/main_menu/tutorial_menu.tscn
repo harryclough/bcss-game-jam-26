@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://tydk7vyffen3"]
 
+[ext_resource type="Theme" uid="uid://beyywj5whlfj" path="res://ui/themes/body_theme.tres" id="1_e6drr"]
 [ext_resource type="Script" uid="uid://bwtwh1a1j80ug" path="res://ui/main_menu/tutorial_menu.gd" id="1_wd0ky"]
-[ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://core/level/level_data.gd" id="2_efg28"]
-[ext_resource type="Resource" uid="uid://bms8ovonyve4y" path="res://content/levels/test_level.tres" id="3_y31tn"]
+[ext_resource type="PackedScene" uid="uid://fp560b08g18r" path="res://content/levels/level_tut_1.tscn" id="2_8y23q"]
+[ext_resource type="PackedScene" uid="uid://dkbf36pvupg61" path="res://content/levels/level_tut_2.tscn" id="3_1g2ln"]
+[ext_resource type="PackedScene" uid="uid://dr1xabiar631q" path="res://content/levels/level_tut_3.tscn" id="4_e6drr"]
+[ext_resource type="Theme" uid="uid://btnmenj5at4ak" path="res://ui/themes/strong_theme.tres" id="6_42tc2"]
 
 [node name="TutorialMenu" type="Control" unique_id=1976823096]
 layout_mode = 3
@@ -11,8 +14,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_e6drr")
 script = ExtResource("1_wd0ky")
-levels = Array[ExtResource("2_efg28")]([ExtResource("3_y31tn"), ExtResource("3_y31tn")])
+levels = Array[PackedScene]([ExtResource("2_8y23q"), ExtResource("3_1g2ln"), ExtResource("4_e6drr")])
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1003755761]
 layout_mode = 1
@@ -29,6 +33,7 @@ layout_mode = 2
 [node name="Tutorial" type="Label" parent="CenterContainer/LevelsList" unique_id=603718619]
 layout_mode = 2
 size_flags_horizontal = 4
+theme = ExtResource("6_42tc2")
 theme_override_font_sizes/font_size = 48
 text = "Tutorial Levels"
 
@@ -43,6 +48,7 @@ offset_top = -110.0
 offset_right = 269.0
 offset_bottom = -44.0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 24
+theme = ExtResource("1_e6drr")
+theme_override_font_sizes/font_size = 32
 text = "Main Menu
 "

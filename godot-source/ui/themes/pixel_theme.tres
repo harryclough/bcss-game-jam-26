@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://ddg7mfg8gqtra"]
+
+[ext_resource type="FontFile" uid="uid://bxi80hxhs7n3v" path="res://ui/fonts/Geo-Regular.ttf" id="1_wi6mu"]
+
+[resource]
+default_font = ExtResource("1_wi6mu")
+default_font_size = 22

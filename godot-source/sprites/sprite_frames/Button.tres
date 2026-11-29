@@ -1,7 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://b3t8em08rmsdb"]
 
-[ext_resource type="Texture2D" uid="uid://4lx7tefrbisv" path="res://sprites/Button-idle.png" id="1_3vtuv"]
-[ext_resource type="Texture2D" uid="uid://vw32oebxigk8" path="res://sprites/Button-pressed.png" id="2_l4o3f"]
+[ext_resource type="Texture2D" uid="uid://4lx7tefrbisv" path="res://sprites/raw/Button-idle.png" id="1_3vtuv"]
+[ext_resource type="Texture2D" uid="uid://vw32oebxigk8" path="res://sprites/raw/Button-pressed.png" id="2_l4o3f"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l2r2t"]
 atlas = ExtResource("1_3vtuv")

@@ -1,7 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://uyxxjspy6bln"]
 
-[ext_resource type="Texture2D" uid="uid://btebnyqy0et21" path="res://sprites/missile-death-Sheet.png" id="1_dk7se"]
-[ext_resource type="Texture2D" uid="uid://c7vm5hiaop7hb" path="res://sprites/missile-idle-Sheet.png" id="2_kd1ii"]
+[ext_resource type="Texture2D" uid="uid://btebnyqy0et21" path="res://sprites/raw/missile-death-Sheet.png" id="1_dk7se"]
+[ext_resource type="Texture2D" uid="uid://c7vm5hiaop7hb" path="res://sprites/raw/missile-idle-Sheet.png" id="2_kd1ii"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c6cjd"]
 atlas = ExtResource("1_dk7se")

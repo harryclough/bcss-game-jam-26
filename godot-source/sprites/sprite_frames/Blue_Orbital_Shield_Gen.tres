@@ -1,7 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://bip6wxd5bbser"]
 
-[ext_resource type="Texture2D" uid="uid://oyf4c5p818l2" path="res://sprites/Defender-platform-shield gen-death-Sheet.png" id="1_oyq4t"]
-[ext_resource type="Texture2D" uid="uid://ur2nftytklf8" path="res://sprites/Defender-platform-shield gen-idle-Sheet.png" id="2_m6a0m"]
+[ext_resource type="Texture2D" uid="uid://oyf4c5p818l2" path="res://sprites/raw/Defender-platform-shield gen-death-Sheet.png" id="1_oyq4t"]
+[ext_resource type="Texture2D" uid="uid://ur2nftytklf8" path="res://sprites/raw/Defender-platform-shield gen-idle-Sheet.png" id="2_m6a0m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sma7p"]
 atlas = ExtResource("1_oyq4t")

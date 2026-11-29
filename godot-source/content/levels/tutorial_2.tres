@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://bjqjycy4ykyx3" path="res://core/level/level_enemies.gd" id="4_j65ms"]
 [ext_resource type="Resource" uid="uid://ysnpfps3mlvy" path="res://content/defender/blue_orbital_shield_gen_data.tres" id="5_0a7up"]
 [ext_resource type="Resource" uid="uid://bcxhqo4utjga7" path="res://content/default_player_data.tres" id="6_0a7up"]
-[ext_resource type="Resource" uid="uid://ecmxey72b1nt" path="res://content/defender/blue_ground_shield_gen_data.tres" id="6_r2rnr"]
 [ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://core/level/level_data.gd" id="7_r2rnr"]
 [ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://content/objectives/planet.tscn" id="7_vvf2g"]
 [ext_resource type="Script" uid="uid://b5scbffu75uvn" path="res://core/units/planet/planet_data.gd" id="8_f2hq7"]
@@ -19,14 +18,9 @@ script = ExtResource("3_nomgr")
 enemy_data = ExtResource("2_nomgr")
 metadata/_custom_type_script = "uid://jspvolwilg2f"
 
-[sub_resource type="Resource" id="Resource_f2hq7"]
-script = ExtResource("3_nomgr")
-enemy_data = ExtResource("5_0a7up")
-metadata/_custom_type_script = "uid://jspvolwilg2f"
-
 [sub_resource type="Resource" id="Resource_x3hxl"]
 script = ExtResource("4_j65ms")
-placements = Array[ExtResource("1_pjdiq")]([SubResource("Resource_r2rnr"), SubResource("Resource_f2hq7")])
+placements = Array[ExtResource("1_pjdiq")]([SubResource("Resource_r2rnr")])
 metadata/_custom_type_script = "uid://bjqjycy4ykyx3"
 
 [sub_resource type="Resource" id="Resource_58l3d"]
@@ -39,7 +33,7 @@ script = ExtResource("8_f2hq7")
 scene = ExtResource("7_vvf2g")
 target_data = ExtResource("11_12ky1")
 shield_scene = ExtResource("9_nagfy")
-generator_unit = ExtResource("6_r2rnr")
+generator_unit = ExtResource("5_0a7up")
 shields = Array[ExtResource("10_ik50x")]([SubResource("Resource_58l3d")])
 base_hp_color = Color(0.80813736, 3.272891e-06, 7.70092e-07, 1)
 shield_hp_color = Color(0.86116445, 0.7560202, 0, 1)
@@ -47,7 +41,6 @@ metadata/_custom_type_script = "uid://b5scbffu75uvn"
 
 [resource]
 script = ExtResource("7_r2rnr")
-level_name = "BaseLevel"
 planet_data = SubResource("Resource_aoklr")
 player_data = ExtResource("6_0a7up")
 enemies = SubResource("Resource_x3hxl")

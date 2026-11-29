@@ -1,8 +1,8 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://bvquiw2tvk2ap"]
 
-[ext_resource type="Texture2D" uid="uid://dvg24bco1v2ux" path="res://sprites/Defender-platform-laser-firing-Sheet.png" id="1_bw742"]
-[ext_resource type="Texture2D" uid="uid://dvg2qjm46b2yj" path="res://sprites/Defender-platform-laser-death-Sheet.png" id="2_diap6"]
-[ext_resource type="Texture2D" uid="uid://b3d77tb0tavhc" path="res://sprites/efender-platform-laser-ideal-Sheet.png" id="3_0oc1n"]
+[ext_resource type="Texture2D" uid="uid://dvg24bco1v2ux" path="res://sprites/raw/Defender-platform-laser-firing-Sheet.png" id="1_bw742"]
+[ext_resource type="Texture2D" uid="uid://dvg2qjm46b2yj" path="res://sprites/raw/Defender-platform-laser-death-Sheet.png" id="2_diap6"]
+[ext_resource type="Texture2D" uid="uid://b3d77tb0tavhc" path="res://sprites/raw/efender-platform-laser-ideal-Sheet.png" id="3_0oc1n"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ykss"]
 atlas = ExtResource("1_bw742")

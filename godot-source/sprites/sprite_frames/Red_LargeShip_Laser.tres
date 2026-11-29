@@ -1,8 +1,8 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://b00qn4224vov2"]
 
-[ext_resource type="Texture2D" uid="uid://bbpvdx7y2i0es" path="res://sprites/Attacker-Bombarbment-firing-Sheet.png" id="1_ilpwl"]
-[ext_resource type="Texture2D" uid="uid://6f5pldkmlhuq" path="res://sprites/Attacker-Bombarbment-v2-death-Sheet.png" id="1_miglf"]
-[ext_resource type="Texture2D" uid="uid://d1gma8bldy0u1" path="res://sprites/Attacker-Bombarbment-idle-Sheet.png" id="2_ilpwl"]
+[ext_resource type="Texture2D" uid="uid://bbpvdx7y2i0es" path="res://sprites/raw/Attacker-Bombarbment-firing-Sheet.png" id="1_ilpwl"]
+[ext_resource type="Texture2D" uid="uid://6f5pldkmlhuq" path="res://sprites/raw/Attacker-Bombarbment-v2-death-Sheet.png" id="1_miglf"]
+[ext_resource type="Texture2D" uid="uid://d1gma8bldy0u1" path="res://sprites/raw/Attacker-Bombarbment-idle-Sheet.png" id="2_ilpwl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_44r53"]
 atlas = ExtResource("1_ilpwl")

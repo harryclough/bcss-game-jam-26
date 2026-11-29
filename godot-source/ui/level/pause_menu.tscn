@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bfqbjxv2gokil"]
+
+[ext_resource type="Theme" uid="uid://beyywj5whlfj" path="res://ui/themes/body_theme.tres" id="1_5jnml"]
+[ext_resource type="Script" uid="uid://gl6kkngigcns" path="res://ui/level/pause_menu.gd" id="1_ifljq"]
+[ext_resource type="Theme" uid="uid://btnmenj5at4ak" path="res://ui/themes/strong_theme.tres" id="2_mrowm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mrowm"]
+bg_color = Color(0.09269067, 0.10161125, 0.10755784, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=880538881]
+process_mode = 3
+script = ExtResource("1_ifljq")
+
+[node name="CornerBtn" type="Button" parent="." unique_id=1258726662]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -131.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("1_5jnml")
+text = "Pause"
+
+[node name="Popover" type="CenterContainer" parent="." unique_id=89176772]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Popover" unique_id=1179418476]
+layout_mode = 2
+theme = ExtResource("1_5jnml")
+theme_override_styles/panel = SubResource("StyleBoxFlat_mrowm")
+
+[node name="MarginContainer" type="MarginContainer" parent="Popover/PanelContainer" unique_id=1223942007]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Popover/PanelContainer/MarginContainer" unique_id=928753336]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Popover/PanelContainer/MarginContainer/VBoxContainer" unique_id=230501222]
+layout_mode = 2
+theme = ExtResource("2_mrowm")
+text = "Game Paused"
+horizontal_alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="Popover/PanelContainer/MarginContainer/VBoxContainer" unique_id=1771436098]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Resume"
+
+[node name="MenuBtn" type="Button" parent="Popover/PanelContainer/MarginContainer/VBoxContainer" unique_id=852148002]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit to menu"

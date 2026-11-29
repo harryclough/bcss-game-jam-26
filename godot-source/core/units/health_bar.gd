@@ -11,13 +11,11 @@ func setup(unit: Targetable, size: float):
 	sb.bg_color = unit.team.secondary_color
 	add_theme_stylebox_override("fill", sb)
 	
-	visible = false
+	hide()
 	unit.damaged.connect(_on_damaged)
 	custom_minimum_size *= Vector2(size, 1.0)
 
-func _on_hide():
-	visible = false
 
 func _on_damaged(amount: float):
 	value = unit.hp
-	visible = true
+	show()
