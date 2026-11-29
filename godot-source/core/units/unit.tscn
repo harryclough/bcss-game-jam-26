@@ -1,12 +1,7 @@
 [gd_scene format=3 uid="uid://dukixkyce1m22"]
 
 [ext_resource type="Script" uid="uid://r3pottokek0i" path="res://core/units/unit.gd" id="1_tsdwb"]
-[ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://core/units/unit_data.gd" id="2_8mcnf"]
 [ext_resource type="Script" uid="uid://c5maniu40dnnv" path="res://core/units/health_bar.gd" id="3_6k8ya"]
-
-[sub_resource type="Resource" id="Resource_xr8g6"]
-script = ExtResource("2_8mcnf")
-metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mgebg"]
 bg_color = Color(0.12546855, 0, 0.019083628, 1)
@@ -16,7 +11,6 @@ bg_color = Color(0.8150196, 3.5857408e-06, 7.70092e-07, 1)
 
 [node name="Unit" type="Node2D" unique_id=1781613033]
 script = ExtResource("1_tsdwb")
-stats = SubResource("Resource_xr8g6")
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1446753721]
 z_index = 10

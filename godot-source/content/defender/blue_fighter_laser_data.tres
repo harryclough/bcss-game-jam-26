@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://dq22b5fxjybia"]
 
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://core/units/unit_data.gd" id="1_pcwmk"]
-[ext_resource type="PackedScene" uid="uid://db2n0tlsmrp60" path="res://content/Defender/blue_fighter_laser_body.tscn" id="1_qqvdv"]
+[ext_resource type="PackedScene" uid="uid://db2n0tlsmrp60" path="res://content/defender/blue_fighter_laser_body.tscn" id="1_qqvdv"]
 [ext_resource type="Script" uid="uid://ik2gyv4b4ll8" path="res://core/units/behaviours/movement_ship.gd" id="2_7iapv"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="4_35gb0"]
 [ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://content/teams/enemy_team.tres" id="5_o3b36"]

@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bq2ucyg16bufi" path="res://core/level/level_setup.gd" id="1_80o5a"]
 [ext_resource type="Script" uid="uid://d4nyamf0u0771" path="res://core/level/enemy_placement.gd" id="2_r113r"]
-[ext_resource type="Resource" uid="uid://cml7tenxfksbt" path="res://content/Defender/blue_orbital_rocket_data.tres" id="3_b6ccm"]
+[ext_resource type="Resource" uid="uid://cml7tenxfksbt" path="res://content/defender/blue_orbital_rocket_data.tres" id="3_b6ccm"]
 [ext_resource type="Script" uid="uid://jspvolwilg2f" path="res://core/level/radial_enemy_placement.gd" id="4_fovxp"]
-[ext_resource type="Resource" uid="uid://dq22b5fxjybia" path="res://content/Defender/blue_fighter_laser_data.tres" id="5_b6ccm"]
+[ext_resource type="Resource" uid="uid://dq22b5fxjybia" path="res://content/defender/blue_fighter_laser_data.tres" id="5_b6ccm"]
 [ext_resource type="Resource" uid="uid://dfsx2l4kf4q27" path="res://content/attacker/red_fighter_laser_data.tres" id="5_gj4ri"]
 [ext_resource type="PackedScene" uid="uid://cjf2kg5ewaxvf" path="res://core/level/placer.tscn" id="5_tu6bm"]
-[ext_resource type="Resource" uid="uid://lne4v6jb5c1c" path="res://content/Defender/blue_orbital_laser_data.tres" id="6_68jh7"]
+[ext_resource type="Resource" uid="uid://lne4v6jb5c1c" path="res://content/defender/blue_orbital_laser_data.tres" id="6_68jh7"]
 [ext_resource type="Script" uid="uid://bjqjycy4ykyx3" path="res://core/level/level_enemies.gd" id="7_g1cb5"]
-[ext_resource type="Resource" uid="uid://ysnpfps3mlvy" path="res://content/Defender/blue_orbital_shield_gen_data.tres" id="8_lw46t"]
+[ext_resource type="Resource" uid="uid://ysnpfps3mlvy" path="res://content/defender/blue_orbital_shield_gen_data.tres" id="8_lw46t"]
 [ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://content/objectives/planet.tscn" id="9_k37pf"]
 [ext_resource type="Script" uid="uid://b5scbffu75uvn" path="res://core/units/planet/planet_data.gd" id="10_kdf1q"]
 [ext_resource type="PackedScene" uid="uid://32hhesvgi35f" path="res://content/objectives/shield.tscn" id="11_wxqug"]
@@ -90,4 +90,3 @@ level_data = SubResource("Resource_h4sq6")
 [node name="Combatants" type="Node" parent="." unique_id=1363524752]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=237572929]
-zoom = Vector2(0.8, 0.8)
