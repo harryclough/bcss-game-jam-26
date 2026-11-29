@@ -1,45 +1,10 @@
 [gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://bms8ovonyve4y"]
 
-[ext_resource type="Script" uid="uid://d4nyamf0u0771" path="res://core/level/enemy_placement.gd" id="1_awx70"]
-[ext_resource type="Resource" uid="uid://cml7tenxfksbt" path="res://content/defender/blue_orbital_rocket_data.tres" id="2_hipwj"]
-[ext_resource type="Script" uid="uid://jspvolwilg2f" path="res://core/level/radial_enemy_placement.gd" id="3_de06q"]
-[ext_resource type="Resource" uid="uid://dq22b5fxjybia" path="res://content/defender/blue_fighter_laser_data.tres" id="4_g7wgc"]
-[ext_resource type="Resource" uid="uid://lne4v6jb5c1c" path="res://content/defender/blue_orbital_laser_data.tres" id="5_4htkv"]
-[ext_resource type="Script" uid="uid://bjqjycy4ykyx3" path="res://core/level/level_enemies.gd" id="6_cqq3e"]
-[ext_resource type="Resource" uid="uid://b75v2gnvyx3vf" path="res://content/defender/blue_ground_rocket_data.tres" id="6_hipwj"]
 [ext_resource type="Resource" uid="uid://cqq1d3vc40pam" path="res://content/objectives/default_planet_data.tres" id="7_wjqoj"]
 [ext_resource type="Resource" uid="uid://bcxhqo4utjga7" path="res://content/default_player_data.tres" id="8_1353y"]
 [ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://core/level/level_data.gd" id="9_ay15c"]
 
-[sub_resource type="Resource" id="Resource_de06q"]
-script = ExtResource("3_de06q")
-count = 3
-enemy_data = ExtResource("6_hipwj")
-metadata/_custom_type_script = "uid://jspvolwilg2f"
-
-[sub_resource type="Resource" id="Resource_ldcpj"]
-script = ExtResource("3_de06q")
-count = 4
-enemy_data = ExtResource("2_hipwj")
-metadata/_custom_type_script = "uid://jspvolwilg2f"
-
-[sub_resource type="Resource" id="Resource_ies5g"]
-script = ExtResource("3_de06q")
-radius = 150
-count = 4
-enemy_data = ExtResource("4_g7wgc")
-metadata/_custom_type_script = "uid://jspvolwilg2f"
-
-[sub_resource type="Resource" id="Resource_1w8yu"]
-script = ExtResource("3_de06q")
-radius = 180
-count = 6
-enemy_data = ExtResource("5_4htkv")
-metadata/_custom_type_script = "uid://jspvolwilg2f"
-
 [sub_resource type="Resource" id="Resource_8oun2"]
-script = ExtResource("6_cqq3e")
-placements = Array[ExtResource("1_awx70")]([SubResource("Resource_de06q"), SubResource("Resource_ldcpj"), SubResource("Resource_ies5g"), SubResource("Resource_1w8yu")])
 metadata/_custom_type_script = "uid://bjqjycy4ykyx3"
 
 [resource]

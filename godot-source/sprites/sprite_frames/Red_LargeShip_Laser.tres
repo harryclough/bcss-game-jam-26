@@ -1,7 +1,24 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://b00qn4224vov2"]
 
+[ext_resource type="Texture2D" uid="uid://bbpvdx7y2i0es" path="res://sprites/Attacker-Bombarbment-firing-Sheet.png" id="1_ilpwl"]
 [ext_resource type="Texture2D" uid="uid://6f5pldkmlhuq" path="res://sprites/Attacker-Bombarbment-v2-death-Sheet.png" id="1_miglf"]
 [ext_resource type="Texture2D" uid="uid://d1gma8bldy0u1" path="res://sprites/Attacker-Bombarbment-idle-Sheet.png" id="2_ilpwl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44r53"]
+atlas = ExtResource("1_ilpwl")
+region = Rect2(0, 0, 42, 91)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63u1m"]
+atlas = ExtResource("1_ilpwl")
+region = Rect2(42, 0, 42, 91)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30dyr"]
+atlas = ExtResource("1_ilpwl")
+region = Rect2(84, 0, 42, 91)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ucs3"]
+atlas = ExtResource("1_ilpwl")
+region = Rect2(126, 0, 42, 91)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jihyp"]
 atlas = ExtResource("1_miglf")
@@ -33,6 +50,23 @@ region = Rect2(42, 0, 42, 91)
 
 [resource]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_44r53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_63u1m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30dyr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ucs3")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jihyp")
