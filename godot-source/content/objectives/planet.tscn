@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dibv6e5i4c28h"]
 
 [ext_resource type="Script" uid="uid://ceyhcfxfxb6v8" path="res://core/units/planet/planet.gd" id="1_p2qn2"]
-[ext_resource type="Texture2D" uid="uid://ckocghdvhsn1i" path="res://sprites/palnet green.png" id="2_p2qn2"]
+[ext_resource type="Texture2D" uid="uid://dhohil4i1sq82" path="res://sprites/new planet fix.png" id="2_rs65v"]
 [ext_resource type="Script" uid="uid://c335fh5n1hlqa" path="res://core/units/hurtbox.gd" id="3_f2p36"]
 [ext_resource type="Script" uid="uid://bqbnoj564hixh" path="res://core/units/planet/planet_healthbar.gd" id="4_rs65v"]
 
@@ -18,20 +18,26 @@ bg_color = Color(0.8150196, 3.5857408e-06, 7.70092e-07, 1)
 [node name="Planet" type="Node2D" unique_id=1896542680]
 script = ExtResource("1_p2qn2")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=738671329]
-position = Vector2(42, -3.000004)
-scale = Vector2(0.24097222, 0.24097222)
-texture = ExtResource("2_p2qn2")
+[node name="Body" type="Node2D" parent="." unique_id=564217752]
+unique_name_in_owner = true
 
-[node name="Hurtbox" type="Area2D" parent="." unique_id=1215273718]
+[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=738671329]
+position = Vector2(3.8146973e-06, 0)
+scale = Vector2(0.24097222, 0.24097222)
+texture = ExtResource("2_rs65v")
+
+[node name="Hurtbox" type="Area2D" parent="Body" unique_id=1215273718]
+unique_name_in_owner = true
 collision_layer = 2
 monitoring = false
 script = ExtResource("3_f2p36")
 
-[node name="CollisionCircle" type="CollisionShape2D" parent="Hurtbox" unique_id=2002612913]
+[node name="CollisionCircle" type="CollisionShape2D" parent="Body/Hurtbox" unique_id=2002612913]
+unique_name_in_owner = true
 shape = SubResource("CircleShape2D_p0hpv")
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1307448049]
+unique_name_in_owner = true
 z_index = 10
 anchors_preset = 8
 anchor_left = 0.5

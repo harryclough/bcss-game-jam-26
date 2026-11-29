@@ -18,4 +18,5 @@ func launch(team: TeamData, units_root: Node, position: Vector2, rotation: float
 	projectile.lifetime = lifetime
 	projectile.setup(position, rotation, payload, team, target)
 	projectile.scale = Vector2.ONE * size
+	print(size)
 	units_root.add_child(projectile)

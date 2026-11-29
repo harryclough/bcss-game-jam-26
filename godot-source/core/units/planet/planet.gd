@@ -3,14 +3,15 @@ class_name Planet extends Targetable
 signal shield_damaged(amount: float)
 signal shield_broken(remaining: int)
 
-@onready var collision: CollisionShape2D = $Hurtbox/CollisionCircle
-@onready var hurtbox: Hurtbox = $Hurtbox
+@export var rotation_speed := 0.25
+
+@onready var collision: CollisionShape2D = %CollisionCircle
+@onready var hurtbox: Hurtbox = %Hurtbox
 
 var collision_circle: CircleShape2D
 var radius: float
 var shields: Array[ShieldData] = []
 var shield_nodes: Array[Node2D] = []
-
 
 func setup(data: PlanetData, units_root: Node) -> void:
 	# Give this planet its own shape so resizing doesn't affect others
@@ -43,7 +44,13 @@ func setup(data: PlanetData, units_root: Node) -> void:
 
 	collision_circle.radius = outer_radius()
 	update_target_class()
-	$HealthBar.setup(self, data.shield_bar_color)
+	%HealthBar.setup(self, data.shield_bar_color)
+
+func _process(delta: float):
+	%Body.rotate(delta * rotation_speed)
+
+func rotation() -> float:
+	return %Body.rotation
 
 func outer_hp() -> float:
 	return hp if shields.is_empty() else shields.back().hp

@@ -36,6 +36,7 @@ script = ExtResource("9_su7ex")
 scene = ExtResource("8_setww")
 payload = SubResource("Resource_vy2hi")
 lifetime = 10.0
+size = 2.0
 metadata/_custom_type_script = "uid://c4p4v7ruxlhen"
 
 [sub_resource type="Resource" id="Resource_jstwa"]

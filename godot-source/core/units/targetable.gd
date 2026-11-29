@@ -7,6 +7,7 @@ var hp: float
 var team: TeamData
 var target_types: int = 0
 var armor_type: ArmorType = ArmorType.NONE
+var targetable = true
 
 enum TargetType {
 	SHIP      = 1 << 0,  # 1
@@ -38,6 +39,13 @@ func take_damage(amount: float):
 	if hp <= 0:
 		died.emit(self)
 		_die.call_deferred()
-		
+
+func can_target() -> bool:
+	return targetable
+
+func kill():
+	died.emit(self)
+	_die.call_deferred()
+
 func _die():
 	queue_free()
