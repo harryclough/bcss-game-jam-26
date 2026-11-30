@@ -3,8 +3,8 @@
 _(This README was added to the project after the submission deadline)_
 
 ## Releases:
-[Gamejam Submission tag](https://github.com/harryclough/bcss-game-jam-26/releases/tag/gamejam-submission) (code submitted before the deadline)
-[Playable Release](https://github.com/harryclough/bcss-game-jam-26/releases/tag/gamejam-submission) (includes executable file so you can play without installing the engine)
+* [gamejam-submission](https://github.com/harryclough/bcss-game-jam-26/releases/tag/gamejam-submission) (code submitted before the deadline)
+* [playable-executable](https://github.com/harryclough/bcss-game-jam-26/releases/tag/playable-executable) (includes executable file so you can play without installing the engine; uploaded after deadline, but simply a built version of the `gamejam-submission` code.)
 
 ## How to play
 Select a unit from the list of the right hand side, and click to place it in orbit of the planet.
@@ -20,3 +20,4 @@ Each enemy type (ships, platforms, planets, and planetary shields) are vulnerabl
 * **Starcruiser.**  Heavy weapons platform.  Medium range, high damage, high hp, slow. Targets enemy platforms first.  **Tip**: use to distract enemies.
 * **Dropshuttle.**  Planet specialist.  Vulnerable, but high damage against planets. Targets enemy planets and shield generators.  **Tip**: deploy once you other units have cleared the way.
 * **Torpedo.**  Player targeted rocket, destroyed on impact.  Precise and high damage.  **Tip**: use to soften or take out specific enemies ahead of your attack.
+  
