@@ -9,7 +9,7 @@ func _on_continue_pressed():
 	if Game.is_tutorial:
 		Game.goto_tutorial_menu()
 	else:
-		Game.goto_main_menu() # TODO
+		Game.goto_levels_menu()
 
 func victory():
 	#get_tree().paused = true
