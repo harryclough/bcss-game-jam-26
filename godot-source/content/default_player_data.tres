@@ -6,11 +6,12 @@
 [ext_resource type="Resource" uid="uid://k7qxanfuwclm" path="res://content/attacker/red_dropship_data.tres" id="4_orebp"]
 [ext_resource type="Resource" uid="uid://birsomvjsdura" path="res://content/attacker/red_missile_data.tres" id="5_eo2bn"]
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="6_levy4"]
+[ext_resource type="Resource" uid="uid://5462vk36c2s2" path="res://content/attacker/red_largeship_laser_data.tres" id="6_qebgf"]
 [ext_resource type="Script" uid="uid://dqdxform8tn2g" path="res://core/level/player_data.gd" id="7_vywhm"]
 
 [resource]
 script = ExtResource("7_vywhm")
-placeables = Array[ExtResource("1_ekkn5")]([ExtResource("2_qebgf"), ExtResource("3_507c3"), ExtResource("4_orebp"), ExtResource("5_eo2bn")])
+placeables = Array[ExtResource("1_ekkn5")]([ExtResource("2_qebgf"), ExtResource("3_507c3"), ExtResource("4_orebp"), ExtResource("5_eo2bn"), ExtResource("6_qebgf")])
 budget = 150.0
 cost_mult = 1.0
 player_team = ExtResource("6_levy4")

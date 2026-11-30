@@ -3,7 +3,7 @@ class_name Planet extends Targetable
 signal shield_damaged(amount: float)
 signal shield_broken(remaining: int)
 
-@export var rotation_speed := 0.25
+@export var rotation_speed := 0.1
 
 @onready var collision: CollisionShape2D = %CollisionCircle
 @onready var hurtbox: Hurtbox = %Hurtbox
@@ -88,8 +88,8 @@ func update_target_class():
 		target_types = TargetType.PLANET
 		armor_type = ArmorType.PLANET
 	else:
-		target_types = TargetType.BARRIER
-		armor_type = ArmorType.BARRIER
+		target_types = TargetType.SHIELD
+		armor_type = ArmorType.SHIELD
 
 func take_damage(amount: float) -> void:
 	if not shields.is_empty():

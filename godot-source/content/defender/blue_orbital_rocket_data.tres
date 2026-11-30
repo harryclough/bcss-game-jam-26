@@ -39,9 +39,14 @@ lifetime = 10.0
 size = 2.0
 metadata/_custom_type_script = "uid://c4p4v7ruxlhen"
 
+[sub_resource type="Resource" id="Resource_rtk4b"]
+script = ExtResource("7_r4qi3")
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
 [sub_resource type="Resource" id="Resource_jstwa"]
 script = ExtResource("10_k8e1i")
 data = SubResource("Resource_md141")
+payload = SubResource("Resource_rtk4b")
 range = 200.0
 base_cooldown = 3.0
 preferred_targets = 16777201
@@ -54,4 +59,5 @@ target_data = SubResource("Resource_16ru3")
 weapon = SubResource("Resource_jstwa")
 targeting = SubResource("Resource_8j305")
 movement = SubResource("Resource_pxndc")
+size = 1.5
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"

@@ -7,8 +7,8 @@
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="4_0sq2d"]
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="5_ujabx"]
 [ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://core/units/behaviours/targeting_behaviour.gd" id="6_0v1pq"]
-[ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://core/weapons/payload.gd" id="7_elpfa"]
-[ext_resource type="Script" uid="uid://d045avau7xf1i" path="res://core/weapons/direct_weapon.gd" id="8_14qc1"]
+[ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://core/weapons/payload.gd" id="8_vhk78"]
+[ext_resource type="Script" uid="uid://d045avau7xf1i" path="res://core/weapons/direct_weapon.gd" id="9_0sq2d"]
 
 [sub_resource type="Resource" id="Resource_cvgqa"]
 script = ExtResource("2_vhk78")
@@ -18,7 +18,7 @@ metadata/_custom_type_script = "uid://ik2gyv4b4ll8"
 [sub_resource type="Resource" id="Resource_tyyhd"]
 script = ExtResource("4_0sq2d")
 team = ExtResource("5_ujabx")
-max_hp = 15.0
+max_hp = 50.0
 armor_type = 1
 classed_as = 1
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
@@ -27,23 +27,26 @@ metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
 script = ExtResource("6_0v1pq")
 metadata/_custom_type_script = "uid://cd4nv02oprh8k"
 
-[sub_resource type="Resource" id="Resource_uedb8"]
-script = ExtResource("7_elpfa")
+[sub_resource type="Resource" id="Resource_ujabx"]
+script = ExtResource("8_vhk78")
+damage = 10.0
+damage_type = 1
 metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 
-[sub_resource type="Resource" id="Resource_vlbbh"]
-script = ExtResource("8_14qc1")
-payload = SubResource("Resource_uedb8")
+[sub_resource type="Resource" id="Resource_0v1pq"]
+script = ExtResource("9_0sq2d")
+payload = SubResource("Resource_ujabx")
+range = 40.0
 base_cooldown = 1.0
 shield_pen = 1
-preferred_targets = 16777203
+preferred_targets = 16777201
 metadata/_custom_type_script = "uid://d045avau7xf1i"
 
 [resource]
 script = ExtResource("1_5og6p")
 body_scene = ExtResource("1_kecuo")
 target_data = SubResource("Resource_tyyhd")
-weapon = SubResource("Resource_vlbbh")
+weapon = SubResource("Resource_0v1pq")
 targeting = SubResource("Resource_uw6ia")
 movement = SubResource("Resource_cvgqa")
 display_name = "Laser Fighter"

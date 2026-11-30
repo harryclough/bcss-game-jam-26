@@ -5,56 +5,66 @@ class_name Payload extends Resource
 
 enum DamageType {
 	STANDARD,
-	FLAK,
-	PENETRATING,
-	BOARDING,
+	LASER,
+	EXPLOSIVE,
+	DROP,
+	BOMBARD,
 }
 
-const DEVASTATING = 3.0
-const STRONG      = 2.0
-const STANDARD    = 1.0
-const WEAK        = 0.5
-const FEEBLE      = 0.3
-const NEGLIGABLE  = 0.05
+const VHIGH  = 3.0
+const HIGH   = 1.8
+const MED    = 1.0
+const LOW    = 0.55
+const VLOW   = 0.35
 
 
 func apply(target: Targetable):
-	var effective_damage = damage * damage_mult(target)
-	target.take_damage(effective_damage)
+	var mult = 1 + randf_range(-1, 1) * Config.damage_variance
+	mult *= damage_mult(target.armor_type, damage_type)
+	target.take_damage(damage * mult)
 
-func damage_mult(target: Targetable):
+
+static func damage_mult(armor_type: Unit.ArmorType, damage_type: DamageType):
 	var effect = 1.0
-	match target.armor_type:
-		Targetable.ArmorType.SMALL_SHIP:
-			match damage_type:
-				DamageType.FLAK:
-					effect *= STRONG
-				DamageType.PENETRATING:
-					effect *= WEAK
-				DamageType.BOARDING:
-					effect *= FEEBLE
-		Targetable.ArmorType.PLATFORM:
-			match damage_type:
-				DamageType.FLAK:
-					effect *= WEAK
-				DamageType.PENETRATING:
-					effect *= STRONG
-		Targetable.ArmorType.BARRIER:
-			match damage_type:
-				DamageType.STANDARD:
-					effect *= STANDARD
-				DamageType.PENETRATING:
-					effect *= STRONG
-				_:
-					effect *= NEGLIGABLE
-		Targetable.ArmorType.PLANET:
-			match damage_type:
-				DamageType.STANDARD:
-					effect *= FEEBLE
-				DamageType.FLAK:
-					effect *= NEGLIGABLE
-				DamageType.BOARDING:
-					effect *= DEVASTATING
-				DamageType.PENETRATING:
-					effect *= STRONG
+	match damage_type:
+		DamageType.LASER:
+			match armor_type:
+				Unit.ArmorType.SMALL_SHIP:
+					effect *= HIGH
+				Unit.ArmorType.PLATFORM:
+					effect *= MED
+				Unit.ArmorType.PLANET:
+					effect *= VLOW
+				Unit.ArmorType.SHIELD:
+					effect *= VLOW
+		DamageType.EXPLOSIVE:
+			match armor_type:
+				Unit.ArmorType.SMALL_SHIP:
+					effect *= MED
+				Unit.ArmorType.PLATFORM:
+					effect *= HIGH
+				Unit.ArmorType.PLANET:
+					effect *= VLOW
+				Unit.ArmorType.SHIELD:
+					effect *= LOW
+		DamageType.DROP:
+			match armor_type:
+				Unit.ArmorType.SMALL_SHIP:
+					effect *= VLOW
+				Unit.ArmorType.PLATFORM:
+					effect *= MED
+				Unit.ArmorType.PLANET:
+					effect *= VHIGH
+				Unit.ArmorType.SHIELD:
+					effect *= VLOW
+		DamageType.BOMBARD:
+			match armor_type:
+				Unit.ArmorType.SMALL_SHIP:
+					effect *= VLOW
+				Unit.ArmorType.PLATFORM:
+					effect *= MED
+				Unit.ArmorType.PLANET:
+					effect *= LOW
+				Unit.ArmorType.SHIELD:
+					effect *= MED
 	return effect

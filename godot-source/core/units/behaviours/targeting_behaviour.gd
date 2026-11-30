@@ -2,10 +2,6 @@ class_name TargetingBehaviour extends Resource
 
 var unit: Unit
 
-const NEAR_THRESHOLD = 2.0
-const NEAR_NOISE     = 0.25
-const FAR_NOISE      = 1.5
-const NOISE          = 0.5
 
 func setup(unit: Unit):
 	self.unit = unit
@@ -35,24 +31,27 @@ func should_retarget() -> bool:
 func is_candidate(t: Targetable) -> bool:
 	return unit.is_hostile(t) and t.is_targetable() and unit.weapon.can_pen_shield(t)
 
+# We will always go for our priority targets first
+# After that, scale distance by our damage multiplier
 func find_best() -> Targetable:
+	var noise = Config.targeting_distance_noise
+	
 	var best: Targetable = null
-	var best_preferred := false
-	var best_dist := INF
+	var best_preferred = false
+	var best_dist_2 := INF
 	for node in unit.units_root.get_children():
 		if node is not Targetable or not is_candidate(node):
 			continue
 		var preferred := unit.weapon.is_preferred(node)
-		var dist := unit.position.distance_squared_to(node.position)
+		var dist_2 := unit.position.distance_squared_to(node.position)
 		
-		# Add slight randomness
-		#if dist < unit.weapon.range * NEAR_THRESHOLD:
-			#dist = randf_range(NEAR_NOISE, FAR_NOISE) * (unit.weapon.range * NEAR_THRESHOLD)
-		#else:
-		dist *= 1 + randf_range(-NOISE, 2 * NOISE)
+		dist_2 *= 1 + randf_range(-noise, 2 * noise)
+		if unit.weapon.payload:
+			var damage_mult = Payload.damage_mult(node.armor_type, unit.weapon.payload.damage_type)
+			dist_2 /= damage_mult * damage_mult
 		
-		if (preferred and not best_preferred) or (preferred == best_preferred and dist < best_dist):
+		if (preferred and not best_preferred) or (preferred == best_preferred and dist_2 < best_dist_2):
 			best = node
 			best_preferred = preferred
-			best_dist = dist
+			best_dist_2 = dist_2
 	return best

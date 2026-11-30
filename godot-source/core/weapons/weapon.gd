@@ -1,5 +1,6 @@
 class_name Weapon extends Resource
 
+@export var payload: Payload
 @export var range := 50.0
 @export var base_cooldown := 2.0
 @export var shield_pen = 0
@@ -7,8 +8,7 @@ class_name Weapon extends Resource
 var cooldown: float
 var unit: Unit
 
-
-@export_flags("Ship", "Platform", "Planet", "Barrier")
+@export_flags("Ship", "Platform", "Planet", "Shield")
 var preferred_targets: int = 0xFFFFFF
 
 func is_preferred(target: Targetable) -> bool:
@@ -31,7 +31,8 @@ func can_fire() -> bool:
 	return cooldown <= 0.0
 
 func fire():
-	cooldown = base_cooldown
+	var variance = 1 + randf_range(-1, 1) * Config.cooldown_variance
+	cooldown = base_cooldown * variance
 	if is_instance_valid(unit.target):
 		_fire()
 

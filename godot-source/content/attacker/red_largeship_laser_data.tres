@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://core/units/unit_data.gd" id="1_en54u"]
 [ext_resource type="PackedScene" uid="uid://dgkvouxcslegg" path="res://content/attacker/red_largeship_laser_body.tscn" id="1_y6vfk"]
 [ext_resource type="Script" uid="uid://ik2gyv4b4ll8" path="res://core/units/behaviours/movement_ship.gd" id="2_3vlol"]
+[ext_resource type="SpriteFrames" uid="uid://b00qn4224vov2" path="res://sprites/sprite_frames/Red_LargeShip_Laser.tres" id="3_3vlol"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="4_l8sv5"]
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="5_ahalp"]
 [ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://core/units/behaviours/targeting_behaviour.gd" id="6_6y1f0"]
@@ -50,4 +51,5 @@ targeting = SubResource("Resource_ps54l")
 movement = SubResource("Resource_un1cf")
 cost = 20.0
 display_name = "LargeShip"
+preview = ExtResource("3_3vlol")
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"

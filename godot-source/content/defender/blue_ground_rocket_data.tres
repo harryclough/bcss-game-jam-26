@@ -40,9 +40,14 @@ lifetime = 10.0
 size = 2.0
 metadata/_custom_type_script = "uid://c4p4v7ruxlhen"
 
+[sub_resource type="Resource" id="Resource_ehta6"]
+script = ExtResource("7_bacmi")
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
 [sub_resource type="Resource" id="Resource_85jm5"]
 script = ExtResource("10_vm7g1")
 data = SubResource("Resource_6ff52")
+payload = SubResource("Resource_ehta6")
 range = 500.0
 base_cooldown = 3.0
 preferred_targets = 16777201
@@ -55,4 +60,5 @@ target_data = SubResource("Resource_fndl5")
 weapon = SubResource("Resource_85jm5")
 targeting = SubResource("Resource_v3ga6")
 movement = SubResource("Resource_f5vfo")
+size = 2.0
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"

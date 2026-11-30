@@ -1,11 +1,9 @@
 class_name OrbitMovement extends MovementBehaviour
 
-#@export var orbit_radius: float = 250
 var orbit_radius: float = 250
-#@export var orbit_radians: float = 0
 var orbit_radians: float = 0
 
-@export_range(0, 1) var combat_slow_factor: float = 0.5
+@export_range(0, 1) var combat_slow_factor: float = 0.35
 
 func setup(unit: Unit):
 	super.setup(unit)

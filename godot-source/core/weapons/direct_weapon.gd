@@ -1,6 +1,4 @@
 class_name DirectWeapon extends Weapon
 
-@export var payload: Payload
-
-func _fire(): # Override in subclasses
+func _fire():
 	payload.apply(unit.target)

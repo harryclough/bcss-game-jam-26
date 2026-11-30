@@ -9,11 +9,11 @@ class_name ProjectileData extends Placeable
 func spawn(team: TeamData, units_root: Node, position: Vector2, rotation: float):
 	launch(team, units_root, position, rotation - PI/2)
 
-func launch(team: TeamData, units_root: Node, position: Vector2, rotation: float, target: Targetable = null):
+func launch(team: TeamData, units_root: Node, position: Vector2, rotation: float,
+		target: Targetable = null, payload_override = null):
 	var projectile = scene.instantiate() as Projectile
-	if projectile == null:
-		push_error("Projectile scene is not an instance of a projectile.")
-		return
+	if payload_override:
+		payload = payload_override
 	projectile.speed = speed
 	projectile.lifetime = lifetime
 	projectile.setup(position, rotation, payload, team, target)

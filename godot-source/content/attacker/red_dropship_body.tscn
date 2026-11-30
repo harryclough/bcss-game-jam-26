@@ -9,6 +9,8 @@ size = Vector2(54, 15.5)
 [node name="UnitBody" unique_id=506580141 instance=ExtResource("1_2qhf6")]
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1230997534]
+position = Vector2(0, -0.9999999)
+rotation = 3.1421497
 sprite_frames = ExtResource("2_ophos")
 animation = &"attack"
 

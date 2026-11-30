@@ -13,7 +13,7 @@ enum TargetType {
 	SHIP      = 1 << 0,  # 1
 	PLATFORM  = 1 << 1,  # 2
 	PLANET    = 1 << 2,  # 4
-	BARRIER   = 1 << 3,  # 8
+	SHIELD    = 1 << 3,  # 8
 	#ETC    = 1 << 4,  # 16
 }
 
@@ -22,7 +22,7 @@ enum ArmorType {
 	SMALL_SHIP,
 	PLATFORM,
 	PLANET,
-	BARRIER,
+	SHIELD,
 }
 
 func setup_target_data(target_data: TargetData):

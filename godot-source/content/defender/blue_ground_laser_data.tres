@@ -44,4 +44,5 @@ target_data = SubResource("Resource_16iu8")
 weapon = SubResource("Resource_30m3j")
 targeting = SubResource("Resource_udsq2")
 movement = SubResource("Resource_e0cvy")
+size = 2.0
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"

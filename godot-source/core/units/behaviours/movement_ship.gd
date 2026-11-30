@@ -3,6 +3,7 @@ class_name ShipMovement extends MovementBehaviour
 const DESIRED_RANGE := 0.9
 const SLOW_RADIUS   := 20.0
 
+@export_category("Advanced")
 @export var separation_radius := 25.0
 @export var separation_strength := 1.5
 

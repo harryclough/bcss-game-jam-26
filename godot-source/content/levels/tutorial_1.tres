@@ -35,7 +35,6 @@ metadata/_custom_type_script = "uid://b5scbffu75uvn"
 
 [resource]
 script = ExtResource("3_ayg7u")
-level_name = "BaseLevel"
 planet_data = SubResource("Resource_8fk6h")
 player_data = ExtResource("2_kskqa")
 enemies = SubResource("Resource_nfn5i")
