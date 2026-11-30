@@ -10,11 +10,11 @@ var armor_type: ArmorType = ArmorType.NONE
 var targetable = true
 
 enum TargetType {
-	SHIP      = 1 << 0,  # 1
-	PLATFORM  = 1 << 1,  # 2
-	PLANET    = 1 << 2,  # 4
-	SHIELD    = 1 << 3,  # 8
-	#ETC    = 1 << 4,  # 16
+	SHIP       = 1 << 0,  # 1
+	PLATFORM   = 1 << 1,  # 2
+	PLANET     = 1 << 2,  # 4
+	SHIELD     = 1 << 3,  # 8
+	SHIELD_GEN = 1 << 4,  # 16
 }
 
 enum ArmorType {

@@ -13,7 +13,7 @@
 
 [sub_resource type="Resource" id="Resource_imeh0"]
 script = ExtResource("2_beng5")
-speed = 100.0
+speed = 50.0
 metadata/_custom_type_script = "uid://ik2gyv4b4ll8"
 
 [sub_resource type="Resource" id="Resource_56mv8"]
@@ -42,14 +42,16 @@ metadata/_custom_type_script = "uid://c4p4v7ruxlhen"
 
 [sub_resource type="Resource" id="Resource_1lfjt"]
 script = ExtResource("7_8a1ps")
+damage = 30.0
+damage_type = 2
 metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 
 [sub_resource type="Resource" id="Resource_ogjid"]
 script = ExtResource("10_574ta")
 data = SubResource("Resource_ykrkr")
 payload = SubResource("Resource_1lfjt")
-range = 80.0
-base_cooldown = 4.0
+range = 150.0
+base_cooldown = 2.1
 preferred_targets = 16777203
 metadata/_custom_type_script = "uid://bos0inuhmtwu3"
 

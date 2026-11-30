@@ -1,6 +1,10 @@
 class_name PauseMenu extends Node
 
 var paused = false
+var disabled = false:
+	set(value):
+		disabled = value
+		on_resume()
 
 func _ready():
 	%ResumeBtn.pressed.connect(on_resume)
@@ -19,12 +23,13 @@ func toggle_pause():
 		on_pause()
 
 func on_pause():
+	if disabled:
+		return
 	%Popover.show()
 	paused = true
 	get_tree().paused = paused
 
 func on_resume():
-	print("hi")
 	%Popover.hide()
 	paused = false
 	get_tree().paused = paused

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cc05r46fc36av"]
+
+[ext_resource type="Script" uid="uid://duw8vh120wpup" path="res://ui/level/victory_popover.gd" id="1_hghhu"]
+[ext_resource type="Theme" uid="uid://beyywj5whlfj" path="res://ui/themes/body_theme.tres" id="2_pgqwy"]
+[ext_resource type="Theme" uid="uid://btnmenj5at4ak" path="res://ui/themes/strong_theme.tres" id="3_hlwl2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mrowm"]
+bg_color = Color(0.09269067, 0.10161125, 0.10755784, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="VictoryPopup" type="CanvasLayer" unique_id=880538881]
+process_mode = 3
+script = ExtResource("1_hghhu")
+
+[node name="Popover" type="CenterContainer" parent="." unique_id=89176772]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Popover" unique_id=1179418476]
+layout_mode = 2
+theme = ExtResource("2_pgqwy")
+theme_override_styles/panel = SubResource("StyleBoxFlat_mrowm")
+
+[node name="MarginContainer" type="MarginContainer" parent="Popover/PanelContainer" unique_id=1223942007]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Popover/PanelContainer/MarginContainer" unique_id=928753336]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Popover/PanelContainer/MarginContainer/VBoxContainer" unique_id=230501222]
+layout_mode = 2
+theme = ExtResource("3_hlwl2")
+theme_override_font_sizes/font_size = 48
+text = "Victory!"
+horizontal_alignment = 1
+
+[node name="ContinueBtn" type="Button" parent="Popover/PanelContainer/MarginContainer/VBoxContainer" unique_id=852148002]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Continue"

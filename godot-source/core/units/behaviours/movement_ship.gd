@@ -1,17 +1,15 @@
 class_name ShipMovement extends MovementBehaviour
 
-const DESIRED_RANGE := 0.9
 const SLOW_RADIUS   := 20.0
 
-@export_category("Advanced")
-@export var separation_radius := 25.0
-@export var separation_strength := 1.5
+var separation_radius := 25.0
+var separation_strength := 1.5
 
-@export var planet_margin := 16.0
-@export var planet_strength := 3.0
-@export var planet_tangent_strength := 1.0   # relative to speed
+var planet_margin := 16.0
+var planet_strength := 3.0
+var planet_tangent_strength := 1.0
 
-var _orbit_side := 0   # remembered while in the band: +1 or -1, 0 = not chosen yet
+var _orbit_side := 0  # Which side should we be pushed round
 
 func move(delta: float):
 	var seek_dir := Vector2.ZERO
@@ -21,12 +19,9 @@ func move(delta: float):
 		return
 	var target: Targetable = unit.target
 	
-	unit.body.look_at(target.position)
-	unit.body.rotation += PI/2
-	
 	seek_dir = unit.position.direction_to(unit.target.position)
 	var target_dist = unit.position.distance_to(target.position)
-	var desired_range = DESIRED_RANGE * unit.weapon.range
+	var desired_range = unit.weapon.range - SLOW_RADIUS
 	if target is Planet:
 		desired_range += target.outer_radius()
 	
@@ -38,6 +33,13 @@ func move(delta: float):
 	velocity += _separation() * seek_speed * separation_strength
 	velocity += _planet_push(seek_dir) * seek_speed
 	unit.position += velocity.limit_length(speed) * delta
+	
+	if target_dist < unit.weapon.range or _orbit_side == 0:
+		unit.body.look_at(target.position)
+		unit.body.rotation += PI/2
+	else:
+		var offset = unit.position - unit.planet.position
+		unit.body.rotation = offset.orthogonal().angle() + PI/2 * _orbit_side
 
 
 func _planet_push(seek_dir: Vector2) -> Vector2:

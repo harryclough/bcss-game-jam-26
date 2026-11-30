@@ -5,7 +5,11 @@ extends Node
 @onready var placer: PlayerPlacer = $PlayerPlacer
 @onready var combatants: Node = $Combatants
 
-var pause_menu := preload("res://ui/level/pause_menu.tscn")
+var pause_menu     := preload("res://ui/level/pause_menu.tscn")
+var victory_popup  := preload("res://ui/level/victory_popover.tscn")
+
+var menu_node: PauseMenu
+var victory_node: VictoryPopup
 
 func _ready():
 	if Game.current_level:
@@ -19,8 +23,17 @@ func _ready():
 	placer.setup(player_data, planet, combatants)
 	enemies.spawn_all(planet, combatants)
 	
-	var menu_node = pause_menu.instantiate()
+	menu_node = pause_menu.instantiate()
 	add_child(menu_node)
+	victory_node = victory_popup.instantiate()
+	add_child(victory_node)
+	planet.died.connect(_on_victory)
+	
+	get_tree().paused = false
+
+func _on_victory(t: Targetable):
+	menu_node.disabled = true
+	victory_node.victory()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:

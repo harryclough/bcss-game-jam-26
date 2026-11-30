@@ -9,7 +9,6 @@ func setup(unit: Unit):
 	planet.died.connect(_on_planet_die)
 	initial_angle = planet.get_angle_to(unit.position)
 	unit.targetable = false
-	print(unit.targetable)
 
 func move(delta: float):
 	if not planet or not is_instance_valid(planet):

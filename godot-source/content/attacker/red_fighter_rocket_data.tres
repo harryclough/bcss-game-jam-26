@@ -12,52 +12,52 @@
 [ext_resource type="Script" uid="uid://c4p4v7ruxlhen" path="res://core/weapons/projectiles/projectile_data.gd" id="9_qcb0x"]
 [ext_resource type="Script" uid="uid://bos0inuhmtwu3" path="res://core/weapons/projectile_weapon.gd" id="10_glkei"]
 
-[sub_resource type="Resource" id="Resource_88p2q"]
+[sub_resource type="Resource" id="Resource_1ibx7"]
 script = ExtResource("2_1ibx7")
-speed = 100.0
+speed = 60.0
 metadata/_custom_type_script = "uid://ik2gyv4b4ll8"
 
-[sub_resource type="Resource" id="Resource_1ibx7"]
+[sub_resource type="Resource" id="Resource_ic2si"]
 script = ExtResource("4_8jopo")
 team = ExtResource("5_igfqe")
-max_hp = 30.0
+max_hp = 50.0
 armor_type = 1
 classed_as = 1
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
 
-[sub_resource type="Resource" id="Resource_n7ir7"]
+[sub_resource type="Resource" id="Resource_8l64g"]
 script = ExtResource("6_cvchq")
 metadata/_custom_type_script = "uid://cd4nv02oprh8k"
 
-[sub_resource type="Resource" id="Resource_ic2si"]
+[sub_resource type="Resource" id="Resource_8jopo"]
 script = ExtResource("9_qcb0x")
 scene = ExtResource("8_aivd5")
 lifetime = 10.0
 size = 2.0
 metadata/_custom_type_script = "uid://c4p4v7ruxlhen"
 
-[sub_resource type="Resource" id="Resource_8jopo"]
+[sub_resource type="Resource" id="Resource_igfqe"]
 script = ExtResource("7_8l64g")
 damage = 30.0
 damage_type = 2
 metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 
-[sub_resource type="Resource" id="Resource_igfqe"]
+[sub_resource type="Resource" id="Resource_cvchq"]
 script = ExtResource("10_glkei")
-data = SubResource("Resource_ic2si")
-payload = SubResource("Resource_8jopo")
-range = 150.0
+data = SubResource("Resource_8jopo")
+payload = SubResource("Resource_igfqe")
+range = 160.0
 preferred_targets = 16777202
 metadata/_custom_type_script = "uid://bos0inuhmtwu3"
 
 [resource]
 script = ExtResource("3_ic2si")
 body_scene = ExtResource("1_3r7e4")
-target_data = SubResource("Resource_1ibx7")
-weapon = SubResource("Resource_igfqe")
-targeting = SubResource("Resource_n7ir7")
-movement = SubResource("Resource_88p2q")
+target_data = SubResource("Resource_ic2si")
+weapon = SubResource("Resource_cvchq")
+targeting = SubResource("Resource_8l64g")
+movement = SubResource("Resource_1ibx7")
 cost = 20.0
-display_name = "Rocket Fighter"
+display_name = "Skylancer"
 preview = ExtResource("3_1ibx7")
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"

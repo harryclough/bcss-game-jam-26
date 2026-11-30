@@ -3,11 +3,21 @@
 [ext_resource type="Script" uid="uid://blvaxc1jih53n" path="res://ui/level/unit_preview.gd" id="1_kwwcs"]
 [ext_resource type="Theme" uid="uid://ddg7mfg8gqtra" path="res://ui/themes/pixel_theme.tres" id="2_j6am3"]
 [ext_resource type="FontVariation" uid="uid://br1ivkjj2mem1" path="res://ui/themes/saira-standard.tres" id="2_k1a35"]
+[ext_resource type="Theme" uid="uid://beyywj5whlfj" path="res://ui/themes/body_theme.tres" id="3_acgvl"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_06bu6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwwcs"]
 bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_55kta"]
+bg_color = Color(0.15127608, 0.15127608, 0.15127605, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Shortcut" id="Shortcut_5o0om"]
 
 [node name="UnitPreview" type="PanelContainer" unique_id=1733865175]
 offset_right = 92.0
@@ -50,6 +60,19 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1143266984]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_55kta")
+
+[node name="KeyLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=131138441]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_acgvl")
+text = "[X]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="CostText" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1457263175]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -67,3 +90,5 @@ text = "xx"
 unique_name_in_owner = true
 z_index = -20
 layout_mode = 2
+focus_mode = 0
+shortcut = SubResource("Shortcut_5o0om")

@@ -8,7 +8,7 @@ class_name Weapon extends Resource
 var cooldown: float
 var unit: Unit
 
-@export_flags("Ship", "Platform", "Planet", "Shield")
+@export_flags("Ship", "Platform", "Planet", "Shield", "Shield Generator")
 var preferred_targets: int = 0xFFFFFF
 
 func is_preferred(target: Targetable) -> bool:

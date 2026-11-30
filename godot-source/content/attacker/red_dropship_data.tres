@@ -8,13 +8,13 @@
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="4_8pedp"]
 [ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://core/weapons/payload.gd" id="5_5miq6"]
 [ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://core/units/behaviours/targeting_behaviour.gd" id="6_5miq6"]
-[ext_resource type="PackedScene" uid="uid://c58rdkw5u378h" path="res://content/attacker/red_droppod_body.tscn" id="6_5yxop"]
 [ext_resource type="Script" uid="uid://c4p4v7ruxlhen" path="res://core/weapons/projectiles/projectile_data.gd" id="7_6rjb1"]
 [ext_resource type="Script" uid="uid://bos0inuhmtwu3" path="res://core/weapons/projectile_weapon.gd" id="8_pyjtd"]
+[ext_resource type="PackedScene" uid="uid://h4m6vdg38a0u" path="res://content/attacker/red_droppod_homing.tscn" id="9_5miq6"]
 
 [sub_resource type="Resource" id="Resource_5yxop"]
 script = ExtResource("2_8pedp")
-speed = 70.0
+speed = 45.0
 metadata/_custom_type_script = "uid://ik2gyv4b4ll8"
 
 [sub_resource type="Resource" id="Resource_8ido8"]
@@ -29,18 +29,18 @@ metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
 script = ExtResource("6_5miq6")
 metadata/_custom_type_script = "uid://cd4nv02oprh8k"
 
-[sub_resource type="Resource" id="Resource_q26w7"]
+[sub_resource type="Resource" id="Resource_pyjtd"]
 script = ExtResource("5_5miq6")
-damage = 15.0
+damage = 25.0
 damage_type = 3
 metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 
-[sub_resource type="Resource" id="Resource_d7pma"]
+[sub_resource type="Resource" id="Resource_8pedp"]
 script = ExtResource("7_6rjb1")
-scene = ExtResource("6_5yxop")
-payload = SubResource("Resource_q26w7")
-speed = 150.0
-lifetime = 10.0
+scene = ExtResource("9_5miq6")
+payload = SubResource("Resource_pyjtd")
+speed = 90.0
+lifetime = 5.0
 metadata/_custom_type_script = "uid://c4p4v7ruxlhen"
 
 [sub_resource type="Resource" id="Resource_5miq6"]
@@ -51,9 +51,11 @@ metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 
 [sub_resource type="Resource" id="Resource_s3tn7"]
 script = ExtResource("8_pyjtd")
-data = SubResource("Resource_d7pma")
+data = SubResource("Resource_8pedp")
 payload = SubResource("Resource_5miq6")
 range = 80.0
+base_cooldown = 3.0
+shield_pen = 1
 preferred_targets = 16777204
 metadata/_custom_type_script = "uid://bos0inuhmtwu3"
 
@@ -65,6 +67,6 @@ weapon = SubResource("Resource_s3tn7")
 targeting = SubResource("Resource_6rjb1")
 movement = SubResource("Resource_5yxop")
 cost = 30.0
-display_name = "Dropship"
+display_name = "Dropshuttle"
 preview = ExtResource("3_5miq6")
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"

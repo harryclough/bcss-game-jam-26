@@ -12,15 +12,15 @@
 
 [sub_resource type="Resource" id="Resource_un1cf"]
 script = ExtResource("2_3vlol")
-speed = 50.0
+speed = 70.0
 metadata/_custom_type_script = "uid://ik2gyv4b4ll8"
 
 [sub_resource type="Resource" id="Resource_ur0jk"]
 script = ExtResource("4_l8sv5")
 team = ExtResource("5_ahalp")
-max_hp = 100.0
+max_hp = 400.0
 armor_type = 2
-classed_as = 3
+classed_as = 2
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
 
 [sub_resource type="Resource" id="Resource_ps54l"]
@@ -29,17 +29,16 @@ metadata/_custom_type_script = "uid://cd4nv02oprh8k"
 
 [sub_resource type="Resource" id="Resource_f4wg1"]
 script = ExtResource("7_bvwie")
-damage = 10.0
-damage_type = 1
+damage = 30.0
+damage_type = 4
 metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 
 [sub_resource type="Resource" id="Resource_hldek"]
 script = ExtResource("8_6n42a")
 payload = SubResource("Resource_f4wg1")
-range = 200.0
+range = 100.0
 base_cooldown = 3.0
-shield_pen = 1
-preferred_targets = 16777203
+preferred_targets = 16777202
 metadata/_custom_type_script = "uid://d045avau7xf1i"
 
 [resource]
@@ -49,7 +48,7 @@ target_data = SubResource("Resource_ur0jk")
 weapon = SubResource("Resource_hldek")
 targeting = SubResource("Resource_ps54l")
 movement = SubResource("Resource_un1cf")
-cost = 20.0
-display_name = "LargeShip"
+cost = 40.0
+display_name = "Starcruiser"
 preview = ExtResource("3_3vlol")
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"

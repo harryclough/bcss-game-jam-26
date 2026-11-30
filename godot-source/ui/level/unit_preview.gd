@@ -13,7 +13,7 @@ var selected: bool:
 		selected = value
 		update_bg()
 
-func setup(placeable: Placeable, selected: bool):
+func setup(placeable: Placeable, selected: bool, slot: int):
 	sprite = %AnimatedSprite2D
 	%Name.text = placeable.display_name
 	%CostValue.text = str(int(placeable.cost))
@@ -23,8 +23,17 @@ func setup(placeable: Placeable, selected: bool):
 		sprite.play(Unit.STATE_IDLE)
 		fit_sprite()
 	sb = StyleBoxFlat.new()
+	sb.set_corner_radius_all(8)
 	add_theme_stylebox_override("panel", sb)
 	self.selected = selected
+	
+	var ev := InputEventKey.new()
+	ev.physical_keycode = KEY_1 + slot
+	var sc := Shortcut.new()
+	sc.events = [ev]
+	%Button.shortcut = sc
+	%KeyLabel.text = "[%s]" % (slot + 1)
+
 	
 func update_cost(cost: float):
 	%CostValue.text = str(int(cost))

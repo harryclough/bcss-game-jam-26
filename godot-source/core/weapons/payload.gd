@@ -11,11 +11,11 @@ enum DamageType {
 	BOMBARD,
 }
 
-const VHIGH  = 3.0
-const HIGH   = 1.8
+const VHIGH  = 2.5
+const HIGH   = 1.5
 const MED    = 1.0
-const LOW    = 0.55
-const VLOW   = 0.35
+const LOW    = 0.67
+const VLOW   = 0.4
 
 
 func apply(target: Targetable):
@@ -44,15 +44,15 @@ static func damage_mult(armor_type: Unit.ArmorType, damage_type: DamageType):
 				Unit.ArmorType.PLATFORM:
 					effect *= HIGH
 				Unit.ArmorType.PLANET:
-					effect *= VLOW
-				Unit.ArmorType.SHIELD:
 					effect *= LOW
+				Unit.ArmorType.SHIELD:
+					effect *= MED
 		DamageType.DROP:
 			match armor_type:
 				Unit.ArmorType.SMALL_SHIP:
 					effect *= VLOW
 				Unit.ArmorType.PLATFORM:
-					effect *= MED
+					effect *= HIGH
 				Unit.ArmorType.PLANET:
 					effect *= VHIGH
 				Unit.ArmorType.SHIELD:
@@ -62,9 +62,9 @@ static func damage_mult(armor_type: Unit.ArmorType, damage_type: DamageType):
 				Unit.ArmorType.SMALL_SHIP:
 					effect *= VLOW
 				Unit.ArmorType.PLATFORM:
-					effect *= MED
+					effect *= HIGH
 				Unit.ArmorType.PLANET:
-					effect *= LOW
-				Unit.ArmorType.SHIELD:
 					effect *= MED
+				Unit.ArmorType.SHIELD:
+					effect *= HIGH
 	return effect

@@ -18,7 +18,7 @@ metadata/_custom_type_script = "uid://bq651dodkekh3"
 [sub_resource type="Resource" id="Resource_16ru3"]
 script = ExtResource("4_uph27")
 team = ExtResource("5_1wmkb")
-max_hp = 50.0
+max_hp = 80.0
 armor_type = 2
 classed_as = 2
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
@@ -41,15 +41,17 @@ metadata/_custom_type_script = "uid://c4p4v7ruxlhen"
 
 [sub_resource type="Resource" id="Resource_rtk4b"]
 script = ExtResource("7_r4qi3")
+damage = 30.0
+damage_type = 2
 metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 
 [sub_resource type="Resource" id="Resource_jstwa"]
 script = ExtResource("10_k8e1i")
 data = SubResource("Resource_md141")
 payload = SubResource("Resource_rtk4b")
-range = 200.0
+range = 250.0
 base_cooldown = 3.0
-preferred_targets = 16777201
+preferred_targets = 16777202
 metadata/_custom_type_script = "uid://bos0inuhmtwu3"
 
 [resource]

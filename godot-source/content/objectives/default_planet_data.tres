@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_rtj2r"]
 script = ExtResource("5_6iljc")
 extra_radius = 100.0
-hp = 250.0
+hp = 400.0
 metadata/_custom_type_script = "uid://b3qbkwgms1wp0"
 
 [resource]
