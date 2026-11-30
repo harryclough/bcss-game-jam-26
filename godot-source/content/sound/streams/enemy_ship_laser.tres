@@ -1,0 +1,9 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://dpdxoswkjc6pr"]
+
+[ext_resource type="AudioStream" uid="uid://dfswmp6lgishe" path="res://sounds/pew_5.wav" id="1_gbu65"]
+
+[resource]
+random_pitch = 1.2599211
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("1_gbu65")

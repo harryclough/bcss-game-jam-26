@@ -5,9 +5,8 @@
 
 [resource]
 script = ExtResource("1_3242i")
-display_name = "Planet"
 team = ExtResource("2_me864")
-max_hp = 500.0
+max_hp = 450.0
 armor_type = 3
 classed_as = 4
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"

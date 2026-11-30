@@ -2,7 +2,7 @@ class_name ShipMovement extends MovementBehaviour
 
 const SLOW_RADIUS   := 20.0
 
-var separation_radius := 25.0
+@export var separation_radius := 25.0
 var separation_strength := 1.5
 
 var planet_margin := 16.0
@@ -10,6 +10,10 @@ var planet_strength := 3.0
 var planet_tangent_strength := 1.0
 
 var _orbit_side := 0  # Which side should we be pushed round
+
+func setup(unit: Unit):
+	super.setup(unit)
+	speed *=  1 + randf_range(-1, 1) * Config.speed_variance
 
 func move(delta: float):
 	var seek_dir := Vector2.ZERO
@@ -23,7 +27,7 @@ func move(delta: float):
 	var target_dist = unit.position.distance_to(target.position)
 	var desired_range = unit.weapon.range - SLOW_RADIUS
 	if target is Planet:
-		desired_range += target.outer_radius()
+		target_dist -= target.outer_radius()
 	
 	var diff: float = target_dist - desired_range
 	var seek_speed := speed * clampf(diff / SLOW_RADIUS, 0.0, 1.0)

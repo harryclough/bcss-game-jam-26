@@ -6,11 +6,19 @@ class_name Projectile extends Node2D
 var team: TeamData
 var payload: Payload
 var target: Targetable
+var impact_sound: AudioStream
 
-func setup(pos: Vector2, rot: float, payload: Payload, team: TeamData,
+func setup(data: ProjectileData, pos: Vector2, rot: float, team: TeamData,
 		at: Targetable = null):
 	self.position = pos
 	self.rotation = rot
 	self.team = team
-	self.payload = payload
 	self.target = at
+	payload = data.payload
+	speed = data.speed
+	lifetime = data.lifetime
+	impact_sound = data.impact_sound
+
+func _play_impact():
+	if impact_sound:
+		Sound.play_at(impact_sound, global_position)

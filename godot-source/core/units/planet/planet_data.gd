@@ -4,6 +4,9 @@ class_name PlanetData extends Resource
 @export var target_data: TargetData
 @export var rotation_speed: float = 0.5
 
+@export var shield_die_sound: AudioStream
+@export var planet_die_sound: AudioStream
+
 @export_category("Shields")
 @export var shield_scene: PackedScene
 @export var shield_sprite_radius: float = 336

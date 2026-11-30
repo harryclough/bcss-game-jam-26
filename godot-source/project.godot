@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="bcss-game"
+config/name="Planet Attack"
 run/main_scene="uid://dup6nrlx76jlt"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Game="*uid://bdkdtoxs0pwiy"
 Config="*uid://budrk8n5qbtq6"
+Sound="*uid://b4ustcsbfw4fr"
 
 [display]
 

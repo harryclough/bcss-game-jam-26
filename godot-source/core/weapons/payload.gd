@@ -60,11 +60,11 @@ static func damage_mult(armor_type: Unit.ArmorType, damage_type: DamageType):
 		DamageType.BOMBARD:
 			match armor_type:
 				Unit.ArmorType.SMALL_SHIP:
-					effect *= VLOW
+					effect *= LOW
 				Unit.ArmorType.PLATFORM:
 					effect *= HIGH
 				Unit.ArmorType.PLANET:
-					effect *= MED
+					effect *= HIGH
 				Unit.ArmorType.SHIELD:
 					effect *= HIGH
 	return effect

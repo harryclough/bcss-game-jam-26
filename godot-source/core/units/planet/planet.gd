@@ -5,6 +5,9 @@ signal shield_broken(remaining: int)
 
 @export var rotation_speed := 0.1
 
+@export var shield_die_sound: AudioStream
+@export var planet_die_sound: AudioStream
+
 @onready var collision: CollisionShape2D = %CollisionCircle
 @onready var hurtbox: Hurtbox = %Hurtbox
 
@@ -19,6 +22,9 @@ func setup(data: PlanetData, units_root: Node) -> void:
 	collision.shape = collision_circle
 	radius = collision_circle.radius
 	rotation_speed = data.rotation_speed
+	
+	shield_die_sound = data.shield_die_sound
+	planet_die_sound = data.planet_die_sound
 
 	hurtbox.setup(self)
 	setup_target_data(data.target_data)
@@ -49,6 +55,12 @@ func setup(data: PlanetData, units_root: Node) -> void:
 
 func _process(delta: float):
 	%Body.rotate(delta * rotation_speed)
+
+func _draw():
+	if shield_depth() > 0:
+		var color = Color.AQUAMARINE
+		color.a = 0.1
+		draw_circle(position, outer_radius(), color)
 
 func rotation() -> float:
 	return %Body.rotation
@@ -101,6 +113,7 @@ func take_damage(amount: float) -> void:
 	hp -= amount
 	damaged.emit.call_deferred(amount)
 	if hp <= 0:
+		Sound.play_at(planet_die_sound, global_position, true)
 		died.emit(self)
 		_die.call_deferred()
 
@@ -117,6 +130,9 @@ func _remove_shield(index: int):
 	collision_circle.set_deferred("radius", outer_radius())
 	shield_broken.emit.call_deferred(shields.size())
 	update_target_class()
+	
+	Sound.play_at(shield_die_sound, global_position, true)
+	queue_redraw()
 
 func _on_generator_died(_generator: Targetable, shield_data: ShieldData) -> void:
 	var i := shields.find(shield_data)

@@ -16,6 +16,7 @@ func _physics_process(delta: float) -> void:
 	var dist = diff.length()
 	var offset = target.outer_radius() if target is Planet else 0.0
 	if (dist - offset) < delta * speed:
+		_play_impact()
 		payload.apply(target)
 		queue_free()
 		return

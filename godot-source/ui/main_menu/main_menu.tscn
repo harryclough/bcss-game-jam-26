@@ -1,13 +1,81 @@
 [gd_scene format=3 uid="uid://dup6nrlx76jlt"]
 
 [ext_resource type="Script" uid="uid://c38ohc6crwk55" path="res://ui/main_menu/main_menu.gd" id="1_uhj5c"]
+[ext_resource type="Texture2D" uid="uid://dhohil4i1sq82" path="res://sprites/raw/new planet fix.png" id="2_3c04x"]
 [ext_resource type="Theme" uid="uid://btnmenj5at4ak" path="res://ui/themes/strong_theme.tres" id="2_mu8pm"]
+[ext_resource type="SpriteFrames" uid="uid://b00qn4224vov2" path="res://sprites/sprite_frames/Red_LargeShip_Laser.tres" id="3_joh67"]
 [ext_resource type="Theme" uid="uid://beyywj5whlfj" path="res://ui/themes/body_theme.tres" id="3_omy8q"]
+[ext_resource type="SpriteFrames" uid="uid://bgnk81evigg20" path="res://sprites/sprite_frames/Red_Dropship.tres" id="4_w2r0d"]
+[ext_resource type="SpriteFrames" uid="uid://bip6wxd5bbser" path="res://sprites/sprite_frames/Blue_Orbital_Shield_Gen.tres" id="5_4e78x"]
+[ext_resource type="SpriteFrames" uid="uid://bvquiw2tvk2ap" path="res://sprites/sprite_frames/Blue_Orbital_Laser.tres" id="6_s4pem"]
+[ext_resource type="SpriteFrames" uid="uid://2mqhx7nxkd6n" path="res://sprites/sprite_frames/Blue_Fighter_Rocket.tres" id="7_xio0d"]
 
 [node name="MainMenu" type="Control" unique_id=362648979]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_uhj5c")
+
+[node name="Sprites" type="Node" parent="." unique_id=1296991778]
+
+[node name="Planet" type="Sprite2D" parent="Sprites" unique_id=7528095]
+position = Vector2(1441, 202)
+texture = ExtResource("2_3c04x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Sprites" unique_id=1725681130]
+position = Vector2(114, 405)
+rotation = 1.1916652
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("3_joh67")
+animation = &"idle"
+frame_progress = 0.4301059
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Sprites" unique_id=909896946]
+position = Vector2(174, 665)
+rotation = 1.1916652
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("3_joh67")
+animation = &"idle"
+frame_progress = 0.022984093
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="Sprites" unique_id=289964078]
+position = Vector2(299.99997, 490)
+rotation = 1.1408076
+scale = Vector2(3.0000002, 3.0000002)
+sprite_frames = ExtResource("3_joh67")
+animation = &"idle"
+frame_progress = 0.17088938
+
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="Sprites" unique_id=1024571574]
+position = Vector2(330, 831.00006)
+rotation = -0.45473927
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("4_w2r0d")
+animation = &"idle"
+frame_progress = 0.3399106
+
+[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="Sprites" unique_id=2132778690]
+position = Vector2(1405, 626)
+rotation = -2.8830905
+scale = Vector2(3.5, 3.5)
+sprite_frames = ExtResource("5_4e78x")
+animation = &"idle"
+frame_progress = 0.18225825
+
+[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="Sprites" unique_id=1413752267]
+position = Vector2(969.00006, 106.000015)
+rotation = -1.8052938
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("6_s4pem")
+animation = &"idle"
+frame_progress = 0.15166539
+
+[node name="AnimatedSprite2D7" type="AnimatedSprite2D" parent="Sprites" unique_id=1907938371]
+position = Vector2(1192.0001, 607.9999)
+rotation = -2.0593195
+scale = Vector2(2.5, 2.5)
+sprite_frames = ExtResource("7_xio0d")
+animation = &"idle"
+frame_progress = 0.7271926
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=878789225]
 layout_mode = 0
@@ -25,7 +93,7 @@ custom_minimum_size = Vector2(0, 160)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 64
-text = "PLANET ATTACK GAME"
+text = "PLANET ATTACK!"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=441906936]
 custom_minimum_size = Vector2(0, 240)
@@ -41,9 +109,9 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 48
 text = "Tutorial"
 
-[node name="NewGameBtn" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=2035348140]
+[node name="LevelsBtn" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=2035348140]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 48
-text = "New Game"
+text = "Levels"

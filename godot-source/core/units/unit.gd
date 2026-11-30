@@ -12,6 +12,7 @@ var body: UnitBody
 var target: Targetable
 var planet: Planet
 var units_root: Node
+var sounds: UnitAudioData
 
 const STATE_IDLE   := &"idle"
 const STATE_MOVE   := &"move"
@@ -29,6 +30,7 @@ func setup(data: UnitData, planet: Planet, units_root: Node, upgrades=[]):
 	stats = data.duplicate()
 	self.planet = planet
 	self.units_root = units_root
+	self.sounds = data.sounds
 	
 	movement = stats.movement.duplicate()
 	movement.setup(self)
@@ -47,6 +49,7 @@ func setup(data: UnitData, planet: Planet, units_root: Node, upgrades=[]):
 	add_child(body)
 	body.attack_finished.connect(_on_attack_finished)
 	body.attack_hit.connect(weapon.fire)
+	body.attack_hit.connect(_play_attack_sound)
 	body.setup(self, self.team)
 	body.scale = Vector2.ONE * data.size
 
@@ -61,6 +64,10 @@ func _enter_tree():
 		push_error("Movement behaviour not added to Unit ", name)
 	elif !stats.targeting:
 		push_error("Targeting behaviour not added to Unit ", name)
+
+func _play_attack_sound():
+	if sounds and sounds.attack:
+		Sound.play_at(sounds.attack, position)
 
 func is_hostile(target: Targetable) -> bool:
 	return target.team.team_id != team.team_id
@@ -89,4 +96,6 @@ func _on_attack_finished():
 
 func _die():
 	body.become_corpse()
+	if sounds and sounds.die:
+		Sound.play_at(sounds.die, position)
 	queue_free()

@@ -5,17 +5,27 @@
 [ext_resource type="SpriteFrames" uid="uid://b7frgyrw3o5y0" path="res://sprites/sprite_frames/Red_Fighter_Rocket.tres" id="3_1ibx7"]
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://core/units/unit_data.gd" id="3_ic2si"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="4_8jopo"]
+[ext_resource type="AudioStream" uid="uid://qe1h7d3lxkw7" path="res://content/sound/streams/player_ship_die.tres" id="5_8jopo"]
+[ext_resource type="AudioStream" uid="uid://msvh3sytiuip" path="res://content/sound/streams/missile_launch.tres" id="5_cvchq"]
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://content/teams/player_team.tres" id="5_igfqe"]
 [ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://core/units/behaviours/targeting_behaviour.gd" id="6_cvchq"]
+[ext_resource type="Script" uid="uid://dawt4nlrfdrbt" path="res://core/units/unit_audio_data.gd" id="6_igfqe"]
 [ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://core/weapons/payload.gd" id="7_8l64g"]
 [ext_resource type="PackedScene" uid="uid://byeo3vuomxev1" path="res://content/attacker/red_rocket_body.tscn" id="8_aivd5"]
 [ext_resource type="Script" uid="uid://c4p4v7ruxlhen" path="res://core/weapons/projectiles/projectile_data.gd" id="9_qcb0x"]
 [ext_resource type="Script" uid="uid://bos0inuhmtwu3" path="res://core/weapons/projectile_weapon.gd" id="10_glkei"]
+[ext_resource type="AudioStream" uid="uid://c8k6j3iltbroo" path="res://content/sound/streams/player_missile_impact.tres" id="10_igfqe"]
 
 [sub_resource type="Resource" id="Resource_1ibx7"]
 script = ExtResource("2_1ibx7")
 speed = 60.0
 metadata/_custom_type_script = "uid://ik2gyv4b4ll8"
+
+[sub_resource type="Resource" id="Resource_aivd5"]
+script = ExtResource("6_igfqe")
+attack = ExtResource("5_cvchq")
+die = ExtResource("5_8jopo")
+metadata/_custom_type_script = "uid://dawt4nlrfdrbt"
 
 [sub_resource type="Resource" id="Resource_ic2si"]
 script = ExtResource("4_8jopo")
@@ -33,6 +43,8 @@ metadata/_custom_type_script = "uid://cd4nv02oprh8k"
 script = ExtResource("9_qcb0x")
 scene = ExtResource("8_aivd5")
 lifetime = 10.0
+impact_sound = ExtResource("10_igfqe")
+cost = 15.0
 size = 2.0
 metadata/_custom_type_script = "uid://c4p4v7ruxlhen"
 
@@ -54,10 +66,11 @@ metadata/_custom_type_script = "uid://bos0inuhmtwu3"
 script = ExtResource("3_ic2si")
 body_scene = ExtResource("1_3r7e4")
 target_data = SubResource("Resource_ic2si")
+sounds = SubResource("Resource_aivd5")
 weapon = SubResource("Resource_cvchq")
 targeting = SubResource("Resource_8l64g")
 movement = SubResource("Resource_1ibx7")
-cost = 20.0
+cost = 16.0
 display_name = "Skylancer"
 preview = ExtResource("3_1ibx7")
 metadata/_custom_type_script = "uid://bkbjo3ofthl2r"

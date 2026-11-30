@@ -7,6 +7,7 @@ signal new_selection(index: int)
 @onready var indicator: Node2D = $Indicator
 @export var indicatorDiameter = 592
 @export var placementRadius = 400
+@export var placement_sound: AudioStream
 
 var placeables: Array[Placeable]
 var selected_index = 0
@@ -14,9 +15,10 @@ var planet: Planet
 var units_root: Node
 var player_team: TeamData
 var budget: float
+var cost_increase: float
 
 
-func setup(player_data: PlayerData, planet: Planet, units_root: Node, placement_radius: float = -1):
+func setup(player_data: PlayerData, planet: Planet, units_root: Node, budget_override=-1):
 	self.placeables = player_data.placeables
 	self.planet = planet
 	position = planet.position
@@ -24,10 +26,14 @@ func setup(player_data: PlayerData, planet: Planet, units_root: Node, placement_
 	indicator.scale = indicator_scale * Vector2.ONE
 	self.units_root = units_root
 	self.player_team = player_data.player_team
-	self.budget = player_data.budget
+	self.budget = player_data.budget if budget_override <= 0 else budget_override
+	self.cost_increase = player_data.cost_increase
 	
-	if placement_radius > 0:
-		self.placementRadius = placement_radius
+	for placeable in self.placeables:
+		placeable.current_cost = placeable.cost
+	
+	#if placement_radius > 0:
+		#self.placementRadius = placement_radius
 	
 	$CanvasLayer/PlacementUI.setup(self)
 
@@ -36,20 +42,25 @@ func _process(delta: float):
 	indicator.look_at(mouse_pos)
 
 func place():
-	var current = placeables[selected_index]
+	var placeable = placeables[selected_index]
 	
-	var cost = current.cost
+	var cost = placeable.current_cost
 	if cost > budget:
 		return
 	budget -= cost
+	placeable.current_cost += placeable.cost * cost_increase
+	placeable.cost_change.emit(placeable)
 	budget_spent.emit(budget)
 	
 	var rot = indicator.rotation
 	var pos = planet.position + placementRadius * Vector2.RIGHT.rotated(rot)
-	if current is UnitData:
-		current.spawn(planet, units_root, pos, rot)
-	if current is ProjectileData:
-		current.spawn(player_team, units_root, pos, rot)
+	if placeable is UnitData:
+		placeable.spawn(planet, units_root, pos, rot)
+	if placeable is ProjectileData:
+		placeable.spawn(player_team, units_root, pos, rot)
+	
+	if placement_sound:
+		Sound.play_at(placement_sound, to_global(pos))
 
 func select(index: int):
 	selected_index = index

@@ -2,6 +2,7 @@ class_name UnitData extends Placeable
 
 @export var body_scene: PackedScene
 @export var target_data: TargetData
+@export var sounds: UnitAudioData
 
 @export_group("Combat")
 @export var weapon: Weapon

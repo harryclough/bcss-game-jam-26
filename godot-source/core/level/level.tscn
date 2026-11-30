@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://blscsqlve0fpc"]
 
 [ext_resource type="Script" uid="uid://bq2ucyg16bufi" path="res://core/level/level_setup.gd" id="1_80o5a"]
-[ext_resource type="Resource" uid="uid://bms8ovonyve4y" path="res://content/levels/test_level.tres" id="2_geg3d"]
+[ext_resource type="Resource" uid="uid://xj13m2m4sv3b" path="res://content/levels/level_6.tres" id="2_geg3d"]
 [ext_resource type="PackedScene" uid="uid://cjf2kg5ewaxvf" path="res://core/level/placer.tscn" id="5_tu6bm"]
 
 [node name="Level" type="Node2D" unique_id=2056537644]

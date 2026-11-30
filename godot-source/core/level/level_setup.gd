@@ -7,20 +7,24 @@ extends Node
 
 var pause_menu     := preload("res://ui/level/pause_menu.tscn")
 var victory_popup  := preload("res://ui/level/victory_popover.tscn")
+var default_player := preload("res://content/default_player_data.tres")
 
 var menu_node: PauseMenu
 var victory_node: VictoryPopup
 
 func _ready():
-	if Game.current_level:
-		level_data = Game.current_level
+	if not Game.is_tutorial:
+		if Game.current_level_data:
+			level_data = Game.current_level_data
+		else:
+			Game.current_level_data = level_data
 	
 	var planet_data = level_data.planet_data
-	var player_data = level_data.player_data
+	var player_data = level_data.player_data if level_data.player_data else default_player
 	var enemies = level_data.enemies
 	
 	var planet = planet_data.spawn(combatants)
-	placer.setup(player_data, planet, combatants)
+	placer.setup(player_data, planet, combatants, level_data.budget_override)
 	enemies.spawn_all(planet, combatants)
 	
 	menu_node = pause_menu.instantiate()

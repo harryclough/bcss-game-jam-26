@@ -5,6 +5,7 @@ class_name ProjectileData extends Placeable
 @export var payload: Payload
 @export var speed: float = 250
 @export var lifetime: float = 4
+@export var impact_sound: AudioStream
 
 func spawn(team: TeamData, units_root: Node, position: Vector2, rotation: float):
 	launch(team, units_root, position, rotation - PI/2)
@@ -14,8 +15,6 @@ func launch(team: TeamData, units_root: Node, position: Vector2, rotation: float
 	var projectile = scene.instantiate() as Projectile
 	if payload_override:
 		payload = payload_override
-	projectile.speed = speed
-	projectile.lifetime = lifetime
-	projectile.setup(position, rotation, payload, team, target)
+	projectile.setup(self, position, rotation, team, target)
 	projectile.scale = Vector2.ONE * size
 	units_root.add_child(projectile)

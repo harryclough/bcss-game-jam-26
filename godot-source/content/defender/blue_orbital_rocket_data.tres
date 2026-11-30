@@ -3,17 +3,27 @@
 [ext_resource type="PackedScene" uid="uid://rx8fxp2ml3lm" path="res://content/defender/blue_orbital_rocket_body.tscn" id="1_35sfr"]
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://core/units/unit_data.gd" id="1_c8bnf"]
 [ext_resource type="Script" uid="uid://bq651dodkekh3" path="res://core/units/behaviours/movement_orbit.gd" id="2_q41a6"]
+[ext_resource type="AudioStream" uid="uid://msvh3sytiuip" path="res://content/sound/streams/missile_launch.tres" id="4_6kjpu"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="4_uph27"]
 [ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://content/teams/enemy_team.tres" id="5_1wmkb"]
+[ext_resource type="Script" uid="uid://dawt4nlrfdrbt" path="res://core/units/unit_audio_data.gd" id="5_ltyaw"]
+[ext_resource type="AudioStream" uid="uid://b5exdcatduv5l" path="res://content/sound/streams/enemy_platform_die.tres" id="5_mstq2"]
 [ext_resource type="Script" uid="uid://bcfugb5pm1642" path="res://core/units/behaviours/in_range_targeting.gd" id="6_7id77"]
 [ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://core/weapons/payload.gd" id="7_r4qi3"]
 [ext_resource type="PackedScene" uid="uid://brwm2cs6icy1o" path="res://content/defender/blue_rocket_body.tscn" id="8_setww"]
+[ext_resource type="AudioStream" uid="uid://cd83b8hc7vmrb" path="res://content/sound/streams/enemy_missile_impact.tres" id="9_6kjpu"]
 [ext_resource type="Script" uid="uid://c4p4v7ruxlhen" path="res://core/weapons/projectiles/projectile_data.gd" id="9_su7ex"]
 [ext_resource type="Script" uid="uid://bos0inuhmtwu3" path="res://core/weapons/projectile_weapon.gd" id="10_k8e1i"]
 
 [sub_resource type="Resource" id="Resource_pxndc"]
 script = ExtResource("2_q41a6")
 metadata/_custom_type_script = "uid://bq651dodkekh3"
+
+[sub_resource type="Resource" id="Resource_6kjpu"]
+script = ExtResource("5_ltyaw")
+attack = ExtResource("4_6kjpu")
+die = ExtResource("5_mstq2")
+metadata/_custom_type_script = "uid://dawt4nlrfdrbt"
 
 [sub_resource type="Resource" id="Resource_16ru3"]
 script = ExtResource("4_uph27")
@@ -36,6 +46,7 @@ script = ExtResource("9_su7ex")
 scene = ExtResource("8_setww")
 payload = SubResource("Resource_vy2hi")
 lifetime = 10.0
+impact_sound = ExtResource("9_6kjpu")
 size = 2.0
 metadata/_custom_type_script = "uid://c4p4v7ruxlhen"
 
@@ -58,6 +69,7 @@ metadata/_custom_type_script = "uid://bos0inuhmtwu3"
 script = ExtResource("1_c8bnf")
 body_scene = ExtResource("1_35sfr")
 target_data = SubResource("Resource_16ru3")
+sounds = SubResource("Resource_6kjpu")
 weapon = SubResource("Resource_jstwa")
 targeting = SubResource("Resource_8j305")
 movement = SubResource("Resource_pxndc")

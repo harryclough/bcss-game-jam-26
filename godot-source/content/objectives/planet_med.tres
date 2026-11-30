@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="PlanetData" format=3 uid="uid://b1p624s0h5ljk"]
+
+[ext_resource type="Resource" uid="uid://ysnpfps3mlvy" path="res://content/defender/blue_orbital_shield_gen_data.tres" id="1_2fgpt"]
+[ext_resource type="AudioStream" uid="uid://bxswlk40ss5l1" path="res://content/sound/streams/planet_die.tres" id="2_yaqs8"]
+[ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://content/objectives/planet.tscn" id="3_gy5g7"]
+[ext_resource type="Script" uid="uid://b5scbffu75uvn" path="res://core/units/planet/planet_data.gd" id="4_snk2i"]
+[ext_resource type="AudioStream" uid="uid://d4b7e8m3c4t5b" path="res://content/sound/streams/shield_die.tres" id="5_ayk88"]
+[ext_resource type="PackedScene" uid="uid://32hhesvgi35f" path="res://content/objectives/shield.tscn" id="6_suej3"]
+[ext_resource type="Script" uid="uid://b3qbkwgms1wp0" path="res://core/units/planet/shield_data.gd" id="7_ill20"]
+[ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://core/units/target_data.gd" id="8_rmens"]
+[ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://content/teams/enemy_team.tres" id="9_n3hv2"]
+
+[sub_resource type="Resource" id="Resource_lm4ug"]
+script = ExtResource("8_rmens")
+team = ExtResource("9_n3hv2")
+max_hp = 450.0
+armor_type = 3
+classed_as = 4
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[resource]
+script = ExtResource("4_snk2i")
+scene = ExtResource("3_gy5g7")
+target_data = SubResource("Resource_lm4ug")
+shield_die_sound = ExtResource("5_ayk88")
+planet_die_sound = ExtResource("2_yaqs8")
+shield_scene = ExtResource("6_suej3")
+generator_unit = ExtResource("1_2fgpt")
+base_hp_color = Color(0.80813736, 3.272891e-06, 7.70092e-07, 1)
+shield_hp_color = Color(0.86116445, 0.7560202, 0, 1)
+metadata/_custom_type_script = "uid://b5scbffu75uvn"

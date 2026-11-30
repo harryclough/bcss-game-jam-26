@@ -1,6 +1,10 @@
 class_name PauseMenu extends Node
 
-var paused = false
+var paused = false:
+	set(value):
+		paused = value
+		get_tree().paused = value
+	
 var disabled = false:
 	set(value):
 		disabled = value
@@ -8,6 +12,7 @@ var disabled = false:
 
 func _ready():
 	%ResumeBtn.pressed.connect(on_resume)
+	%RestartBtn.pressed.connect(on_restart_pressed)
 	%MenuBtn.pressed.connect(on_menu_pressed)
 	%CornerBtn.pressed.connect(on_pause)
 	%Popover.hide()
@@ -27,17 +32,19 @@ func on_pause():
 		return
 	%Popover.show()
 	paused = true
-	get_tree().paused = paused
 
 func on_resume():
 	%Popover.hide()
 	paused = false
-	get_tree().paused = paused
+
+func on_restart_pressed():
+	%Popover.hide()
+	paused = false
+	Game.restart_level()
 
 func on_menu_pressed():
 	paused = false
-	get_tree().paused = false
 	if Game.is_tutorial:
 		Game.goto_tutorial_menu()
 	else:
-		Game.goto_main_menu()
+		Game.goto_levels_menu()

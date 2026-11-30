@@ -16,12 +16,16 @@ var selected: bool:
 func setup(placeable: Placeable, selected: bool, slot: int):
 	sprite = %AnimatedSprite2D
 	%Name.text = placeable.display_name
-	%CostValue.text = str(int(placeable.cost))
 	%Button.pressed.connect(pressed.emit)
+	
+	placeable.cost_change.connect(_on_cost_change)
+	update_cost(placeable.current_cost)
+	
 	if placeable.preview:
 		sprite.sprite_frames = placeable.preview
 		sprite.play(Unit.STATE_IDLE)
 		fit_sprite()
+	
 	sb = StyleBoxFlat.new()
 	sb.set_corner_radius_all(8)
 	add_theme_stylebox_override("panel", sb)
@@ -34,9 +38,11 @@ func setup(placeable: Placeable, selected: bool, slot: int):
 	%Button.shortcut = sc
 	%KeyLabel.text = "[%s]" % (slot + 1)
 
-	
+func _on_cost_change(placeable: Placeable):
+	update_cost(placeable.current_cost)
+
 func update_cost(cost: float):
-	%CostValue.text = str(int(cost))
+	%CostValue.text = str(int(round(cost)))
 
 func update_bg():
 	if selected:

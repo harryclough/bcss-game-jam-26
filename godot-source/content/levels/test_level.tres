@@ -49,6 +49,7 @@ metadata/_custom_type_script = "uid://bjqjycy4ykyx3"
 [resource]
 script = ExtResource("9_ay15c")
 planet_data = ExtResource("7_wjqoj")
+budget_override = 330
 player_data = ExtResource("9_hipwj")
 enemies = SubResource("Resource_gof3r")
 metadata/_custom_type_script = "uid://bcb1mlpgo1yte"

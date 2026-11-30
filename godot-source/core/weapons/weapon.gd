@@ -22,7 +22,7 @@ func can_pen_shield(target: Targetable) -> bool:
 
 func setup(unit: Unit):
 	self.unit = unit
-	cooldown = base_cooldown / 2.0
+	cooldown = randf() * base_cooldown
 
 func tick(delta: float):
 	cooldown -= delta

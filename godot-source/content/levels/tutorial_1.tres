@@ -7,9 +7,11 @@
 [ext_resource type="Script" uid="uid://jspvolwilg2f" path="res://core/level/radial_enemy_placement.gd" id="3_g445n"]
 [ext_resource type="Script" uid="uid://bjqjycy4ykyx3" path="res://core/level/level_enemies.gd" id="4_hiq4p"]
 [ext_resource type="Resource" uid="uid://ecmxey72b1nt" path="res://content/defender/blue_ground_shield_gen_data.tres" id="5_keui6"]
+[ext_resource type="AudioStream" uid="uid://bxswlk40ss5l1" path="res://content/sound/streams/planet_die.tres" id="6_1e1t7"]
 [ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://content/objectives/planet.tscn" id="6_ldqvt"]
 [ext_resource type="Script" uid="uid://b5scbffu75uvn" path="res://core/units/planet/planet_data.gd" id="7_1e1t7"]
 [ext_resource type="PackedScene" uid="uid://32hhesvgi35f" path="res://content/objectives/shield.tscn" id="8_bsm2t"]
+[ext_resource type="AudioStream" uid="uid://d4b7e8m3c4t5b" path="res://content/sound/streams/shield_die.tres" id="9_bsm2t"]
 [ext_resource type="Script" uid="uid://b3qbkwgms1wp0" path="res://core/units/planet/shield_data.gd" id="9_sijt8"]
 [ext_resource type="Resource" uid="uid://1muefmya4hml" path="res://content/objectives/planet_target_data.tres" id="10_5gujc"]
 
@@ -27,6 +29,8 @@ metadata/_custom_type_script = "uid://bjqjycy4ykyx3"
 script = ExtResource("7_1e1t7")
 scene = ExtResource("6_ldqvt")
 target_data = ExtResource("10_5gujc")
+shield_die_sound = ExtResource("9_bsm2t")
+planet_die_sound = ExtResource("6_1e1t7")
 shield_scene = ExtResource("8_bsm2t")
 generator_unit = ExtResource("5_keui6")
 base_hp_color = Color(0.80813736, 3.272891e-06, 7.70092e-07, 1)

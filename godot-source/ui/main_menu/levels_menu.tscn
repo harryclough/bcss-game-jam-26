@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://beb5y7yqdwrbr"]
+
+[ext_resource type="Theme" uid="uid://beyywj5whlfj" path="res://ui/themes/body_theme.tres" id="1_5c1bg"]
+[ext_resource type="Script" uid="uid://cq5gls6xhj2ty" path="res://ui/main_menu/levels_menu.gd" id="2_5c1bg"]
+[ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://core/level/level_data.gd" id="3_oxghr"]
+[ext_resource type="Resource" uid="uid://dluqegr0npe3e" path="res://content/levels/level_1.tres" id="4_i5i1o"]
+[ext_resource type="Resource" uid="uid://d0lrth4j3a12s" path="res://content/levels/level_2.tres" id="5_hmtit"]
+[ext_resource type="Theme" uid="uid://btnmenj5at4ak" path="res://ui/themes/strong_theme.tres" id="6_oxghr"]
+[ext_resource type="Resource" uid="uid://bkfeoin5m8xtc" path="res://content/levels/level_3.tres" id="6_u4rat"]
+[ext_resource type="Resource" uid="uid://d0rlwigoq22y4" path="res://content/levels/level_4.tres" id="7_b47bm"]
+[ext_resource type="Resource" uid="uid://sjfqi2bs66t" path="res://content/levels/level_5.tres" id="8_b3rm6"]
+[ext_resource type="Resource" uid="uid://xj13m2m4sv3b" path="res://content/levels/level_6.tres" id="9_nvvm6"]
+[ext_resource type="Resource" uid="uid://cvla5r0mulehx" path="res://content/levels/level_7.tres" id="10_1vasq"]
+
+[node name="LevelsMenu" type="Control" unique_id=1976823096]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_5c1bg")
+script = ExtResource("2_5c1bg")
+levels = Array[ExtResource("3_oxghr")]([ExtResource("4_i5i1o"), ExtResource("5_hmtit"), ExtResource("6_u4rat"), ExtResource("7_b47bm"), ExtResource("8_b3rm6"), ExtResource("9_nvvm6"), ExtResource("10_1vasq")])
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1003755761]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LevelsList" type="VBoxContainer" parent="CenterContainer" unique_id=230659521]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Tutorial" type="Label" parent="CenterContainer/LevelsList" unique_id=603718619]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("6_oxghr")
+theme_override_font_sizes/font_size = 48
+text = "Levels	"
+
+[node name="ReturnButton" type="Button" parent="." unique_id=338240579]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -110.0
+offset_right = 269.0
+offset_bottom = -44.0
+grow_vertical = 0
+theme = ExtResource("1_5c1bg")
+theme_override_font_sizes/font_size = 32
+text = "Main Menu
+"
