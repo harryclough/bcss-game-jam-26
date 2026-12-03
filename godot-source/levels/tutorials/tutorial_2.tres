@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://dandn3j472hj5"]
+
+[ext_resource type="Script" uid="uid://d4nyamf0u0771" path="res://levels/_shared/enemy_placement.gd" id="1_pjdiq"]
+[ext_resource type="Resource" uid="uid://b75v2gnvyx3vf" path="res://units/defender/ground_rocket/blue_ground_rocket_data.tres" id="2_adr2o"]
+[ext_resource type="Script" uid="uid://jspvolwilg2f" path="res://levels/_shared/radial_enemy_placement.gd" id="3_nomgr"]
+[ext_resource type="Script" uid="uid://bjqjycy4ykyx3" path="res://levels/_shared/level_enemies.gd" id="4_j65ms"]
+[ext_resource type="Resource" uid="uid://bed18ubw3xwuk" path="res://units/attacker/light_missile/red_fighter_rocket_data.tres" id="4_r2rnr"]
+[ext_resource type="Resource" uid="uid://bcxhqo4utjga7" path="res://levels/default_player_data.tres" id="6_0a7up"]
+[ext_resource type="Resource" uid="uid://cqq1d3vc40pam" path="res://planet/presets/default_planet_data.tres" id="6_adr2o"]
+[ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://levels/_shared/level_data.gd" id="7_r2rnr"]
+
+[sub_resource type="Resource" id="Resource_r2rnr"]
+script = ExtResource("3_nomgr")
+count = 2
+enemy_data = ExtResource("2_adr2o")
+metadata/_custom_type_script = "uid://jspvolwilg2f"
+
+[sub_resource type="Resource" id="Resource_vvf2g"]
+script = ExtResource("3_nomgr")
+radius = 250
+count = 4
+enemy_data = ExtResource("4_r2rnr")
+metadata/_custom_type_script = "uid://jspvolwilg2f"
+
+[sub_resource type="Resource" id="Resource_x3hxl"]
+script = ExtResource("4_j65ms")
+placements = Array[ExtResource("1_pjdiq")]([SubResource("Resource_r2rnr"), SubResource("Resource_vvf2g")])
+metadata/_custom_type_script = "uid://bjqjycy4ykyx3"
+
+[resource]
+script = ExtResource("7_r2rnr")
+planet_data = ExtResource("6_adr2o")
+player_data = ExtResource("6_0a7up")
+enemies = SubResource("Resource_x3hxl")
+metadata/_custom_type_script = "uid://bcb1mlpgo1yte"

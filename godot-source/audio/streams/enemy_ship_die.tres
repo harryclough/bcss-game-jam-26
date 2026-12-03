@@ -1,0 +1,9 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://b7bt1l3af7r7n"]
+
+[ext_resource type="AudioStream" uid="uid://d2oxagbx5m86s" path="res://audio/sfx/explosion_3.wav" id="1_ql45d"]
+
+[resource]
+random_pitch = 1.2599211
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("1_ql45d")

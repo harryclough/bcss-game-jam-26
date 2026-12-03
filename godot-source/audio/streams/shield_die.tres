@@ -1,0 +1,8 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://d4b7e8m3c4t5b"]
+
+[ext_resource type="AudioStream" uid="uid://dqbcahf3d7ppi" path="res://audio/sfx/power_down_3.wav" id="1_t6svu"]
+
+[resource]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("1_t6svu")

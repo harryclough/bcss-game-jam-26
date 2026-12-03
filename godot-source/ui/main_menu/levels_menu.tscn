@@ -2,15 +2,15 @@
 
 [ext_resource type="Theme" uid="uid://beyywj5whlfj" path="res://ui/themes/body_theme.tres" id="1_5c1bg"]
 [ext_resource type="Script" uid="uid://cq5gls6xhj2ty" path="res://ui/main_menu/levels_menu.gd" id="2_5c1bg"]
-[ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://core/level/level_data.gd" id="3_oxghr"]
-[ext_resource type="Resource" uid="uid://dluqegr0npe3e" path="res://content/levels/level_1.tres" id="4_i5i1o"]
-[ext_resource type="Resource" uid="uid://d0lrth4j3a12s" path="res://content/levels/level_2.tres" id="5_hmtit"]
+[ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://levels/_shared/level_data.gd" id="3_oxghr"]
+[ext_resource type="Resource" uid="uid://dluqegr0npe3e" path="res://levels/campaign/level_1.tres" id="4_i5i1o"]
+[ext_resource type="Resource" uid="uid://d0lrth4j3a12s" path="res://levels/campaign/level_2.tres" id="5_hmtit"]
 [ext_resource type="Theme" uid="uid://btnmenj5at4ak" path="res://ui/themes/strong_theme.tres" id="6_oxghr"]
-[ext_resource type="Resource" uid="uid://bkfeoin5m8xtc" path="res://content/levels/level_3.tres" id="6_u4rat"]
-[ext_resource type="Resource" uid="uid://d0rlwigoq22y4" path="res://content/levels/level_4.tres" id="7_b47bm"]
-[ext_resource type="Resource" uid="uid://sjfqi2bs66t" path="res://content/levels/level_5.tres" id="8_b3rm6"]
-[ext_resource type="Resource" uid="uid://xj13m2m4sv3b" path="res://content/levels/level_6.tres" id="9_nvvm6"]
-[ext_resource type="Resource" uid="uid://cvla5r0mulehx" path="res://content/levels/level_7.tres" id="10_1vasq"]
+[ext_resource type="Resource" uid="uid://bkfeoin5m8xtc" path="res://levels/campaign/level_3.tres" id="6_u4rat"]
+[ext_resource type="Resource" uid="uid://d0rlwigoq22y4" path="res://levels/campaign/level_4.tres" id="7_b47bm"]
+[ext_resource type="Resource" uid="uid://sjfqi2bs66t" path="res://levels/campaign/level_5.tres" id="8_b3rm6"]
+[ext_resource type="Resource" uid="uid://xj13m2m4sv3b" path="res://levels/campaign/level_6.tres" id="9_nvvm6"]
+[ext_resource type="Resource" uid="uid://cvla5r0mulehx" path="res://levels/campaign/level_7.tres" id="10_1vasq"]
 
 [node name="LevelsMenu" type="Control" unique_id=1976823096]
 layout_mode = 3

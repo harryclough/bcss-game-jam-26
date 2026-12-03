@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c2yhnfi6cklvt"]
+
+[ext_resource type="PackedScene" uid="uid://dvaqrrylsh7nl" path="res://units/_shared/unit_body.tscn" id="1_acqwk"]
+[ext_resource type="SpriteFrames" uid="uid://b13x76thyfp45" path="res://sprites/sprite_frames/Blue_ground_rocket.tres" id="2_0e0nw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_odu4f"]
+radius = 11.0
+height = 22.0
+
+[node name="UnitBody" unique_id=506580141 instance=ExtResource("1_acqwk")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1230997534]
+sprite_frames = ExtResource("2_0e0nw")
+animation = &"idle"
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(1282907758) index="0" unique_id=708515912]
+position = Vector2(1, 2)
+shape = SubResource("CapsuleShape2D_odu4f")

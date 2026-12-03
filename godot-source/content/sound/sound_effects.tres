@@ -1,7 +1,0 @@
-[gd_resource type="Resource" script_class="SoundEffects" format=3 uid="uid://ch5flirt0wqtp"]
-
-[ext_resource type="Script" uid="uid://d0tnfloducuf7" path="res://content/sound/sound_effects.gd" id="1_rr1m3"]
-
-[resource]
-script = ExtResource("1_rr1m3")
-metadata/_custom_type_script = "uid://d0tnfloducuf7"

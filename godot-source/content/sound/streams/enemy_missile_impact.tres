@@ -1,9 +1,0 @@
-[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cd83b8hc7vmrb"]
-
-[ext_resource type="AudioStream" uid="uid://bdncaa0wh6eql" path="res://sounds/explosion_4.wav" id="1_7fbql"]
-
-[resource]
-random_pitch = 1.2599211
-random_volume_offset_db = 2.0
-streams_count = 1
-stream_0/stream = ExtResource("1_7fbql")

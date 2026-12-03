@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://c55k5uy1pno2i"]
+
+[ext_resource type="Resource" uid="uid://cqq1d3vc40pam" path="res://planet/presets/default_planet_data.tres" id="1_h0i7v"]
+[ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://levels/_shared/level_data.gd" id="2_kho4x"]
+
+[resource]
+script = ExtResource("2_kho4x")
+planet_data = ExtResource("1_h0i7v")
+metadata/_custom_type_script = "uid://bcb1mlpgo1yte"

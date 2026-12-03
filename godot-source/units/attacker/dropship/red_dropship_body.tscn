@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://r1kj0sji5ehr"]
+
+[ext_resource type="PackedScene" uid="uid://dvaqrrylsh7nl" path="res://units/_shared/unit_body.tscn" id="1_2qhf6"]
+[ext_resource type="SpriteFrames" uid="uid://bgnk81evigg20" path="res://units/attacker/dropship/Red_Dropship.tres" id="2_ophos"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86dvv"]
+size = Vector2(54, 15.5)
+
+[node name="UnitBody" unique_id=506580141 instance=ExtResource("1_2qhf6")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1230997534]
+position = Vector2(0, -0.9999999)
+rotation = 3.1421497
+sprite_frames = ExtResource("2_ophos")
+animation = &"attack"
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(1282907758) index="0" unique_id=708515912]
+position = Vector2(0, -0.75)
+shape = SubResource("RectangleShape2D_86dvv")
