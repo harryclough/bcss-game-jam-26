@@ -2,7 +2,7 @@ extends Control
 
 @export var levels: Array[LevelData] = []
 static var completed: Array[bool] = []
-var level_card := preload("res://ui/main_menu/level_card.tscn")
+var level_card := preload("uid://dcwemc1rtu4qn")  # level_card.tscn
 
 @onready var levels_list: VBoxContainer = %LevelsList
 @onready var return_button: Button = %ReturnButton

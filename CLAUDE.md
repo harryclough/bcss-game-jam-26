@@ -58,4 +58,6 @@ Most content is `Resource` subclasses edited as `.tres` files in the inspector:
 
 Godot 4.6.2 is at `C:/Program Files/Godot/Godot.exe`. From `godot-source/`:
 - Parse/type-check one script: `"C:/Program Files/Godot/Godot.exe" --headless --path . --check-only --script res://path/to/file.gd`. This mode doesn't register autoloads, so "Identifier not found: Game/Config/Sound" errors there are expected and harmless.
+- Check for broken file references, e.g. after moving files (from the repo root): `python tools/check_paths.py`.
+- Scripts preload by UID (`preload("uid://...")  # file_name.tscn`), so moving files in the editor doesn't break them.
 - Smoke-test a scene: `"C:/Program Files/Godot/Godot.exe" --headless --path . res://path/to/scene.tscn --quit-after 600`. Leak messages at exit are normal with `--quit-after`.

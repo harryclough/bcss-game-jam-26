@@ -5,9 +5,9 @@ extends Node
 @onready var placer: PlayerPlacer = $PlayerPlacer
 @onready var combatants: Node = $Combatants
 
-var pause_menu     := preload("res://ui/level/pause_menu.tscn")
-var victory_popup  := preload("res://ui/level/victory_popover.tscn")
-var default_player: PlayerData = preload("res://content/default_player_data.tres")
+var pause_menu     := preload("uid://bfqbjxv2gokil")  # pause_menu.tscn
+var victory_popup  := preload("uid://cc05r46fc36av")  # victory_popover.tscn
+var default_player: PlayerData = preload("uid://bcxhqo4utjga7")  # default_player_data.tres
 
 var menu_node: PauseMenu
 var victory_node: VictoryPopup

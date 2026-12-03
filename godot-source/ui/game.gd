@@ -1,11 +1,11 @@
 extends Node
 
 
-const DEFAULT_PLAYER := preload("res://content/default_player_data.tres")
-const MAIN_MENU      := preload("res://ui/main_menu/main_menu.tscn")
-const TUTORIAL_MENU  := preload("res://ui/main_menu/tutorial_menu.tscn")
-const LEVELS_MENU    := preload("res://ui/main_menu/levels_menu.tscn")
-const LEVEL          := preload("res://core/level/level.tscn")
+const DEFAULT_PLAYER := preload("uid://bcxhqo4utjga7")  # default_player_data.tres
+const MAIN_MENU      := preload("uid://dup6nrlx76jlt")  # main_menu.tscn
+const TUTORIAL_MENU  := preload("uid://tydk7vyffen3")  # tutorial_menu.tscn
+const LEVELS_MENU    := preload("uid://beb5y7yqdwrbr")  # levels_menu.tscn
+const LEVEL          := preload("uid://blscsqlve0fpc")  # level.tscn
 
 var player_data: PlayerData
 var is_tutorial := false

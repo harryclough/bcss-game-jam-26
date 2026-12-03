@@ -37,6 +37,10 @@ window/size/viewport_width=1600
 window/size/viewport_height=900
 window/stretch/mode="canvas_items"
 
+[editor]
+
+naming/script_name_casing=2
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/diagnosticlist/plugin.cfg")

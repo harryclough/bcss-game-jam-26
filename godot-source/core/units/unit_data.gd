@@ -9,7 +9,7 @@ class_name UnitData extends Placeable
 @export var targeting: TargetingBehaviour
 @export var movement: MovementBehaviour
 
-var unit_base_scene := preload("res://core/units/unit.tscn")
+var unit_base_scene := preload("uid://dukixkyce1m22")  # unit.tscn
 
 func spawn(planet: Planet, units_root: Node, position: Vector2, rotation: float) -> Unit:
 	var unit := unit_base_scene.instantiate() as Unit
