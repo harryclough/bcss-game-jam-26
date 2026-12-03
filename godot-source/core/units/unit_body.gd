@@ -8,7 +8,7 @@ var hurtbox: Hurtbox
 signal attack_hit
 signal attack_finished
 
-func setup(unit: Unit, team_data: TeamData):
+func setup(unit: Unit, team_data: TeamData) -> void:
 	sprite = $AnimatedSprite2D
 	hurtbox = $Area2D
 	
@@ -21,11 +21,11 @@ func setup(unit: Unit, team_data: TeamData):
 	sprite.animation_finished.connect(_on_anim_finished)
 	sprite.play(Unit.STATE_IDLE)
 
-func play_state(state: StringName):
+func play_state(state: StringName) -> void:
 	sprite.play(state)
 	_on_frame.call_deferred() # The first frame doesn't trigger this otherwise
 
-func _on_state(state: StringName):
+func _on_state(state: StringName) -> void:
 	if sprite.sprite_frames.has_animation(state):
 		play_state(state)
 	elif state == Unit.STATE_ATTACK: # no art yet: hit instantly
@@ -34,15 +34,15 @@ func _on_state(state: StringName):
 	else:
 		play_state(Unit.STATE_IDLE)
 
-func _on_frame():
+func _on_frame() -> void:
 	if sprite.animation == Unit.STATE_ATTACK and sprite.frame == hit_frame:
 		attack_hit.emit()
 
-func _on_anim_finished():
+func _on_anim_finished() -> void:
 	if sprite.animation == Unit.STATE_ATTACK:
 		attack_finished.emit()
 
-func become_corpse():
+func become_corpse() -> void:
 	hurtbox.monitorable = false
 	reparent(get_tree().current_scene)
 	if sprite.sprite_frames.has_animation(Unit.STATE_DIE):

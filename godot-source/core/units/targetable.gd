@@ -7,7 +7,7 @@ var hp: float
 var team: TeamData
 var target_types: int = 0
 var armor_type: ArmorType = ArmorType.NONE
-var targetable = true
+var targetable := true
 
 enum TargetType {
 	SHIP       = 1 << 0,  # 1
@@ -25,13 +25,13 @@ enum ArmorType {
 	SHIELD,
 }
 
-func setup_target_data(target_data: TargetData):
+func setup_target_data(target_data: TargetData) -> void:
 	hp = target_data.max_hp
 	team = target_data.team
 	target_types = target_data.classed_as
 	armor_type = target_data.armor_type
 
-func take_damage(amount: float):
+func take_damage(amount: float) -> void:
 	if hp <= 0:
 		return
 	hp -= amount
@@ -43,9 +43,9 @@ func take_damage(amount: float):
 func is_targetable() -> bool:
 	return targetable
 
-func kill():
+func kill() -> void:
 	died.emit(self)
 	_die.call_deferred()
 
-func _die():
+func _die() -> void:
 	queue_free()

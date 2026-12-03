@@ -10,6 +10,8 @@ signal shield_broken(remaining: int)
 
 @onready var collision: CollisionShape2D = %CollisionCircle
 @onready var hurtbox: Hurtbox = %Hurtbox
+@onready var health_bar: PlanetHealthBar = %HealthBar
+@onready var body: Node2D = %Body
 
 var collision_circle: CircleShape2D
 var radius: float
@@ -18,7 +20,7 @@ var shield_nodes: Array[Node2D] = []
 
 func setup(data: PlanetData, units_root: Node) -> void:
 	# Give this planet its own shape so resizing doesn't affect others
-	collision_circle = collision.shape.duplicate()
+	collision_circle = collision.shape.duplicate() as CircleShape2D
 	collision.shape = collision_circle
 	radius = collision_circle.radius
 	rotation_speed = data.rotation_speed
@@ -36,40 +38,40 @@ func setup(data: PlanetData, units_root: Node) -> void:
 		shield_data.actual_radius = shield_radius
 		shields.append(shield_data)
 
-		var shield = data.shield_scene.instantiate() as AnimatedSprite2D
+		var shield := data.shield_scene.instantiate() as AnimatedSprite2D
 		shield.scale = Vector2.ONE * (shield_radius / data.shield_sprite_radius)
 		add_child(shield)
 		shield.position = position
 		shield.play(Unit.STATE_IDLE)
 		
 		if data.generator_unit:
-			var gen_rad = shield_radius - shield_data.extra_radius + data.generator_radius
-			var pos = position + gen_rad * Vector2.UP
-			var generator = data.generator_unit.spawn(self, units_root, pos, 0)
+			var gen_rad := shield_radius - shield_data.extra_radius + data.generator_radius
+			var pos := position + gen_rad * Vector2.UP
+			var generator := data.generator_unit.spawn(self, units_root, pos, 0)
 			generator.died.connect(_on_generator_died.bind(shield_data))
 		shield_nodes.append(shield)
 
 	collision_circle.radius = outer_radius()
 	update_target_class()
-	%HealthBar.setup(self, data.base_hp_color, data.shield_hp_color)
+	health_bar.setup(self, data.base_hp_color, data.shield_hp_color)
 
-func _process(delta: float):
-	%Body.rotate(delta * rotation_speed)
+func _process(delta: float) -> void:
+	body.rotate(delta * rotation_speed)
 
-func _draw():
+func _draw() -> void:
 	if shield_depth() > 0:
-		var color = Color.AQUAMARINE
+		var color := Color.AQUAMARINE
 		color.a = 0.1
 		draw_circle(position, outer_radius(), color)
 
 func rotation() -> float:
-	return %Body.rotation
+	return body.rotation
 
 func outer_hp() -> float:
-	return hp if shields.is_empty() else shields.back().hp
+	return hp if shields.is_empty() else shields[-1].hp
 
 func outer_radius() -> float:
-	return radius if shields.is_empty() else shields.back().actual_radius
+	return radius if shields.is_empty() else shields[-1].actual_radius
 
 func radius_at_depth(depth: int) -> float:
 	if depth >= shields.size():
@@ -95,7 +97,7 @@ func point_shield_depth(point: Vector2) -> int:
 			return shields.size() - i
 	return 0
 
-func update_target_class():
+func update_target_class() -> void:
 	if shields.is_empty():
 		target_types = TargetType.PLANET
 		armor_type = ArmorType.PLANET
@@ -118,15 +120,16 @@ func take_damage(amount: float) -> void:
 		_die.call_deferred()
 
 func damage_shield(amount: float) -> void:
-	var shield: ShieldData = shields.back()
+	var shield := shields[-1]
 	shield.hp -= amount
 	shield_damaged.emit.call_deferred(amount)
 	if shield.hp <= 0:
 		_remove_shield(shields.size() - 1)
 
-func _remove_shield(index: int):
+func _remove_shield(index: int) -> void:
 	shields.remove_at(index)
-	shield_nodes.pop_at(index).queue_free()
+	var shield_node: Node2D = shield_nodes.pop_at(index)
+	shield_node.queue_free()
 	collision_circle.set_deferred("radius", outer_radius())
 	shield_broken.emit.call_deferred(shields.size())
 	update_target_class()

@@ -1,8 +1,8 @@
 class_name ShipOrbitMovement extends MovementBehaviour
 
-const DESIRED_RANGE = 0.95
+const DESIRED_RANGE := 0.95
 
-func move(delta: float):
+func move(delta: float) -> void:
 	if !unit.target:
 		return
 	var target: Unit = unit.target
@@ -10,9 +10,9 @@ func move(delta: float):
 	unit.body.look_at(target.position)
 	unit.body.rotation += PI/2
 	
-	var theta = unit.planet.get_angle_to(unit.position)
-	var t = sin(theta)
-	var tangent = sign(t) * Vector2((-target.position.y + unit.position.y), target.position.x - unit.position.x)
+	var theta := unit.planet.get_angle_to(unit.position)
+	var t := sin(theta)
+	var tangent := signf(t) * Vector2((-target.position.y + unit.position.y), target.position.x - unit.position.x)
 	#var direction = lerp()
 	unit.position += speed * delta * tangent.normalized()
 		

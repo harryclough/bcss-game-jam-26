@@ -11,21 +11,21 @@ enum DamageType {
 	BOMBARD,
 }
 
-const VHIGH  = 2.5
-const HIGH   = 1.5
-const MED    = 1.0
-const LOW    = 0.67
-const VLOW   = 0.4
+const VHIGH  := 2.5
+const HIGH   := 1.5
+const MED    := 1.0
+const LOW    := 0.67
+const VLOW   := 0.4
 
 
-func apply(target: Targetable):
-	var mult = 1 + randf_range(-1, 1) * Config.damage_variance
+func apply(target: Targetable) -> void:
+	var mult := 1 + randf_range(-1, 1) * Config.damage_variance
 	mult *= damage_mult(target.armor_type, damage_type)
 	target.take_damage(damage * mult)
 
 
-static func damage_mult(armor_type: Unit.ArmorType, damage_type: DamageType):
-	var effect = 1.0
+static func damage_mult(armor_type: Unit.ArmorType, damage_type: DamageType) -> float:
+	var effect := 1.0
 	match damage_type:
 		DamageType.LASER:
 			match armor_type:

@@ -20,7 +20,7 @@ var generator_angle: float = 0.0
 @export var shield_hp_color: Color
 
 func spawn(units_root: Node) -> Planet:
-	var planet = scene.instantiate() as Planet
+	var planet := scene.instantiate() as Planet
 	units_root.add_child(planet)
 	planet.setup(self, units_root)
 	return planet

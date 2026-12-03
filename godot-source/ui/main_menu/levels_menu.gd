@@ -2,20 +2,23 @@ extends Control
 
 @export var levels: Array[LevelData] = []
 static var completed: Array[bool] = []
-var level_card = preload("res://ui/main_menu/level_card.tscn")
+var level_card := preload("res://ui/main_menu/level_card.tscn")
 
-func _ready():
+@onready var levels_list: VBoxContainer = %LevelsList
+@onready var return_button: Button = %ReturnButton
+
+func _ready() -> void:
 	while levels.size() > completed.size():
 		completed.append(false)
 	
 	for i in range(levels.size()):
-		var level = levels[i]
-		var card = level_card.instantiate() as LevelCard
-		%LevelsList.add_child(card)
+		var level := levels[i]
+		var card := level_card.instantiate() as LevelCard
+		levels_list.add_child(card)
 		card.level_selected.connect(_on_completed)
 		card.setup(i, level, completed[i])
 	
-	%ReturnButton.pressed.connect(Game.goto_main_menu)
+	return_button.pressed.connect(Game.goto_main_menu)
 
-func _on_completed(index: int):
+func _on_completed(index: int) -> void:
 	completed[index] = true

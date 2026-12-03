@@ -25,7 +25,7 @@ var state := STATE_IDLE:
 			state = v
 			state_changed.emit(v)
 
-func setup(data: UnitData, planet: Planet, units_root: Node, upgrades=[]):
+func setup(data: UnitData, planet: Planet, units_root: Node, _upgrades: Array = []) -> void:
 	setup_target_data(data.target_data)
 	stats = data.duplicate()
 	self.planet = planet
@@ -40,11 +40,14 @@ func setup(data: UnitData, planet: Planet, units_root: Node, upgrades=[]):
 	weapon = stats.weapon.duplicate()
 	weapon.setup(self)
 	
-	%HealthBar.setup(self, data.size)
-	%HpHeight.custom_minimum_size *= Vector2(1.0, data.size)
+	# Called before entering the tree, so @onready vars aren't available yet
+	var health_bar: HealthBar = %HealthBar
+	var hp_height: Control = %HpHeight
+	health_bar.setup(self, data.size)
+	hp_height.custom_minimum_size *= Vector2(1.0, data.size)
 	
-	body = stats.body_scene.instantiate()
-	if body is not UnitBody:
+	body = stats.body_scene.instantiate() as UnitBody
+	if body == null:
 		push_error("Body is not an instance of UnitBody")
 	add_child(body)
 	body.attack_finished.connect(_on_attack_finished)
@@ -53,7 +56,7 @@ func setup(data: UnitData, planet: Planet, units_root: Node, upgrades=[]):
 	body.setup(self, self.team)
 	body.scale = Vector2.ONE * data.size
 
-func _enter_tree():
+func _enter_tree() -> void:
 	if !stats:
 		push_error("Stats not assigned to Unit ", name)
 	elif !stats.target_data:
@@ -65,7 +68,7 @@ func _enter_tree():
 	elif !stats.targeting:
 		push_error("Targeting behaviour not added to Unit ", name)
 
-func _play_attack_sound():
+func _play_attack_sound() -> void:
 	if sounds and sounds.attack:
 		Sound.play_at(sounds.attack, position)
 
@@ -73,13 +76,13 @@ func is_hostile(target: Targetable) -> bool:
 	return target.team.team_id != team.team_id
 
 func can_reach(t: Targetable) -> bool:
-	var offset = t.outer_radius() if t is Planet else 0.0
+	var offset := (t as Planet).outer_radius() if t is Planet else 0.0
 	return position.distance_to(t.position) <= weapon.range + offset
 
 func in_range() -> bool:
 	return can_reach(target)
 
-func _physics_process(delta):
+func _physics_process(delta: float) -> void:
 	if state != STATE_ATTACK:
 		weapon.tick(delta)
 	targeting.update(delta)
@@ -91,10 +94,10 @@ func _physics_process(delta):
 		state = STATE_ATTACK
 	movement.move(delta)
 
-func _on_attack_finished():
+func _on_attack_finished() -> void:
 	state = STATE_IDLE
 
-func _die():
+func _die() -> void:
 	body.become_corpse()
 	if sounds and sounds.die:
 		Sound.play_at(sounds.die, position)

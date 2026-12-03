@@ -7,35 +7,35 @@ extends Node
 
 var pause_menu     := preload("res://ui/level/pause_menu.tscn")
 var victory_popup  := preload("res://ui/level/victory_popover.tscn")
-var default_player := preload("res://content/default_player_data.tres")
+var default_player: PlayerData = preload("res://content/default_player_data.tres")
 
 var menu_node: PauseMenu
 var victory_node: VictoryPopup
 
-func _ready():
+func _ready() -> void:
 	if not Game.is_tutorial:
 		if Game.current_level_data:
 			level_data = Game.current_level_data
 		else:
 			Game.current_level_data = level_data
 	
-	var planet_data = level_data.planet_data
-	var player_data = level_data.player_data if level_data.player_data else default_player
-	var enemies = level_data.enemies
+	var planet_data := level_data.planet_data
+	var player_data: PlayerData = level_data.player_data if level_data.player_data else default_player
+	var enemies := level_data.enemies
 	
-	var planet = planet_data.spawn(combatants)
+	var planet := planet_data.spawn(combatants)
 	placer.setup(player_data, planet, combatants, level_data.budget_override)
 	enemies.spawn_all(planet, combatants)
 	
-	menu_node = pause_menu.instantiate()
+	menu_node = pause_menu.instantiate() as PauseMenu
 	add_child(menu_node)
-	victory_node = victory_popup.instantiate()
+	victory_node = victory_popup.instantiate() as VictoryPopup
 	add_child(victory_node)
 	planet.died.connect(_on_victory)
 	
 	get_tree().paused = false
 
-func _on_victory(t: Targetable):
+func _on_victory(_t: Targetable) -> void:
 	menu_node.disabled = true
 	victory_node.victory()
 

@@ -1,16 +1,19 @@
 class_name VictoryPopup extends Node
 
-func _ready():
-	%ContinueBtn.pressed.connect(_on_continue_pressed)
-	%Popover.hide()
+@onready var continue_btn: Button = %ContinueBtn
+@onready var popover: CenterContainer = %Popover
 
-func _on_continue_pressed():
+func _ready() -> void:
+	continue_btn.pressed.connect(_on_continue_pressed)
+	popover.hide()
+
+func _on_continue_pressed() -> void:
 	#get_tree().paused = false
 	if Game.is_tutorial:
 		Game.goto_tutorial_menu()
 	else:
 		Game.goto_levels_menu()
 
-func victory():
+func victory() -> void:
 	#get_tree().paused = true
-	%Popover.show()
+	popover.show()

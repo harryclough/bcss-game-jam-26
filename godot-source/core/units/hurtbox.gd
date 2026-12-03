@@ -6,5 +6,5 @@ enum DamageType {
 }
 
 var target: Targetable
-func setup(target: Targetable):
+func setup(target: Targetable) -> void:
 	self.target = target

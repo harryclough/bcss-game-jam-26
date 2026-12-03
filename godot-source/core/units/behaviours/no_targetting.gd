@@ -1,4 +1,4 @@
 class_name NoTargeting extends TargetingBehaviour
 
-func update(delta: float):
+func update(_delta: float) -> void:
 	return

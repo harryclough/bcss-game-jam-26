@@ -1,12 +1,12 @@
-extends ProgressBar
+class_name PlanetHealthBar extends ProgressBar
 
 var planet: Planet
 
-var sb: StyleBox
+var sb: StyleBoxFlat
 var shield_color: Color
 var hp_color: Color
 
-func setup(planet: Planet, hp_color: Color, shield_color: Color):
+func setup(planet: Planet, hp_color: Color, shield_color: Color) -> void:
 	self.planet = planet
 	self.max_value = planet.outer_hp()
 	self.value = planet.outer_hp()
@@ -23,13 +23,13 @@ func setup(planet: Planet, hp_color: Color, shield_color: Color):
 	planet.shield_broken.connect(_on_shield_destroyed)
 	
 
-func _on_damaged(amount: float):
+func _on_damaged(_amount: float) -> void:
 	value = planet.outer_hp()
 
-func _on_shield_destroyed(remaining: int):
+func _on_shield_destroyed(remaining: int) -> void:
 	max_value = planet.outer_hp()
 	value = planet.outer_hp()
 	recolor(remaining > 0)
 
-func recolor(has_shield: bool):
+func recolor(has_shield: bool) -> void:
 	sb.bg_color = shield_color if has_shield else hp_color

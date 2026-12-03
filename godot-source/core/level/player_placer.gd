@@ -4,13 +4,14 @@ signal not_enough_funds()
 signal budget_spent(remaining: float)
 signal new_selection(index: int)
 
-@onready var indicator: Node2D = $Indicator
-@export var indicatorDiameter = 592
-@export var placementRadius = 400
+@onready var indicator: Sprite2D = $Indicator
+@onready var placement_ui: PlacementUI = $CanvasLayer/PlacementUI
+@export var indicatorDiameter := 592
+@export var placementRadius := 400
 @export var placement_sound: AudioStream
 
 var placeables: Array[Placeable]
-var selected_index = 0
+var selected_index := 0
 var planet: Planet
 var units_root: Node
 var player_team: TeamData
@@ -18,15 +19,15 @@ var budget: float
 var cost_increase: float
 
 
-func setup(player_data: PlayerData, planet: Planet, units_root: Node, budget_override=-1):
+func setup(player_data: PlayerData, planet: Planet, units_root: Node, budget_override: int = -1) -> void:
 	self.placeables = player_data.placeables
 	self.planet = planet
 	position = planet.position
-	var indicator_scale = 2.0 * placementRadius / indicatorDiameter
+	var indicator_scale := 2.0 * placementRadius / indicatorDiameter
 	indicator.scale = indicator_scale * Vector2.ONE
 	self.units_root = units_root
 	self.player_team = player_data.player_team
-	self.budget = player_data.budget if budget_override <= 0 else budget_override
+	self.budget = player_data.budget if budget_override <= 0 else float(budget_override)
 	self.cost_increase = player_data.cost_increase
 	
 	for placeable in self.placeables:
@@ -35,16 +36,16 @@ func setup(player_data: PlayerData, planet: Planet, units_root: Node, budget_ove
 	#if placement_radius > 0:
 		#self.placementRadius = placement_radius
 	
-	$CanvasLayer/PlacementUI.setup(self)
+	placement_ui.setup(self)
 
-func _process(delta: float):
-	var mouse_pos = get_global_mouse_position()
+func _process(_delta: float) -> void:
+	var mouse_pos := get_global_mouse_position()
 	indicator.look_at(mouse_pos)
 
-func place():
-	var placeable = placeables[selected_index]
+func place() -> void:
+	var placeable := placeables[selected_index]
 	
-	var cost = placeable.current_cost
+	var cost := placeable.current_cost
 	if cost > budget:
 		return
 	budget -= cost
@@ -52,21 +53,21 @@ func place():
 	placeable.cost_change.emit(placeable)
 	budget_spent.emit(budget)
 	
-	var rot = indicator.rotation
-	var pos = planet.position + placementRadius * Vector2.RIGHT.rotated(rot)
+	var rot := indicator.rotation
+	var pos := planet.position + placementRadius * Vector2.RIGHT.rotated(rot)
 	if placeable is UnitData:
-		placeable.spawn(planet, units_root, pos, rot)
+		(placeable as UnitData).spawn(planet, units_root, pos, rot)
 	if placeable is ProjectileData:
-		placeable.spawn(player_team, units_root, pos, rot)
+		(placeable as ProjectileData).spawn(player_team, units_root, pos, rot)
 	
 	if placement_sound:
 		Sound.play_at(placement_sound, to_global(pos))
 
-func select(index: int):
+func select(index: int) -> void:
 	selected_index = index
 	new_selection.emit(selected_index)
 
-func next():
+func next() -> void:
 	if not placeables.is_empty():
 		selected_index = (selected_index + 1) % placeables.size()
 		new_selection.emit(selected_index)

@@ -12,9 +12,9 @@ func _physics_process(delta: float) -> void:
 	look_at(target.position)
 	rotation += PI/2
 	
-	var diff = target.position - position
-	var dist = diff.length()
-	var offset = target.outer_radius() if target is Planet else 0.0
+	var diff := target.position - position
+	var dist := diff.length()
+	var offset := (target as Planet).outer_radius() if target is Planet else 0.0
 	if (dist - offset) < delta * speed:
 		_play_impact()
 		payload.apply(target)
@@ -23,6 +23,6 @@ func _physics_process(delta: float) -> void:
 	position += delta * speed * (diff / dist)
 
 
-func _ready():
+func _ready() -> void:
 	if self.target == null:
 		push_error("Homing projectile spawned without target")

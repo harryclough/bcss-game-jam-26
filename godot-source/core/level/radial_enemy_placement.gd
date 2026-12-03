@@ -5,11 +5,11 @@ class_name RadialEnemies extends EnemyPlacement
 @export var count: int = 1
 @export var enemy_data: UnitData
 
-func spawn(planet: Planet, units_root: Node):
+func spawn(planet: Planet, units_root: Node) -> void:
 	if count <= 0:
 		return
 	for i in count:
-		var angle = initial_angle + i * TAU / count
-		var offset = (planet.radius + radius) * Vector2.UP.rotated(angle)
-		var pos = planet.position + offset
+		var angle := initial_angle + i * TAU / count
+		var offset := (planet.radius + radius) * Vector2.UP.rotated(angle)
+		var pos := planet.position + offset
 		enemy_data.spawn(planet, units_root, pos, 0)

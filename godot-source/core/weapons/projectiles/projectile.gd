@@ -9,7 +9,7 @@ var target: Targetable
 var impact_sound: AudioStream
 
 func setup(data: ProjectileData, pos: Vector2, rot: float, team: TeamData,
-		at: Targetable = null):
+		at: Targetable = null) -> void:
 	self.position = pos
 	self.rotation = rot
 	self.team = team
@@ -19,6 +19,6 @@ func setup(data: ProjectileData, pos: Vector2, rot: float, team: TeamData,
 	lifetime = data.lifetime
 	impact_sound = data.impact_sound
 
-func _play_impact():
+func _play_impact() -> void:
 	if impact_sound:
 		Sound.play_at(impact_sound, global_position)

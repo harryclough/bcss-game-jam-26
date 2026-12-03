@@ -11,11 +11,11 @@ var planet_tangent_strength := 1.0
 
 var _orbit_side := 0  # Which side should we be pushed round
 
-func setup(unit: Unit):
+func setup(unit: Unit) -> void:
 	super.setup(unit)
 	speed *=  1 + randf_range(-1, 1) * Config.speed_variance
 
-func move(delta: float):
+func move(delta: float) -> void:
 	var seek_dir := Vector2.ZERO
 	var velocity := Vector2.ZERO
 	
@@ -24,10 +24,10 @@ func move(delta: float):
 	var target: Targetable = unit.target
 	
 	seek_dir = unit.position.direction_to(unit.target.position)
-	var target_dist = unit.position.distance_to(target.position)
-	var desired_range = unit.weapon.range - SLOW_RADIUS
+	var target_dist := unit.position.distance_to(target.position)
+	var desired_range := unit.weapon.range - SLOW_RADIUS
 	if target is Planet:
-		target_dist -= target.outer_radius()
+		target_dist -= (target as Planet).outer_radius()
 	
 	var diff: float = target_dist - desired_range
 	var seek_speed := speed * clampf(diff / SLOW_RADIUS, 0.0, 1.0)
@@ -42,7 +42,7 @@ func move(delta: float):
 		unit.body.look_at(target.position)
 		unit.body.rotation += PI/2
 	else:
-		var offset = unit.position - unit.planet.position
+		var offset := unit.position - unit.planet.position
 		unit.body.rotation = offset.orthogonal().angle() + PI/2 * _orbit_side
 
 
@@ -77,11 +77,12 @@ func _planet_push(seek_dir: Vector2) -> Vector2:
 func _separation() -> Vector2:
 	var push := Vector2.ZERO
 	var rad_2 := separation_radius * separation_radius
-	for other in unit.units_root.get_children():
-		if other == unit or other is not Unit:
+	for node in unit.units_root.get_children():
+		var other := node as Unit
+		if other == null or other == unit:
 			continue
 		
-		var offset: Vector2 = unit.position - other.position
+		var offset := unit.position - other.position
 		var dist_2 := offset.length_squared()
 		if dist_2 >= rad_2:
 			continue

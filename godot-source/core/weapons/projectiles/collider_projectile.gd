@@ -1,19 +1,21 @@
 class_name ColliderProjectile extends Projectile
 
-var velocity = Vector2()
+var velocity := Vector2()
 
 func setup(data: ProjectileData, pos: Vector2, rot: float, team: TeamData,
-		at: Targetable = null):
+		at: Targetable = null) -> void:
 	super.setup(data, pos, rot, team, at)
 	velocity = Vector2.UP.rotated(rot) * speed
-	$Collider.area_entered.connect(on_collision)
-	$Collider.collision_layer = team.collision_layer
-	$Collider.collision_mask = team.collision_mask
+	# Called before entering the tree, so @onready vars aren't available yet
+	var collider: Area2D = $Collider
+	collider.area_entered.connect(on_collision)
+	collider.collision_layer = team.collision_layer
+	collider.collision_mask = team.collision_mask
 
-func on_collision(area: Area2D):
+func on_collision(area: Area2D) -> void:
 	if area is Hurtbox:
 		_play_impact()
-		payload.apply(area.target)
+		payload.apply((area as Hurtbox).target)
 		queue_free()
 
 func _physics_process(delta: float) -> void:

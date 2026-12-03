@@ -1,0 +1,61 @@
+# Planet Attack
+
+A 2D strategy game made for the BCSS Game Jam 2026 and still being developed after it. The player places units in orbit around an enemy planet. The units then fight the planet's defenders, shields and the planet itself on their own. Each unit and projectile costs budget, and its cost goes up every time it is placed. See `README.md` for the player-facing description.
+
+- Engine: Godot 4.6 (GDScript only). The Godot project lives in `godot-source/`.
+- The repo root also has source art (`.aseprite` files, `paint sprites/`) outside the Godot project.
+
+## Rules
+
+1. **The user writes most of the code.** AI help is for boilerplate, refactors and general assistance. The user wants to stay closely involved and understand how the project works.
+   - Keep changes focused on what was asked. Don't redesign systems or add features nobody requested.
+   - Before a large or structural change, describe the plan and check with the user.
+   - After making changes, explain what changed and why, in enough detail that the user can follow the code. Point out anything non-obvious.
+   - When the user is writing a feature themselves, give advice and review rather than taking over.
+2. **Use static typing everywhere.** `untyped_declaration` is set to error in `project.godot`.
+   - Use `:=` where the type can be inferred. Otherwise give an explicit type (`var x: PlayerData = ...`), for example when the value comes from a ternary with mixed types, a `%Node` / `$Node` property, or anything that returns a Variant.
+   - Every function declares a return type, including `-> void`.
+   - Every parameter is typed, including those with defaults (`priority := false`, `payload: Payload = null`).
+   - Prefix unused parameters with `_` (`_delta: float`).
+   - Use the typed variants of built-in functions (`minf`, `maxf`, `signf`, `absf`, ...) so that `:=` can infer the result.
+   - Exception: property setters can't take a type hint (`set(value):`), so leave them untyped.
+   - `unsafe_*` warnings (property access, method access, cast, call argument) are advisory, not a rule. GDScript doesn't narrow the type after an `is` check, so prefer `var p := x as Planet` then `if p:` over `is` followed by untyped access. Use typed `@onready` references (`@onready var name_label: Label = %Name`) for nodes a script uses. Don't contort code just to silence a warning.
+3. **Don't change `project.godot` warning settings** unless asked.
+
+## Architecture overview
+
+The file layout is about to be reorganised, so this section names classes rather than paths. Find classes with a search for `class_name <Name>`.
+
+### Autoloads
+- `Game`: scene flow (main menu, tutorial and level menus, starting and restarting levels) and run state (`player_data`, `current_level_data`, `is_tutorial`).
+- `Config`: global balance knobs (damage, speed and cooldown variance, targeting noise, and so on).
+- `Sound`: a pooled `AudioStreamPlayer2D` system. Call `Sound.play_at(stream, pos, priority)`.
+
+### Data-driven design
+Most content is `Resource` subclasses edited as `.tres` files in the inspector:
+- `Placeable` is the base for anything the player can place. It holds cost, size and display info. Its subclasses are `UnitData` (spawns a `Unit`) and `ProjectileData` (launches a `Projectile`). Placing one increases its `current_cost` by `cost_increase`.
+- `PlayerData` holds the player's placeables, budget and team. `TeamData` holds the team id, colours and collision layer/mask.
+- `LevelData` holds the planet (`PlanetData`), enemies (`LevelEnemies` → a list of `EnemyPlacement`, e.g. `RadialEnemies`), the player data and a budget override.
+- `TargetData` holds max hp, team, armour type and target-type flags.
+
+### Units and combat
+- `Targetable` (a `Node2D`) is the base for anything that can be hit. It has hp, team, a `TargetType` bitflag and an `ArmorType`, and emits the `damaged` and `died` signals. `Unit` and `Planet` both extend it.
+- `Unit` is built from a `UnitData`. It duplicates its behaviour resources per instance (strategy pattern):
+  - `MovementBehaviour`: `ShipMovement`, `OrbitMovement`, `GroundMovement` (attached to the planet surface) and `ShipOrbitMovement`.
+  - `TargetingBehaviour`: `InRangeTargeting` and `NoTargeting`. The default target choice prefers the weapon's `preferred_targets` first, then picks the nearest target, with distance scaled by damage effectiveness.
+  - `Weapon`: `DirectWeapon` (instant `Payload`) and `ProjectileWeapon` (fires `ProjectileData`). `shield_pen` controls how many shield layers it can shoot through.
+  - `UnitBody` is the visual and hurtbox scene. It drives animation states (`idle`, `move`, `attack`, `die`), and its `attack_hit` signal is what actually fires the weapon.
+- `Payload` applies damage. `Payload.damage_mult(armor_type, damage_type)` is the damage-type vs armour-type effectiveness matrix.
+- `Planet` has layered shields (`ShieldData`), each optionally tied to a generator unit. The outer shield takes damage before the planet itself. Breaking a shield emits `shield_broken`, which affects targeting and ground units. Destroying the planet means victory.
+- Projectiles: `ColliderProjectile` (straight line, hits via an `Area2D` hurtbox) and `HomingProjectile`.
+
+### Levels and UI
+- The level scene's setup script loads `LevelData` from `Game` (or uses its exported default), spawns the planet and enemies, sets up the `PlayerPlacer` and adds the pause menu and victory popup.
+- `PlayerPlacer` handles the placement indicator, budget and selection (left click places, Tab or the number keys select). `PlacementUI` and `UnitPreview` show the options.
+- Tutorials are hand-built level scenes loaded through `Game.load_tutorial_level`.
+
+## Checking scripts
+
+Godot 4.6.2 is at `C:/Program Files/Godot/Godot.exe`. From `godot-source/`:
+- Parse/type-check one script: `"C:/Program Files/Godot/Godot.exe" --headless --path . --check-only --script res://path/to/file.gd`. This mode doesn't register autoloads, so "Identifier not found: Game/Config/Sound" errors there are expected and harmless.
+- Smoke-test a scene: `"C:/Program Files/Godot/Godot.exe" --headless --path . res://path/to/scene.tscn --quit-after 600`. Leak messages at exit are normal with `--quit-after`.
