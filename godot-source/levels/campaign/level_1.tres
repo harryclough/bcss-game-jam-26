@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://d4nyamf0u0771" path="res://levels/_shared/enemy_placement.gd" id="1_cg4im"]
 [ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://levels/_shared/level_data.gd" id="1_qv1gh"]
-[ext_resource type="Resource" uid="uid://b75v2gnvyx3vf" path="res://units/defender/ground_missile/blue_ground_rocket_data.tres" id="2_c1sq3"]
+[ext_resource type="Resource" uid="uid://b75v2gnvyx3vf" path="res://units/defender/ground_missile/blue_ground_missile_data.tres" id="2_c1sq3"]
 [ext_resource type="Script" uid="uid://jspvolwilg2f" path="res://levels/_shared/radial_enemy_placement.gd" id="3_810a4"]
-[ext_resource type="Resource" uid="uid://cml7tenxfksbt" path="res://units/defender/orbital_missile/blue_orbital_rocket_data.tres" id="4_cg4im"]
+[ext_resource type="Resource" uid="uid://cml7tenxfksbt" path="res://units/defender/orbital_missile/blue_orbital_missile_data.tres" id="4_cg4im"]
 [ext_resource type="Script" uid="uid://bjqjycy4ykyx3" path="res://levels/_shared/level_enemies.gd" id="6_ogqj7"]
 [ext_resource type="Resource" uid="uid://bj1plhlji5xht" path="res://planet/presets/planet_weak.tres" id="7_cg4im"]
 

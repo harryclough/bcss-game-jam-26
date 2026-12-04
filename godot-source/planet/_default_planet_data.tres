@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="PlanetData" format=3 uid="uid://cqq1d3vc40pam"]
 
-[ext_resource type="Resource" uid="uid://ysnpfps3mlvy" path="res://units/defender/orbital_shieldgen/blue_orbital_shield_gen_data.tres" id="1_uufmp"]
-[ext_resource type="AudioStream" uid="uid://bxswlk40ss5l1" path="res://audio/streams/planet_die.tres" id="2_a15ay"]
+[ext_resource type="Resource" uid="uid://ysnpfps3mlvy" path="res://units/defender/orbital_shield_gen/blue_orbital_shield_gen_data.tres" id="1_uufmp"]
+[ext_resource type="AudioStream" uid="uid://bxswlk40ss5l1" path="res://audio/streams/deaths/planet_death.tres" id="2_a15ay"]
 [ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://planet/planet.tscn" id="2_appdb"]
 [ext_resource type="Script" uid="uid://b5scbffu75uvn" path="res://planet/planet_data.gd" id="3_a15ay"]
 [ext_resource type="PackedScene" uid="uid://32hhesvgi35f" path="res://planet/shield.tscn" id="4_uufmp"]
 [ext_resource type="Script" uid="uid://b3qbkwgms1wp0" path="res://planet/shield_data.gd" id="5_6iljc"]
-[ext_resource type="AudioStream" uid="uid://d4b7e8m3c4t5b" path="res://audio/streams/shield_die.tres" id="5_uufmp"]
+[ext_resource type="AudioStream" uid="uid://d4b7e8m3c4t5b" path="res://audio/streams/deaths/planet_shield_death.tres" id="5_uufmp"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="8_6iljc"]
 [ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://units/teams/enemy_team.tres" id="9_6iljc"]
 

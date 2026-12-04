@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://bed18ubw3xwuk"]
+
+[ext_resource type="PackedScene" uid="uid://myx0avyiq23s" path="res://units/attacker/light_missile/red_light_missile_body.tscn" id="1_3r7e4"]
+[ext_resource type="Script" uid="uid://ik2gyv4b4ll8" path="res://units/_shared/behaviours/movement/ship_movement.gd" id="2_2iugj"]
+[ext_resource type="SpriteFrames" uid="uid://b7frgyrw3o5y0" path="res://units/attacker/light_missile/red_light_missile_frames.tres" id="3_1ibx7"]
+[ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://units/_shared/unit_data.gd" id="4_wfxdw"]
+[ext_resource type="AudioStream" uid="uid://qe1h7d3lxkw7" path="res://audio/streams/deaths/red_light_death.tres" id="5_8jopo"]
+[ext_resource type="AudioStream" uid="uid://msvh3sytiuip" path="res://audio/streams/weapons/missile_launch.tres" id="5_cvchq"]
+[ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://units/teams/player_team.tres" id="5_igfqe"]
+[ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://weapons/payload.gd" id="7_8l64g"]
+[ext_resource type="Script" uid="uid://dawt4nlrfdrbt" path="res://units/_shared/unit_audio_data.gd" id="7_k2btj"]
+[ext_resource type="PackedScene" uid="uid://byeo3vuomxev1" path="res://units/attacker/light_missile/red_light_missile_projectile.tscn" id="8_aivd5"]
+[ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="8_ctmc1"]
+[ext_resource type="Script" uid="uid://c4p4v7ruxlhen" path="res://weapons/projectiles/projectile_data.gd" id="9_qcb0x"]
+[ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://units/_shared/behaviours/targeting/targeting_behaviour.gd" id="10_e1e1l"]
+[ext_resource type="Script" uid="uid://bos0inuhmtwu3" path="res://weapons/projectile_weapon.gd" id="10_glkei"]
+[ext_resource type="AudioStream" uid="uid://c8k6j3iltbroo" path="res://audio/streams/impacts/red_missile_impact.tres" id="10_igfqe"]
+
+[sub_resource type="Resource" id="Resource_1ibx7"]
+script = ExtResource("2_2iugj")
+speed = 60.0
+metadata/_custom_type_script = "uid://ik2gyv4b4ll8"
+
+[sub_resource type="Resource" id="Resource_aivd5"]
+script = ExtResource("7_k2btj")
+attack = ExtResource("5_cvchq")
+die = ExtResource("5_8jopo")
+metadata/_custom_type_script = "uid://dawt4nlrfdrbt"
+
+[sub_resource type="Resource" id="Resource_ic2si"]
+script = ExtResource("8_ctmc1")
+team = ExtResource("5_igfqe")
+max_hp = 50.0
+armor_type = 1
+classed_as = 1
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_8l64g"]
+script = ExtResource("10_e1e1l")
+metadata/_custom_type_script = "uid://cd4nv02oprh8k"
+
+[sub_resource type="Resource" id="Resource_8jopo"]
+script = ExtResource("9_qcb0x")
+scene = ExtResource("8_aivd5")
+lifetime = 10.0
+impact_sound = ExtResource("10_igfqe")
+cost = 15.0
+size = 2.0
+metadata/_custom_type_script = "uid://c4p4v7ruxlhen"
+
+[sub_resource type="Resource" id="Resource_igfqe"]
+script = ExtResource("7_8l64g")
+damage = 30.0
+damage_type = 2
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
+[sub_resource type="Resource" id="Resource_cvchq"]
+script = ExtResource("10_glkei")
+data = SubResource("Resource_8jopo")
+payload = SubResource("Resource_igfqe")
+range = 160.0
+preferred_targets = 16777202
+metadata/_custom_type_script = "uid://bos0inuhmtwu3"
+
+[resource]
+script = ExtResource("4_wfxdw")
+body_scene = ExtResource("1_3r7e4")
+target_data = SubResource("Resource_ic2si")
+sounds = SubResource("Resource_aivd5")
+weapon = SubResource("Resource_cvchq")
+targeting = SubResource("Resource_8l64g")
+movement = SubResource("Resource_1ibx7")
+cost = 16.0
+display_name = "Skylancer"
+preview = ExtResource("3_1ibx7")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"

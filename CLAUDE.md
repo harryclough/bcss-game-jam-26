@@ -24,7 +24,21 @@ A 2D strategy game made for the BCSS Game Jam 2026 and still being developed aft
 
 ## Architecture overview
 
-The file layout is about to be reorganised, so this section names classes rather than paths. Find classes with a search for `class_name <Name>`.
+### Layout (`godot-source/`)
+- `autoload/`: the `Game`, `Config` and `Sound` singletons.
+- `units/_shared/`: unit base code and scenes; `behaviours/movement/` and `behaviours/targeting/`.
+- `units/attacker/<unit>/`, `units/defender/<unit>/`: one folder per unit with its `_data.tres`, `_body.tscn` and `_frames.tres`, plus any projectile it fires. Projectiles used by several units go in that side's `_shared/`. Rosters and teams: `units/attacker/attacker_roster.tres`, `units/teams/`.
+- `weapons/` (with `projectiles/`), `planet/` (with `presets/`), `levels/` (`_shared/` code, `campaign/`, `tutorials/`, `test/`, `_level_template.tres`), `ui/`.
+- `audio/sfx/` holds the raw `.wav` files; `audio/streams/{weapons,impacts,deaths}/` holds the streams that game data references.
+- `spritesheets/` holds the exported PNG sheets. Their Aseprite sources are in `art/` at the repo root, outside the Godot project (the editor hides `.aseprite` files, so they're easy to delete by accident).
+
+### Naming
+- Lowercase `snake_case` everywhere. A script's file name is the snake_case of its `class_name` (`ShipMovement` → `ship_movement.gd`). Group related scripts with folders, not name prefixes.
+- Units: `<team>_<chassis>_<weapon>_<kind>`, e.g. `red_light_laser_body.tscn`, `blue_orbital_missile_frames.tres`. Team is `red` (attacker) or `blue` (defender). Chassis is `light`, `heavy`, `orbital` or `ground`; `dropship` and `rocket` are special cases. Kind is `_data`, `_body`, `_frames`, `_projectile` or `_projectile_frames`.
+- A rocket is unguided (`ColliderProjectile`); a missile is guided (`HomingProjectile`).
+- Sprite sheets and their Aseprite sources: `<team>_<unit>_<animation>`, with the animation names from `Unit.STATE_*` (`idle`, `move`, `attack`, `die`).
+- Audio streams: `<who>_<event>`, e.g. `red_heavy_laser_fire`, `blue_light_death`. Shared sounds have no team prefix.
+- To rename or move many files, use `tools/rename.py` with a list like `tools/renames.txt`, run with the editor closed. Run it without `--apply` first to see a dry run.
 
 ### Autoloads
 - `Game`: scene flow (main menu, tutorial and level menus, starting and restarting levels) and run state (`player_data`, `current_level_data`, `is_tutorial`).

@@ -2,9 +2,9 @@
 
 [ext_resource type="Theme" uid="uid://beyywj5whlfj" path="res://ui/themes/body_theme.tres" id="1_e6drr"]
 [ext_resource type="Script" uid="uid://bwtwh1a1j80ug" path="res://ui/main_menu/tutorial_menu.gd" id="1_wd0ky"]
-[ext_resource type="PackedScene" uid="uid://fp560b08g18r" path="res://levels/tutorials/level_tut_1.tscn" id="2_8y23q"]
-[ext_resource type="PackedScene" uid="uid://dkbf36pvupg61" path="res://levels/tutorials/level_tut_2.tscn" id="3_1g2ln"]
-[ext_resource type="PackedScene" uid="uid://dr1xabiar631q" path="res://levels/tutorials/level_tut_3.tscn" id="4_e6drr"]
+[ext_resource type="PackedScene" uid="uid://fp560b08g18r" path="res://levels/tutorials/tutorial_1.tscn" id="2_8y23q"]
+[ext_resource type="PackedScene" uid="uid://dkbf36pvupg61" path="res://levels/tutorials/tutorial_2.tscn" id="3_1g2ln"]
+[ext_resource type="PackedScene" uid="uid://dr1xabiar631q" path="res://levels/tutorials/tutorial_3.tscn" id="4_e6drr"]
 [ext_resource type="Theme" uid="uid://btnmenj5at4ak" path="res://ui/themes/strong_theme.tres" id="6_42tc2"]
 
 [node name="TutorialMenu" type="Control" unique_id=1976823096]

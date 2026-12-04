@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://d4nyamf0u0771" path="res://levels/_shared/enemy_placement.gd" id="1_40gd2"]
 [ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://levels/_shared/level_data.gd" id="2_hkccg"]
-[ext_resource type="Resource" uid="uid://b75v2gnvyx3vf" path="res://units/defender/ground_missile/blue_ground_rocket_data.tres" id="2_la3du"]
+[ext_resource type="Resource" uid="uid://b75v2gnvyx3vf" path="res://units/defender/ground_missile/blue_ground_missile_data.tres" id="2_la3du"]
 [ext_resource type="Script" uid="uid://jspvolwilg2f" path="res://levels/_shared/radial_enemy_placement.gd" id="3_gite8"]
 [ext_resource type="Resource" uid="uid://lne4v6jb5c1c" path="res://units/defender/orbital_laser/blue_orbital_laser_data.tres" id="4_gite8"]
-[ext_resource type="Resource" uid="uid://dq22b5fxjybia" path="res://units/defender/light_laser/blue_fighter_laser_data.tres" id="5_ixyqk"]
-[ext_resource type="Resource" uid="uid://dg2xd3uc81qm6" path="res://units/defender/light_missile/blue_fighter_rocket_data.tres" id="6_k5dkp"]
+[ext_resource type="Resource" uid="uid://dq22b5fxjybia" path="res://units/defender/light_laser/blue_light_laser_data.tres" id="5_ixyqk"]
+[ext_resource type="Resource" uid="uid://dg2xd3uc81qm6" path="res://units/defender/light_missile/blue_light_missile_data.tres" id="6_k5dkp"]
 [ext_resource type="Script" uid="uid://bjqjycy4ykyx3" path="res://levels/_shared/level_enemies.gd" id="6_qehlg"]
 [ext_resource type="Resource" uid="uid://b1p624s0h5ljk" path="res://planet/presets/planet_med.tres" id="8_gite8"]
 

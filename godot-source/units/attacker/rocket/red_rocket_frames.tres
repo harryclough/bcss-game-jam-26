@@ -1,0 +1,52 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://uyxxjspy6bln"]
+
+[ext_resource type="Texture2D" uid="uid://btebnyqy0et21" path="res://spritesheets/red_rocket_die.png" id="1_dk7se"]
+[ext_resource type="Texture2D" uid="uid://c7vm5hiaop7hb" path="res://spritesheets/red_rocket_idle.png" id="2_kd1ii"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6cjd"]
+atlas = ExtResource("1_dk7se")
+region = Rect2(0, 0, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ks4vj"]
+atlas = ExtResource("1_dk7se")
+region = Rect2(14, 0, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbd65"]
+atlas = ExtResource("1_dk7se")
+region = Rect2(28, 0, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7b3d8"]
+atlas = ExtResource("2_kd1ii")
+region = Rect2(0, 0, 14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2lh37"]
+atlas = ExtResource("2_kd1ii")
+region = Rect2(14, 0, 14, 21)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c6cjd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ks4vj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbd65")
+}],
+"loop": false,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b3d8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2lh37")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dr1xabiar631q"]
+
+[ext_resource type="Script" uid="uid://bq2ucyg16bufi" path="res://levels/_shared/level_setup.gd" id="1_se0pq"]
+[ext_resource type="Resource" uid="uid://dksjnexc4e0xj" path="res://levels/tutorials/tutorial_3_data.tres" id="2_se0pq"]
+[ext_resource type="PackedScene" uid="uid://cjf2kg5ewaxvf" path="res://levels/_shared/player_placer.tscn" id="3_p3350"]
+[ext_resource type="Theme" uid="uid://beyywj5whlfj" path="res://ui/themes/body_theme.tres" id="4_j1bns"]
+
+[node name="Level" type="Node2D" unique_id=2056537644]
+script = ExtResource("1_se0pq")
+level_data = ExtResource("2_se0pq")
+
+[node name="PlayerPlacer" parent="." unique_id=975032318 instance=ExtResource("3_p3350")]
+
+[node name="Combatants" type="Node" parent="." unique_id=1363524752]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=237572929]
+
+[node name="Control" type="Control" parent="." unique_id=1354979228]
+z_index = 20
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_j1bns")
+
+[node name="Label" type="Label" parent="Control" unique_id=1463163432]
+layout_mode = 0
+offset_left = -659.0
+offset_top = 2.0
+offset_right = -302.0
+offset_bottom = 139.0
+text = "You've now learnt all the basic mechanics of this game! Use what you've learnt to destroy this planet before starting a new game!"
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="Control" unique_id=1947980574]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -2.331
+anchor_bottom = 0.72700006
+offset_left = -518.0
+offset_top = -229.0
+offset_right = -225.0
+offset_bottom = -102.0
+text = "Enemy fighters will bee line to the first unit you place. Be careful, while they are weak on their own they are deadly when bunched together."
+autowrap_mode = 3

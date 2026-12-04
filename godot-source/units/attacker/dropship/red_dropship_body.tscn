@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://r1kj0sji5ehr"]
 
 [ext_resource type="PackedScene" uid="uid://dvaqrrylsh7nl" path="res://units/_shared/unit_body.tscn" id="1_2qhf6"]
-[ext_resource type="SpriteFrames" uid="uid://bgnk81evigg20" path="res://units/attacker/dropship/Red_Dropship.tres" id="2_ophos"]
+[ext_resource type="SpriteFrames" uid="uid://bgnk81evigg20" path="res://units/attacker/dropship/red_dropship_frames.tres" id="2_ophos"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_86dvv"]
 size = Vector2(54, 15.5)

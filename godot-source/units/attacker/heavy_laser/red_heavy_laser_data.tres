@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://5462vk36c2s2"]
+
+[ext_resource type="PackedScene" uid="uid://dgkvouxcslegg" path="res://units/attacker/heavy_laser/red_heavy_laser_body.tscn" id="1_qvjck"]
+[ext_resource type="Script" uid="uid://ik2gyv4b4ll8" path="res://units/_shared/behaviours/movement/ship_movement.gd" id="2_qvjck"]
+[ext_resource type="SpriteFrames" uid="uid://b00qn4224vov2" path="res://units/attacker/heavy_laser/red_heavy_laser_frames.tres" id="3_so1qm"]
+[ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://units/_shared/unit_data.gd" id="4_2gcp8"]
+[ext_resource type="AudioStream" uid="uid://ya6h1nvmm3u6" path="res://audio/streams/weapons/red_heavy_laser_fire.tres" id="5_rr5vo"]
+[ext_resource type="AudioStream" uid="uid://cxqpp1ncewd18" path="res://audio/streams/deaths/red_heavy_death.tres" id="6_6d018"]
+[ext_resource type="Script" uid="uid://dawt4nlrfdrbt" path="res://units/_shared/unit_audio_data.gd" id="7_so1qm"]
+[ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="8_scgt0"]
+[ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://units/teams/player_team.tres" id="9_sir3e"]
+[ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://units/_shared/behaviours/targeting/targeting_behaviour.gd" id="10_rr5vo"]
+[ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://weapons/payload.gd" id="11_yoxg1"]
+[ext_resource type="Script" uid="uid://d045avau7xf1i" path="res://weapons/direct_weapon.gd" id="12_iar75"]
+
+[sub_resource type="Resource" id="Resource_un1cf"]
+script = ExtResource("2_qvjck")
+separation_radius = 35.0
+speed = 60.0
+metadata/_custom_type_script = "uid://ik2gyv4b4ll8"
+
+[sub_resource type="Resource" id="Resource_ahalp"]
+script = ExtResource("7_so1qm")
+attack = ExtResource("5_rr5vo")
+die = ExtResource("6_6d018")
+metadata/_custom_type_script = "uid://dawt4nlrfdrbt"
+
+[sub_resource type="Resource" id="Resource_ur0jk"]
+script = ExtResource("8_scgt0")
+team = ExtResource("9_sir3e")
+max_hp = 300.0
+armor_type = 2
+classed_as = 2
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_ps54l"]
+script = ExtResource("10_rr5vo")
+metadata/_custom_type_script = "uid://cd4nv02oprh8k"
+
+[sub_resource type="Resource" id="Resource_f4wg1"]
+script = ExtResource("11_yoxg1")
+damage = 30.0
+damage_type = 4
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
+[sub_resource type="Resource" id="Resource_hldek"]
+script = ExtResource("12_iar75")
+payload = SubResource("Resource_f4wg1")
+range = 110.0
+base_cooldown = 3.0
+preferred_targets = 16777202
+metadata/_custom_type_script = "uid://d045avau7xf1i"
+
+[resource]
+script = ExtResource("4_2gcp8")
+body_scene = ExtResource("1_qvjck")
+target_data = SubResource("Resource_ur0jk")
+sounds = SubResource("Resource_ahalp")
+weapon = SubResource("Resource_hldek")
+targeting = SubResource("Resource_ps54l")
+movement = SubResource("Resource_un1cf")
+cost = 40.0
+display_name = "Starcruiser"
+preview = ExtResource("3_so1qm")
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"
