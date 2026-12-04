@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://msbh0udhgywe"]
 
 [ext_resource type="PackedScene" uid="uid://vw24w4mv3qxf" path="res://weapons/projectiles/collider_projectile_body.tscn" id="1_avebn"]
-[ext_resource type="SpriteFrames" uid="uid://uyxxjspy6bln" path="res://sprites/sprite_frames/Red_Missile.tres" id="2_vxjwb"]
+[ext_resource type="SpriteFrames" uid="uid://uyxxjspy6bln" path="res://units/attacker/rocket/Red_Missile.tres" id="2_vxjwb"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8ptmo"]
 radius = 4.0

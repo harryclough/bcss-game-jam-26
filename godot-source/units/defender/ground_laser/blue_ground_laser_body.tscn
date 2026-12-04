@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c7jyunpxhwke8"]
 
 [ext_resource type="PackedScene" uid="uid://dvaqrrylsh7nl" path="res://units/_shared/unit_body.tscn" id="1_8gk2h"]
-[ext_resource type="SpriteFrames" uid="uid://b32fsmfyqeccl" path="res://sprites/sprite_frames/Blue_Ground_Laser.tres" id="2_7bdy5"]
+[ext_resource type="SpriteFrames" uid="uid://b32fsmfyqeccl" path="res://units/defender/ground_laser/Blue_Ground_Laser.tres" id="2_7bdy5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cramx"]
 size = Vector2(19, 12)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://byeo3vuomxev1"]
 
 [ext_resource type="PackedScene" uid="uid://bmw3p77ksnrft" path="res://weapons/projectiles/homing_projectile_body.tscn" id="1_0od5u"]
-[ext_resource type="SpriteFrames" uid="uid://by1um2tw4mgc3" path="res://sprites/sprite_frames/Red_Rocket.tres" id="2_t65dq"]
+[ext_resource type="SpriteFrames" uid="uid://by1um2tw4mgc3" path="res://units/attacker/_shared/Red_Rocket.tres" id="2_t65dq"]
 
 [node name="HomingProjectileBody" unique_id=1522517304 instance=ExtResource("1_0od5u")]
 

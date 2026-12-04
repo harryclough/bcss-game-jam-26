@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d4nyamf0u0771" path="res://levels/_shared/enemy_placement.gd" id="1_0yln3"]
 [ext_resource type="Resource" uid="uid://lne4v6jb5c1c" path="res://units/defender/orbital_laser/blue_orbital_laser_data.tres" id="2_1e1t7"]
-[ext_resource type="Resource" uid="uid://bcxhqo4utjga7" path="res://levels/default_player_data.tres" id="2_kskqa"]
+[ext_resource type="Resource" uid="uid://bcxhqo4utjga7" path="res://units/attacker/attacker_roster.tres" id="2_kskqa"]
 [ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://levels/_shared/level_data.gd" id="3_ayg7u"]
 [ext_resource type="Script" uid="uid://jspvolwilg2f" path="res://levels/_shared/radial_enemy_placement.gd" id="3_g445n"]
 [ext_resource type="Script" uid="uid://bjqjycy4ykyx3" path="res://levels/_shared/level_enemies.gd" id="4_hiq4p"]

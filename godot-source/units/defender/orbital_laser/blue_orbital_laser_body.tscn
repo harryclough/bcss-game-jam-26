@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cbuh4qv6a6qrh"]
 
 [ext_resource type="PackedScene" uid="uid://dvaqrrylsh7nl" path="res://units/_shared/unit_body.tscn" id="1_6k1v5"]
-[ext_resource type="SpriteFrames" uid="uid://bvquiw2tvk2ap" path="res://sprites/sprite_frames/Blue_Orbital_Laser.tres" id="2_hwgsy"]
+[ext_resource type="SpriteFrames" uid="uid://bvquiw2tvk2ap" path="res://units/defender/orbital_laser/Blue_Orbital_Laser.tres" id="2_hwgsy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ah5sb"]
 radius = 14.0

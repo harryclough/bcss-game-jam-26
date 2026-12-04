@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://myx0avyiq23s"]
 
 [ext_resource type="PackedScene" uid="uid://dvaqrrylsh7nl" path="res://units/_shared/unit_body.tscn" id="1_a5kx1"]
-[ext_resource type="SpriteFrames" uid="uid://b7frgyrw3o5y0" path="res://sprites/sprite_frames/Red_Fighter_Rocket.tres" id="2_4ryx4"]
+[ext_resource type="SpriteFrames" uid="uid://b7frgyrw3o5y0" path="res://units/attacker/light_missile/Red_Fighter_Rocket.tres" id="2_4ryx4"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pboa4"]
 radius = 18.0

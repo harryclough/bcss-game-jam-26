@@ -1,7 +1,7 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://rpigv4wdyh8n"]
 
-[ext_resource type="Texture2D" uid="uid://cxwxysmvliciv" path="res://sprites/raw/Attacker- Droppod-die-Sheet.png" id="1_rwrdo"]
-[ext_resource type="Texture2D" uid="uid://dtt1oq5f8aqhj" path="res://sprites/raw/Attacker- Droppod-idle-Sheet.png" id="2_mtoqp"]
+[ext_resource type="Texture2D" uid="uid://cxwxysmvliciv" path="res://spritesheets/Attacker- Droppod-die-Sheet.png" id="1_rwrdo"]
+[ext_resource type="Texture2D" uid="uid://dtt1oq5f8aqhj" path="res://spritesheets/Attacker- Droppod-idle-Sheet.png" id="2_mtoqp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7sre0"]
 atlas = ExtResource("1_rwrdo")

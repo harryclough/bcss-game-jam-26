@@ -3,7 +3,7 @@
 [ext_resource type="AudioStream" uid="uid://c8k6j3iltbroo" path="res://audio/streams/player_missile_impact.tres" id="1_33d3g"]
 [ext_resource type="Script" uid="uid://c4p4v7ruxlhen" path="res://weapons/projectiles/projectile_data.gd" id="1_kjal4"]
 [ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://weapons/payload.gd" id="1_wosg0"]
-[ext_resource type="SpriteFrames" uid="uid://uyxxjspy6bln" path="res://sprites/sprite_frames/Red_Missile.tres" id="2_33d3g"]
+[ext_resource type="SpriteFrames" uid="uid://uyxxjspy6bln" path="res://units/attacker/rocket/Red_Missile.tres" id="2_33d3g"]
 [ext_resource type="PackedScene" uid="uid://msbh0udhgywe" path="res://units/attacker/rocket/red_missile_collider.tscn" id="2_gohq5"]
 
 [sub_resource type="Resource" id="Resource_33d3g"]

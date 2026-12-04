@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://bcfugb5pm1642" path="res://units/_shared/behaviours/in_range_targeting.gd" id="9_wo66b"]
 [ext_resource type="AudioStream" uid="uid://cd83b8hc7vmrb" path="res://audio/streams/enemy_missile_impact.tres" id="10_d4b4k"]
 [ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://weapons/payload.gd" id="11_yr031"]
-[ext_resource type="PackedScene" uid="uid://brwm2cs6icy1o" path="res://units/defender/blue_rocket_body.tscn" id="12_b7ugo"]
+[ext_resource type="PackedScene" uid="uid://brwm2cs6icy1o" path="res://units/defender/_shared/blue_rocket_body.tscn" id="12_b7ugo"]
 [ext_resource type="Script" uid="uid://c4p4v7ruxlhen" path="res://weapons/projectiles/projectile_data.gd" id="13_txavm"]
 [ext_resource type="Script" uid="uid://bos0inuhmtwu3" path="res://weapons/projectile_weapon.gd" id="14_7gjtm"]
 

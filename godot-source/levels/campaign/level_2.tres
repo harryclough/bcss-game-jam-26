@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d4nyamf0u0771" path="res://levels/_shared/enemy_placement.gd" id="1_plahk"]
 [ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://levels/_shared/level_data.gd" id="2_ax075"]
-[ext_resource type="Resource" uid="uid://b75v2gnvyx3vf" path="res://units/defender/ground_rocket/blue_ground_rocket_data.tres" id="2_plahk"]
+[ext_resource type="Resource" uid="uid://b75v2gnvyx3vf" path="res://units/defender/ground_missile/blue_ground_rocket_data.tres" id="2_htrmr"]
 [ext_resource type="Script" uid="uid://jspvolwilg2f" path="res://levels/_shared/radial_enemy_placement.gd" id="3_cp4gw"]
 [ext_resource type="Resource" uid="uid://cml7tenxfksbt" path="res://units/defender/orbital_missile/blue_orbital_rocket_data.tres" id="4_m1qsw"]
 [ext_resource type="Resource" uid="uid://lne4v6jb5c1c" path="res://units/defender/orbital_laser/blue_orbital_laser_data.tres" id="5_cp4gw"]
@@ -13,7 +13,7 @@
 script = ExtResource("3_cp4gw")
 initial_angle = 0.7853981633974483
 count = 2
-enemy_data = ExtResource("2_plahk")
+enemy_data = ExtResource("2_htrmr")
 metadata/_custom_type_script = "uid://jspvolwilg2f"
 
 [sub_resource type="Resource" id="Resource_u3jx0"]

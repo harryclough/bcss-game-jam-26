@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://bfweiq5tg4u30"]
-
-[ext_resource type="Script" uid="uid://bdkdtoxs0pwiy" path="res://autoload/game.gd" id="1_h517a"]
-
-[node name="Game" type="Node" unique_id=892041688]
-script = ExtResource("1_h517a")

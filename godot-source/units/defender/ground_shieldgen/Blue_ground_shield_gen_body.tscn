@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://rhsu3j188yhr"]
 
 [ext_resource type="PackedScene" uid="uid://dvaqrrylsh7nl" path="res://units/_shared/unit_body.tscn" id="1_ohrkc"]
-[ext_resource type="SpriteFrames" uid="uid://cqp47tjgq5ktd" path="res://sprites/sprite_frames/Blue_Ground_Shield_Gen.tres" id="2_mf6up"]
+[ext_resource type="SpriteFrames" uid="uid://cqp47tjgq5ktd" path="res://units/defender/ground_shieldgen/Blue_Ground_Shield_Gen.tres" id="2_mf6up"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_phh60"]
 size = Vector2(26, 17)

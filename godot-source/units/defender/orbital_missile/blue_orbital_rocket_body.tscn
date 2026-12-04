@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://rx8fxp2ml3lm"]
 
 [ext_resource type="PackedScene" uid="uid://dvaqrrylsh7nl" path="res://units/_shared/unit_body.tscn" id="1_s3v2d"]
-[ext_resource type="SpriteFrames" uid="uid://4ebx100x0oy4" path="res://sprites/sprite_frames/Blue_Orbital_Rocket.tres" id="2_7con7"]
+[ext_resource type="SpriteFrames" uid="uid://4ebx100x0oy4" path="res://units/defender/orbital_missile/Blue_Orbital_Rocket.tres" id="2_7con7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uertx"]
 radius = 14.0

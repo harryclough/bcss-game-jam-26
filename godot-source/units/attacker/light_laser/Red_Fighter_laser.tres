@@ -1,8 +1,8 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://gw22x5xsltuu"]
 
-[ext_resource type="Texture2D" uid="uid://bqqij6yaoviq3" path="res://sprites/raw/attacker - fighter - laser-firing-Sheet.png" id="1_wfhwf"]
-[ext_resource type="Texture2D" uid="uid://cmohr01nibdxu" path="res://sprites/raw/attacker - fighter - laser-death-Sheet.png" id="2_rq0ln"]
-[ext_resource type="Texture2D" uid="uid://d3mcqdw1108s8" path="res://sprites/raw/attacker - fighter - laser-Sheet.png" id="3_xx5uy"]
+[ext_resource type="Texture2D" uid="uid://bqqij6yaoviq3" path="res://spritesheets/attacker - fighter - laser-firing-Sheet.png" id="1_wfhwf"]
+[ext_resource type="Texture2D" uid="uid://cmohr01nibdxu" path="res://spritesheets/attacker - fighter - laser-death-Sheet.png" id="2_rq0ln"]
+[ext_resource type="Texture2D" uid="uid://d3mcqdw1108s8" path="res://spritesheets/attacker - fighter - laser-Sheet.png" id="3_xx5uy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_epb5m"]
 atlas = ExtResource("1_wfhwf")

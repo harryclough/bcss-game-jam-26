@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://myx0avyiq23s" path="res://units/attacker/light_missile/red_fighter_rocket_body.tscn" id="1_3r7e4"]
 [ext_resource type="Script" uid="uid://ik2gyv4b4ll8" path="res://units/_shared/behaviours/movement_ship.gd" id="2_2iugj"]
-[ext_resource type="SpriteFrames" uid="uid://b7frgyrw3o5y0" path="res://sprites/sprite_frames/Red_Fighter_Rocket.tres" id="3_1ibx7"]
+[ext_resource type="SpriteFrames" uid="uid://b7frgyrw3o5y0" path="res://units/attacker/light_missile/Red_Fighter_Rocket.tres" id="3_1ibx7"]
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://units/_shared/unit_data.gd" id="4_wfxdw"]
 [ext_resource type="AudioStream" uid="uid://qe1h7d3lxkw7" path="res://audio/streams/player_ship_die.tres" id="5_8jopo"]
 [ext_resource type="AudioStream" uid="uid://msvh3sytiuip" path="res://audio/streams/missile_launch.tres" id="5_cvchq"]

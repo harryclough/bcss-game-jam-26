@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cjf2kg5ewaxvf"]
 
-[ext_resource type="Texture2D" uid="uid://dhvevoa367dvo" path="res://ui/elements/white-circle-arrow.png" id="1_ufjfa"]
+[ext_resource type="Texture2D" uid="uid://dhvevoa367dvo" path="res://ui/art/white-circle-arrow.png" id="1_ufjfa"]
 [ext_resource type="Script" uid="uid://drjf3e1akcga" path="res://levels/_shared/player_placer.gd" id="2_fd05g"]
 [ext_resource type="AudioStream" uid="uid://xmbo2uhmiets" path="res://audio/sfx/action_2.wav" id="2_k48n0"]
 [ext_resource type="PackedScene" uid="uid://bkqrstj24ydh1" path="res://ui/level/placement_ui.tscn" id="3_uqlla"]
