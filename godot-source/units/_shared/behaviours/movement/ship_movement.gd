@@ -77,7 +77,7 @@ func _planet_push(seek_dir: Vector2) -> Vector2:
 func _separation() -> Vector2:
 	var push := Vector2.ZERO
 	var rad_2 := separation_radius * separation_radius
-	for node in unit.units_root.get_children():
+	for node: Node in unit.units_root.get_children():
 		var other := node as Unit
 		if other == null or other == unit:
 			continue

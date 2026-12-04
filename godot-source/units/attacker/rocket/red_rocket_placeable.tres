@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PlaceableProjectile" format=3 uid="uid://ftds02xlkxud"]
+
+[ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://weapons/payload.gd" id="1_7tkcs"]
+[ext_resource type="Script" uid="uid://dg56sdi6xuq68" path="res://units/_shared/placeable_projectile.gd" id="1_nlvqh"]
+[ext_resource type="SpriteFrames" uid="uid://uyxxjspy6bln" path="res://units/attacker/rocket/red_rocket_frames.tres" id="2_cuqmp"]
+[ext_resource type="Resource" uid="uid://birsomvjsdura" path="res://units/attacker/rocket/red_rocket_data.tres" id="3_fpcgv"]
+
+[sub_resource type="Resource" id="Resource_bxri6"]
+script = ExtResource("1_7tkcs")
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
+[resource]
+script = ExtResource("1_nlvqh")
+payload = SubResource("Resource_bxri6")
+projectile_data = ExtResource("3_fpcgv")
+display_name = "Torpedo"
+preview = ExtResource("2_cuqmp")
+metadata/_custom_type_script = "uid://dg56sdi6xuq68"

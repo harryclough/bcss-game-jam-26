@@ -1,20 +1,17 @@
-class_name ProjectileData extends Placeable
+class_name ProjectileData extends Resource
 
 
 @export var scene: PackedScene
-@export var payload: Payload
 @export var speed: float = 250
 @export var lifetime: float = 4
 @export var impact_sound: AudioStream
 
-func spawn(team: TeamData, units_root: Node, position: Vector2, rotation: float) -> void:
-	launch(team, units_root, position, rotation - PI/2)
+var payload: Payload
 
 func launch(team: TeamData, units_root: Node, position: Vector2, rotation: float,
-		target: Targetable = null, payload_override: Payload = null) -> void:
+		payload: Payload, target: Targetable = null) -> Projectile:
 	var projectile := scene.instantiate() as Projectile
-	if payload_override:
-		payload = payload_override
+	self.payload = payload
 	projectile.setup(self, position, rotation, team, target)
-	projectile.scale = Vector2.ONE * size
 	units_root.add_child(projectile)
+	return projectile

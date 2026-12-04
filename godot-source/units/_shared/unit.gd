@@ -9,10 +9,11 @@ var movement: MovementBehaviour
 var targeting: TargetingBehaviour
 var weapon: Weapon
 var body: UnitBody
-var target: Targetable
 var planet: Planet
 var units_root: Node
 var sounds: UnitAudioData
+
+var target: Targetable
 
 const STATE_IDLE   := &"idle"
 const STATE_MOVE   := &"move"
@@ -98,7 +99,7 @@ func _on_attack_finished() -> void:
 	state = STATE_IDLE
 
 func _die() -> void:
-	body.become_corpse()
+	body.become_corpse(units_root)
 	if sounds and sounds.die:
 		Sound.play_at(sounds.die, position)
 	queue_free()

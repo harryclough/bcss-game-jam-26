@@ -57,8 +57,8 @@ func place() -> void:
 	var pos := planet.position + placementRadius * Vector2.RIGHT.rotated(rot)
 	if placeable is UnitData:
 		(placeable as UnitData).spawn(planet, units_root, pos, rot)
-	if placeable is ProjectileData:
-		(placeable as ProjectileData).spawn(player_team, units_root, pos, rot)
+	if placeable is PlaceableProjectile:
+		(placeable as PlaceableProjectile).spawn(player_team, units_root, pos, rot)
 	
 	if placement_sound:
 		Sound.play_at(placement_sound, to_global(pos))

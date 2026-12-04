@@ -42,9 +42,9 @@ func _on_anim_finished() -> void:
 	if sprite.animation == Unit.STATE_ATTACK:
 		attack_finished.emit()
 
-func become_corpse() -> void:
+func become_corpse(new_parent: Node) -> void:
 	hurtbox.monitorable = false
-	reparent(get_tree().current_scene)
+	reparent(new_parent)
 	if sprite.sprite_frames.has_animation(Unit.STATE_DIE):
 		play_state(Unit.STATE_DIE)
 		await sprite.animation_finished
