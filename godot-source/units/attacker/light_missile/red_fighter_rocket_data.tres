@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://bed18ubw3xwuk"]
 
 [ext_resource type="PackedScene" uid="uid://myx0avyiq23s" path="res://units/attacker/light_missile/red_fighter_rocket_body.tscn" id="1_3r7e4"]
-[ext_resource type="Script" uid="uid://ik2gyv4b4ll8" path="res://units/_shared/behaviours/movement_ship.gd" id="2_2iugj"]
+[ext_resource type="Script" uid="uid://ik2gyv4b4ll8" path="res://units/_shared/behaviours/movement/ship_movement.gd" id="2_2iugj"]
 [ext_resource type="SpriteFrames" uid="uid://b7frgyrw3o5y0" path="res://units/attacker/light_missile/Red_Fighter_Rocket.tres" id="3_1ibx7"]
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://units/_shared/unit_data.gd" id="4_wfxdw"]
 [ext_resource type="AudioStream" uid="uid://qe1h7d3lxkw7" path="res://audio/streams/player_ship_die.tres" id="5_8jopo"]
@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://byeo3vuomxev1" path="res://units/attacker/light_missile/red_rocket_body.tscn" id="8_aivd5"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="8_ctmc1"]
 [ext_resource type="Script" uid="uid://c4p4v7ruxlhen" path="res://weapons/projectiles/projectile_data.gd" id="9_qcb0x"]
-[ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://units/_shared/behaviours/targeting_behaviour.gd" id="10_e1e1l"]
+[ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://units/_shared/behaviours/targeting/targeting_behaviour.gd" id="10_e1e1l"]
 [ext_resource type="Script" uid="uid://bos0inuhmtwu3" path="res://weapons/projectile_weapon.gd" id="10_glkei"]
 [ext_resource type="AudioStream" uid="uid://c8k6j3iltbroo" path="res://audio/streams/player_missile_impact.tres" id="10_igfqe"]
 

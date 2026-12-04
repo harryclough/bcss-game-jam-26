@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bq2ucyg16bufi" path="res://levels/_shared/level_setup.gd" id="1_781o6"]
 [ext_resource type="Resource" uid="uid://dandn3j472hj5" path="res://levels/tutorials/tutorial_2.tres" id="2_781o6"]
-[ext_resource type="PackedScene" uid="uid://cjf2kg5ewaxvf" path="res://levels/_shared/placer.tscn" id="3_i2nsw"]
+[ext_resource type="PackedScene" uid="uid://cjf2kg5ewaxvf" path="res://levels/_shared/player_placer.tscn" id="3_i2nsw"]
 [ext_resource type="Theme" uid="uid://beyywj5whlfj" path="res://ui/themes/body_theme.tres" id="4_06ple"]
 
 [node name="Level" type="Node2D" unique_id=2056537644]

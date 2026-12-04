@@ -1,4 +1,4 @@
-class_name RadialEnemies extends EnemyPlacement
+class_name RadialEnemyPlacement extends EnemyPlacement
 
 @export var radius: int = 100
 @export_range(0, 360, 1, "radians_as_degrees") var initial_angle: float = 0.0

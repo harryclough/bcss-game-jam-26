@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ceyhcfxfxb6v8" path="res://planet/planet.gd" id="1_p2qn2"]
 [ext_resource type="Texture2D" uid="uid://dhohil4i1sq82" path="res://spritesheets/new planet fix.png" id="2_rs65v"]
 [ext_resource type="Script" uid="uid://c335fh5n1hlqa" path="res://units/_shared/hurtbox.gd" id="3_f2p36"]
-[ext_resource type="Script" uid="uid://bqbnoj564hixh" path="res://planet/planet_healthbar.gd" id="4_rs65v"]
+[ext_resource type="Script" uid="uid://bqbnoj564hixh" path="res://planet/planet_health_bar.gd" id="4_rs65v"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p0hpv"]
 resource_local_to_scene = true

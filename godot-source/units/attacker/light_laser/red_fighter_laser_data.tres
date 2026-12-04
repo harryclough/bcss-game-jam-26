@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://dfsx2l4kf4q27"]
 
 [ext_resource type="PackedScene" uid="uid://cffadu5l8dk3g" path="res://units/attacker/light_laser/red_fighter_laser_body.tscn" id="1_4n5a3"]
-[ext_resource type="Script" uid="uid://ik2gyv4b4ll8" path="res://units/_shared/behaviours/movement_ship.gd" id="2_4n5a3"]
+[ext_resource type="Script" uid="uid://ik2gyv4b4ll8" path="res://units/_shared/behaviours/movement/ship_movement.gd" id="2_4n5a3"]
 [ext_resource type="SpriteFrames" uid="uid://gw22x5xsltuu" path="res://units/attacker/light_laser/Red_Fighter_laser.tres" id="3_t3y7t"]
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://units/_shared/unit_data.gd" id="4_yx8ct"]
 [ext_resource type="AudioStream" uid="uid://x5lhonha2hpg" path="res://audio/streams/player_laser.tres" id="5_fn01u"]
@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://dawt4nlrfdrbt" path="res://units/_shared/unit_audio_data.gd" id="7_t3y7t"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="8_3leb3"]
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://units/teams/player_team.tres" id="9_x8qs3"]
-[ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://units/_shared/behaviours/targeting_behaviour.gd" id="10_fn01u"]
+[ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://units/_shared/behaviours/targeting/targeting_behaviour.gd" id="10_fn01u"]
 [ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://weapons/payload.gd" id="11_vnkie"]
 [ext_resource type="Script" uid="uid://d045avau7xf1i" path="res://weapons/direct_weapon.gd" id="12_2kg57"]
 

@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://lne4v6jb5c1c"]
 
 [ext_resource type="PackedScene" uid="uid://cbuh4qv6a6qrh" path="res://units/defender/orbital_laser/blue_orbital_laser_body.tscn" id="1_qj4er"]
-[ext_resource type="Script" uid="uid://bq651dodkekh3" path="res://units/_shared/behaviours/movement_orbit.gd" id="2_y2fx2"]
+[ext_resource type="Script" uid="uid://bq651dodkekh3" path="res://units/_shared/behaviours/movement/orbit_movement.gd" id="2_y2fx2"]
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://units/_shared/unit_data.gd" id="3_v2k7q"]
 [ext_resource type="AudioStream" uid="uid://ci7phlmvwjdg2" path="res://audio/streams/enemy_platform_laser.tres" id="4_2rg2m"]
 [ext_resource type="AudioStream" uid="uid://b5exdcatduv5l" path="res://audio/streams/enemy_platform_die.tres" id="5_3yacs"]
 [ext_resource type="Script" uid="uid://dawt4nlrfdrbt" path="res://units/_shared/unit_audio_data.gd" id="6_nq2s7"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="7_glqau"]
 [ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://units/teams/enemy_team.tres" id="8_ti1ln"]
-[ext_resource type="Script" uid="uid://bcfugb5pm1642" path="res://units/_shared/behaviours/in_range_targeting.gd" id="9_l7kbw"]
+[ext_resource type="Script" uid="uid://bcfugb5pm1642" path="res://units/_shared/behaviours/targeting/in_range_targeting.gd" id="9_l7kbw"]
 [ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://weapons/payload.gd" id="10_3qffb"]
 [ext_resource type="Script" uid="uid://d045avau7xf1i" path="res://weapons/direct_weapon.gd" id="11_15bbb"]
 

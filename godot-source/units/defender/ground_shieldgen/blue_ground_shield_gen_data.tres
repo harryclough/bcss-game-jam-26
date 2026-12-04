@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://ecmxey72b1nt"]
 
 [ext_resource type="PackedScene" uid="uid://rhsu3j188yhr" path="res://units/defender/ground_shieldgen/Blue_ground_shield_gen_body.tscn" id="1_gecry"]
-[ext_resource type="Script" uid="uid://bq651dodkekh3" path="res://units/_shared/behaviours/movement_orbit.gd" id="2_rd4p3"]
+[ext_resource type="Script" uid="uid://bq651dodkekh3" path="res://units/_shared/behaviours/movement/orbit_movement.gd" id="2_rd4p3"]
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://units/_shared/unit_data.gd" id="3_002yn"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="4_1cril"]
 [ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://units/teams/enemy_team.tres" id="5_8pxjf"]
-[ext_resource type="Script" uid="uid://bcfugb5pm1642" path="res://units/_shared/behaviours/in_range_targeting.gd" id="6_nr3dt"]
+[ext_resource type="Script" uid="uid://bcfugb5pm1642" path="res://units/_shared/behaviours/targeting/in_range_targeting.gd" id="6_nr3dt"]
 [ext_resource type="Script" uid="uid://cv2fjixmdxhtp" path="res://weapons/weapon.gd" id="7_fsf3y"]
 
 [sub_resource type="Resource" id="Resource_evsdv"]
