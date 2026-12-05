@@ -14,7 +14,13 @@
 script = ExtResource("8_kpltb")
 team = ExtResource("9_crn2x")
 max_hp = 250.0
-armor_type = 3
+damage_multipliers = Dictionary[int, float]({
+0: 0.25,
+1: 1.0,
+2: 0.5,
+3: 0.25,
+4: 2.0
+})
 classed_as = 4
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
 

@@ -52,7 +52,6 @@ func setup(data: PlanetData, units_root: Node) -> void:
 		shield_nodes.append(shield)
 
 	collision_circle.radius = outer_radius()
-	update_target_class()
 	health_bar.setup(self, data.base_hp_color, data.shield_hp_color)
 
 func _process(delta: float) -> void:
@@ -97,13 +96,11 @@ func point_shield_depth(point: Vector2) -> int:
 			return shields.size() - i
 	return 0
 
-func update_target_class() -> void:
+func target_types() -> int:
 	if shields.is_empty():
-		target_types = TargetType.PLANET
-		armor_type = ArmorType.PLANET
+		return TargetType.PLANET
 	else:
-		target_types = TargetType.SHIELD
-		armor_type = ArmorType.SHIELD
+		return TargetType.SHIELD
 
 func take_damage(amount: float) -> void:
 	if not shields.is_empty():
@@ -132,7 +129,6 @@ func _remove_shield(index: int) -> void:
 	shield_node.queue_free()
 	collision_circle.set_deferred("radius", outer_radius())
 	shield_broken.emit.call_deferred(shields.size())
-	update_target_class()
 	
 	Sound.play_at(shield_die_sound, global_position, true)
 	queue_redraw()

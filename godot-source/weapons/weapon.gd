@@ -1,9 +1,19 @@
 class_name Weapon extends Resource
 
+enum DamageType {
+	GUN     = 0,
+	CANNON  = 1,
+	MISSILE = 2,
+	ROCKET  = 3,
+	DROPPOD = 4,
+}
+
+@export var damage      := 10.0
+@export var damage_type := DamageType.GUN
+@export var fire_rate   := 0.5
+@export var range       := 50.0
+@export var shield_pen  := 0
 @export var payload: Payload
-@export var range := 50.0
-@export var base_cooldown := 2.0
-@export var shield_pen := 0
 
 var cooldown: float
 var unit: Unit
@@ -12,7 +22,7 @@ var unit: Unit
 var preferred_targets: int = 0xFFFFFF
 
 func is_preferred(target: Targetable) -> bool:
-	return (target.target_types & preferred_targets) != 0
+	return (target.target_types() & preferred_targets) != 0
 
 func can_pen_shield(target: Targetable) -> bool:
 	if not unit.planet or not is_instance_valid(unit.planet):
@@ -22,7 +32,9 @@ func can_pen_shield(target: Targetable) -> bool:
 
 func setup(unit: Unit) -> void:
 	self.unit = unit
-	cooldown = randf() * base_cooldown
+	payload.damage = damage
+	payload.damage_type = damage_type
+	cooldown = randf() / fire_rate
 
 func tick(delta: float) -> void:
 	cooldown -= delta
@@ -32,7 +44,7 @@ func can_fire() -> bool:
 
 func fire() -> void:
 	var variance := 1 + randf_range(-1, 1) * Config.cooldown_variance
-	cooldown = base_cooldown * variance
+	cooldown = variance / fire_rate
 	if is_instance_valid(unit.target):
 		_fire()
 

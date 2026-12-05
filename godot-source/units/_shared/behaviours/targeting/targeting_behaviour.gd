@@ -48,7 +48,7 @@ func find_best() -> Targetable:
 		
 		dist_2 *= 1 + randf_range(-noise, 2 * noise)
 		if unit.weapon.payload:
-			var damage_mult := Payload.damage_mult(node.armor_type, unit.weapon.payload.damage_type)
+			var damage_mult := node.damage_mult(unit.weapon.damage_type)
 			dist_2 /= damage_mult * damage_mult
 		
 		if (preferred and not best_preferred) or (preferred == best_preferred and dist_2 < best_dist_2):

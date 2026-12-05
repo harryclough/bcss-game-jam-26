@@ -4,9 +4,9 @@ signal damaged(amount: float)
 signal died(t: Targetable)
 
 var hp: float
+var data: TargetData
+
 var team: TeamData
-var target_types: int = 0
-var armor_type: ArmorType = ArmorType.NONE
 var targetable := true
 
 enum TargetType {
@@ -17,19 +17,13 @@ enum TargetType {
 	SHIELD_GEN = 1 << 4,  # 16
 }
 
-enum ArmorType {
-	NONE,
-	SMALL_SHIP,
-	PLATFORM,
-	PLANET,
-	SHIELD,
-}
-
 func setup_target_data(target_data: TargetData) -> void:
 	hp = target_data.max_hp
 	team = target_data.team
-	target_types = target_data.classed_as
-	armor_type = target_data.armor_type
+	data = target_data
+
+func damage_mult(type: Weapon.DamageType) -> float:
+	return data.damage_multipliers.get(type, 1.0)
 
 func take_damage(amount: float) -> void:
 	if hp <= 0:
@@ -42,6 +36,9 @@ func take_damage(amount: float) -> void:
 
 func is_targetable() -> bool:
 	return targetable
+
+func target_types() -> int:
+	return data.classed_as
 
 func kill() -> void:
 	died.emit(self)

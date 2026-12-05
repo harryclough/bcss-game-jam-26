@@ -24,7 +24,7 @@ func _ready() -> void:
 	popover.hide()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+	if event.is_action_pressed("pause"):
 		toggle_pause()
 
 func toggle_pause() -> void:

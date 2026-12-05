@@ -8,6 +8,8 @@ class_name PlanetData extends Resource
 @export var planet_die_sound: AudioStream
 
 @export_category("Shields")
+@export var shield_dmg_mults: Dictionary[Weapon.DamageType, float]
+
 @export var shield_scene: PackedScene
 @export var shield_sprite_radius: float = 336
 @export var generator_unit: UnitData

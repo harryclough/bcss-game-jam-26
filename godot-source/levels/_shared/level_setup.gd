@@ -40,7 +40,7 @@ func _on_victory(_t: Targetable) -> void:
 	victory_node.victory()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		placer.place()
-	if event is InputEventKey and event.pressed and event.keycode == KEY_TAB:
+	if event.is_action_pressed("next_selection"):
 		placer.next()
+	if event.is_action_pressed("place"):
+		placer.place()

@@ -24,8 +24,8 @@ func _on_planet_die(_t: Targetable) -> void:
 func _on_shield_break(remaining: int) -> void:
 	if remaining == 0:
 		if unit.weapon:
-			unit.weapon.base_cooldown /= Config.ground_cdr_boost
-			unit.weapon.cooldown /= Config.ground_cdr_boost
+			unit.weapon.fire_rate /= Config.ground_fire_rate_boost
+			unit.weapon.cooldown /= Config.ground_fire_rate_boost
 
 func _on_state(_state: StringName) -> void:
 	pass

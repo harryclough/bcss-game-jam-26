@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://dfsx2l4kf4q27" path="res://units/attacker/light_laser/red_light_laser_data.tres" id="2_qebgf"]
 [ext_resource type="Resource" uid="uid://bed18ubw3xwuk" path="res://units/attacker/light_missile/red_light_missile_data.tres" id="3_507c3"]
 [ext_resource type="Resource" uid="uid://k7qxanfuwclm" path="res://units/attacker/dropship/red_dropship_data.tres" id="4_orebp"]
-[ext_resource type="Resource" uid="uid://ftds02xlkxud" path="res://units/attacker/rocket/red_rocket_placeable.tres" id="6_38c3g"]
+[ext_resource type="Resource" uid="uid://ftds02xlkxud" path="res://units/attacker/rocket/red_rocket_placeable_data.tres" id="6_38c3g"]
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://units/teams/player_team.tres" id="6_levy4"]
 [ext_resource type="Resource" uid="uid://5462vk36c2s2" path="res://units/attacker/heavy_laser/red_heavy_laser_data.tres" id="6_qebgf"]
 [ext_resource type="Script" uid="uid://dqdxform8tn2g" path="res://levels/_shared/player_data.gd" id="7_vywhm"]
