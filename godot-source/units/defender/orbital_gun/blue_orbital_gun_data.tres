@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://ctl2tvisi4cdr"]
+
+[ext_resource type="PackedScene" uid="uid://0c0oxx244fo1" path="res://units/defender/orbital_gun/blue_orbital_gun_body.tscn" id="1_vn8od"]
+[ext_resource type="Script" uid="uid://bq651dodkekh3" path="res://units/_shared/behaviours/movement/orbit_movement.gd" id="2_fvomg"]
+[ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://units/_shared/unit_data.gd" id="3_77k87"]
+[ext_resource type="AudioStream" uid="uid://dpdxoswkjc6pr" path="res://audio/streams/weapons/blue_light_gun_fire.tres" id="4_vn8od"]
+[ext_resource type="AudioStream" uid="uid://b5exdcatduv5l" path="res://audio/streams/deaths/blue_orbital_death.tres" id="5_klg55"]
+[ext_resource type="Script" uid="uid://dawt4nlrfdrbt" path="res://units/_shared/unit_audio_data.gd" id="6_tike7"]
+[ext_resource type="Resource" uid="uid://b8d8po181pitw" path="res://units/armor/platform.tres" id="7_l0lim"]
+[ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="8_wegd6"]
+[ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://units/teams/enemy_team.tres" id="9_pi71u"]
+[ext_resource type="Script" uid="uid://bcfugb5pm1642" path="res://units/_shared/behaviours/targeting/in_range_targeting.gd" id="10_e8hsj"]
+[ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://weapons/payload.gd" id="11_nb03w"]
+[ext_resource type="Script" uid="uid://d045avau7xf1i" path="res://weapons/direct_weapon.gd" id="12_spt6w"]
+
+[sub_resource type="Resource" id="Resource_mxugv"]
+script = ExtResource("2_fvomg")
+combat_slow_factor = 0.15
+speed = 60.0
+metadata/_custom_type_script = "uid://bq651dodkekh3"
+
+[sub_resource type="Resource" id="Resource_sucd7"]
+script = ExtResource("6_tike7")
+attack = ExtResource("4_vn8od")
+die = ExtResource("5_klg55")
+metadata/_custom_type_script = "uid://dawt4nlrfdrbt"
+
+[sub_resource type="Resource" id="Resource_cvijx"]
+script = ExtResource("8_wegd6")
+team = ExtResource("9_pi71u")
+max_hp = 120.0
+armor = ExtResource("7_l0lim")
+classed_as = 2
+metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
+
+[sub_resource type="Resource" id="Resource_wfig3"]
+script = ExtResource("10_e8hsj")
+metadata/_custom_type_script = "uid://bcfugb5pm1642"
+
+[sub_resource type="Resource" id="Resource_7pxor"]
+script = ExtResource("11_nb03w")
+metadata/_custom_type_script = "uid://8t7vt1afkrw8"
+
+[sub_resource type="Resource" id="Resource_cvypa"]
+script = ExtResource("12_spt6w")
+fire_rate = 2.5
+range = 100.0
+payload = SubResource("Resource_7pxor")
+preferred_targets = 16777185
+metadata/_custom_type_script = "uid://d045avau7xf1i"
+
+[resource]
+script = ExtResource("3_77k87")
+body_scene = ExtResource("1_vn8od")
+target_data = SubResource("Resource_cvijx")
+sounds = SubResource("Resource_sucd7")
+weapon = SubResource("Resource_cvypa")
+targeting = SubResource("Resource_wfig3")
+movement = SubResource("Resource_mxugv")
+size = 1.5
+metadata/_custom_type_script = "uid://bkbjo3ofthl2r"

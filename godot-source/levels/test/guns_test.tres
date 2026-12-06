@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://bms8ovonyve4y"]
+
+[ext_resource type="Script" uid="uid://d4nyamf0u0771" path="res://levels/_shared/enemy_placement.gd" id="1_c70tb"]
+[ext_resource type="Resource" uid="uid://ctl2tvisi4cdr" path="res://units/defender/orbital_gun/blue_orbital_gun_data.tres" id="2_4bw8v"]
+[ext_resource type="Script" uid="uid://jspvolwilg2f" path="res://levels/_shared/radial_enemy_placement.gd" id="3_pu3d2"]
+[ext_resource type="Resource" uid="uid://lne4v6jb5c1c" path="res://units/defender/orbital_cannon/blue_orbital_cannon_data.tres" id="4_hqy86"]
+[ext_resource type="Script" uid="uid://bjqjycy4ykyx3" path="res://levels/_shared/level_enemies.gd" id="5_tv2d0"]
+[ext_resource type="Resource" uid="uid://b1p624s0h5ljk" path="res://planet/presets/planet_med.tres" id="6_c70tb"]
+[ext_resource type="Resource" uid="uid://bcxhqo4utjga7" path="res://units/attacker/attacker_roster.tres" id="7_v55cp"]
+[ext_resource type="Script" uid="uid://bcb1mlpgo1yte" path="res://levels/_shared/level_data.gd" id="8_3unnr"]
+
+[sub_resource type="Resource" id="Resource_1vnlp"]
+script = ExtResource("3_pu3d2")
+radius = 60
+count = 3
+enemy_data = ExtResource("2_4bw8v")
+metadata/_custom_type_script = "uid://jspvolwilg2f"
+
+[sub_resource type="Resource" id="Resource_x7e66"]
+script = ExtResource("3_pu3d2")
+radius = 120
+initial_angle = 2.0943951023931953
+count = 3
+enemy_data = ExtResource("4_hqy86")
+metadata/_custom_type_script = "uid://jspvolwilg2f"
+
+[sub_resource type="Resource" id="Resource_gdcg3"]
+script = ExtResource("5_tv2d0")
+placements = Array[ExtResource("1_c70tb")]([SubResource("Resource_1vnlp"), SubResource("Resource_x7e66")])
+metadata/_custom_type_script = "uid://bjqjycy4ykyx3"
+
+[resource]
+script = ExtResource("8_3unnr")
+planet_data = ExtResource("6_c70tb")
+budget_override = 330
+player_data = ExtResource("7_v55cp")
+enemies = SubResource("Resource_gdcg3")
+metadata/_custom_type_script = "uid://bcb1mlpgo1yte"

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d4nyamf0u0771" path="res://levels/_shared/enemy_placement.gd" id="1_bn41e"]
 [ext_resource type="Resource" uid="uid://ysnpfps3mlvy" path="res://units/defender/orbital_shield_gen/blue_orbital_shield_gen_data.tres" id="2_avhg7"]
 [ext_resource type="Script" uid="uid://jspvolwilg2f" path="res://levels/_shared/radial_enemy_placement.gd" id="3_avhg7"]
-[ext_resource type="Resource" uid="uid://dq22b5fxjybia" path="res://units/defender/light_laser/blue_light_laser_data.tres" id="4_4vv1m"]
+[ext_resource type="Resource" uid="uid://dq22b5fxjybia" path="res://units/defender/light_gun/blue_light_gun_data.tres" id="4_4vv1m"]
 [ext_resource type="Script" uid="uid://bjqjycy4ykyx3" path="res://levels/_shared/level_enemies.gd" id="5_kliag"]
 [ext_resource type="Resource" uid="uid://dg2xd3uc81qm6" path="res://units/defender/light_missile/blue_light_missile_data.tres" id="5_ubfd5"]
 [ext_resource type="Resource" uid="uid://b75v2gnvyx3vf" path="res://units/defender/ground_missile/blue_ground_missile_data.tres" id="6_6ato0"]

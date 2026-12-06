@@ -1,263 +1,64 @@
 # Rename list for tools/rename.py: one "old -> new" per line, paths relative to godot-source/.
 # "DELETE path" removes a file. Text after " #" is a comment; comment out anything you don't want.
 # Companion files (.gd.uid, .png.import) move automatically, and every res:// path is rewritten.
+# Paths starting ../art/ are the Aseprite sources outside the Godot project (moved, nothing to rewrite).
 #
-# Scheme: <team>_<chassis>_<weapon>_<kind>
-#   team:  red (attacker) / blue (defender)
-#   kind:  _data.tres  _body.tscn  _frames.tres  _projectile.tscn  _projectile_frames.tres
-#   rocket = unguided (collider projectile), missile = guided (homing projectile)
+# Weapon renames: light laser -> light gun, heavy/orbital laser -> cannon.
+# ground_laser is commented out (not decided yet); uncomment to rename it to ground_gun.
 
-# ---------------------------------------------------------------- attackers
+# ---------------------------------------------------------------- light_laser -> light_gun
+units/attacker/light_laser/red_light_laser_body.tscn    -> units/attacker/light_gun/red_light_gun_body.tscn
+units/attacker/light_laser/red_light_laser_data.tres    -> units/attacker/light_gun/red_light_gun_data.tres
+units/attacker/light_laser/red_light_laser_frames.tres  -> units/attacker/light_gun/red_light_gun_frames.tres
+units/defender/light_laser/blue_light_laser_body.tscn   -> units/defender/light_gun/blue_light_gun_body.tscn
+units/defender/light_laser/blue_light_laser_data.tres   -> units/defender/light_gun/blue_light_gun_data.tres
+units/defender/light_laser/blue_light_laser_frames.tres -> units/defender/light_gun/blue_light_gun_frames.tres
+../art/blue_light_laser_attack.aseprite                 -> ../art/blue_light_gun_attack.aseprite
+../art/blue_light_laser_die.aseprite                    -> ../art/blue_light_gun_die.aseprite
+../art/blue_light_laser_idle.aseprite                   -> ../art/blue_light_gun_idle.aseprite
+../art/red_light_laser_attack.aseprite                  -> ../art/red_light_gun_attack.aseprite
+../art/red_light_laser_die.aseprite                     -> ../art/red_light_gun_die.aseprite
+../art/red_light_laser_idle.aseprite                    -> ../art/red_light_gun_idle.aseprite
+audio/streams/weapons/blue_light_laser_fire.tres        -> audio/streams/weapons/blue_light_gun_fire.tres
+audio/streams/weapons/red_light_laser_fire.tres         -> audio/streams/weapons/red_light_gun_fire.tres
+spritesheets/blue_light_laser_attack.png                -> spritesheets/blue_light_gun_attack.png
+spritesheets/blue_light_laser_die.png                   -> spritesheets/blue_light_gun_die.png
+spritesheets/blue_light_laser_idle.png                  -> spritesheets/blue_light_gun_idle.png
+spritesheets/red_light_laser_attack.png                 -> spritesheets/red_light_gun_attack.png
+spritesheets/red_light_laser_die.png                    -> spritesheets/red_light_gun_die.png
+spritesheets/red_light_laser_idle.png                   -> spritesheets/red_light_gun_idle.png
 
-units/attacker/dropship/Red_Dropship.tres                -> units/attacker/dropship/red_dropship_frames.tres
-units/attacker/dropship/red_droppod_homing.tscn          -> units/attacker/dropship/red_droppod_projectile.tscn
-units/attacker/dropship/Red_Droppod.tres                 -> units/attacker/dropship/red_droppod_projectile_frames.tres
+# ---------------------------------------------------------------- heavy_laser -> heavy_cannon
+units/attacker/heavy_laser/red_heavy_laser_body.tscn   -> units/attacker/heavy_cannon/red_heavy_cannon_body.tscn
+units/attacker/heavy_laser/red_heavy_laser_data.tres   -> units/attacker/heavy_cannon/red_heavy_cannon_data.tres
+units/attacker/heavy_laser/red_heavy_laser_frames.tres -> units/attacker/heavy_cannon/red_heavy_cannon_frames.tres
+../art/red_heavy_laser_die.aseprite                    -> ../art/red_heavy_cannon_die.aseprite
+../art/red_heavy_laser_idle.aseprite                   -> ../art/red_heavy_cannon_idle.aseprite
+audio/streams/weapons/red_heavy_laser_fire.tres        -> audio/streams/weapons/red_heavy_cannon_fire.tres
+spritesheets/red_heavy_laser_attack.png                -> spritesheets/red_heavy_cannon_attack.png
+spritesheets/red_heavy_laser_die.png                   -> spritesheets/red_heavy_cannon_die.png
+spritesheets/red_heavy_laser_idle.png                  -> spritesheets/red_heavy_cannon_idle.png
 
-units/attacker/heavy_laser/Red_LargeShip_Laser.tres      -> units/attacker/heavy_laser/red_heavy_laser_frames.tres
-units/attacker/heavy_laser/red_largeship_laser_body.tscn -> units/attacker/heavy_laser/red_heavy_laser_body.tscn
-units/attacker/heavy_laser/red_largeship_laser_data.tres -> units/attacker/heavy_laser/red_heavy_laser_data.tres
+# ---------------------------------------------------------------- orbital_laser -> orbital_cannon
+units/defender/orbital_laser/blue_orbital_laser_body.tscn   -> units/defender/orbital_cannon/blue_orbital_cannon_body.tscn
+units/defender/orbital_laser/blue_orbital_laser_data.tres   -> units/defender/orbital_cannon/blue_orbital_cannon_data.tres
+units/defender/orbital_laser/blue_orbital_laser_frames.tres -> units/defender/orbital_cannon/blue_orbital_cannon_frames.tres
+../art/blue_orbital_laser.aseprite                          -> ../art/blue_orbital_cannon.aseprite
+../art/blue_orbital_laser_attack.aseprite                   -> ../art/blue_orbital_cannon_attack.aseprite
+../art/blue_orbital_laser_die.aseprite                      -> ../art/blue_orbital_cannon_die.aseprite
+../art/blue_orbital_laser_idle.aseprite                     -> ../art/blue_orbital_cannon_idle.aseprite
+audio/streams/weapons/blue_orbital_laser_fire.tres          -> audio/streams/weapons/blue_orbital_cannon_fire.tres
+spritesheets/blue_orbital_laser_attack.png                  -> spritesheets/blue_orbital_cannon_attack.png
+spritesheets/blue_orbital_laser_die.png                     -> spritesheets/blue_orbital_cannon_die.png
+spritesheets/blue_orbital_laser_idle.png                    -> spritesheets/blue_orbital_cannon_idle.png
 
-units/attacker/light_laser/Red_Fighter_laser.tres        -> units/attacker/light_laser/red_light_laser_frames.tres
-units/attacker/light_laser/red_fighter_laser_body.tscn   -> units/attacker/light_laser/red_light_laser_body.tscn
-units/attacker/light_laser/red_fighter_laser_data.tres   -> units/attacker/light_laser/red_light_laser_data.tres
-
-units/attacker/light_missile/Red_Fighter_Rocket.tres      -> units/attacker/light_missile/red_light_missile_frames.tres
-units/attacker/light_missile/red_fighter_rocket_body.tscn -> units/attacker/light_missile/red_light_missile_body.tscn
-units/attacker/light_missile/red_fighter_rocket_data.tres -> units/attacker/light_missile/red_light_missile_data.tres
-# Homing, so a missile. Its frames are only used here, so they move out of attacker/_shared/ (which is then empty).
-units/attacker/light_missile/red_rocket_body.tscn        -> units/attacker/light_missile/red_light_missile_projectile.tscn
-units/attacker/_shared/Red_Rocket.tres                   -> units/attacker/light_missile/red_light_missile_projectile_frames.tres
-
-# The placeable torpedo: unguided, so a rocket.
-units/attacker/rocket/Red_Missile.tres                   -> units/attacker/rocket/red_rocket_frames.tres
-units/attacker/rocket/red_missile_collider.tscn          -> units/attacker/rocket/red_rocket_projectile.tscn
-units/attacker/rocket/red_missile_data.tres              -> units/attacker/rocket/red_rocket_data.tres
-
-# ---------------------------------------------------------------- defenders
-
-# Homing projectile shared by the three missile defenders.
-units/defender/_shared/Blue_Rocket.tres                  -> units/defender/_shared/blue_missile_projectile_frames.tres
-units/defender/_shared/blue_rocket_body.tscn             -> units/defender/_shared/blue_missile_projectile.tscn
-
-units/defender/ground_laser/Blue_Ground_Laser.tres       -> units/defender/ground_laser/blue_ground_laser_frames.tres
-
-units/defender/ground_missile/Blue_ground_rocket.tres       -> units/defender/ground_missile/blue_ground_missile_frames.tres
-units/defender/ground_missile/Blue_ground_rocket_body.tscn  -> units/defender/ground_missile/blue_ground_missile_body.tscn
-units/defender/ground_missile/blue_ground_rocket_data.tres  -> units/defender/ground_missile/blue_ground_missile_data.tres
-
-# Folder spelling unified to shield_gen.
-units/defender/ground_shieldgen/Blue_Ground_Shield_Gen.tres      -> units/defender/ground_shield_gen/blue_ground_shield_gen_frames.tres
-units/defender/ground_shieldgen/Blue_ground_shield_gen_body.tscn -> units/defender/ground_shield_gen/blue_ground_shield_gen_body.tscn
-units/defender/ground_shieldgen/blue_ground_shield_gen_data.tres -> units/defender/ground_shield_gen/blue_ground_shield_gen_data.tres
-
-units/defender/light_laser/Blue_Fighter_Laser.tres       -> units/defender/light_laser/blue_light_laser_frames.tres
-units/defender/light_laser/blue_fighter_laser_body.tscn  -> units/defender/light_laser/blue_light_laser_body.tscn
-units/defender/light_laser/blue_fighter_laser_data.tres  -> units/defender/light_laser/blue_light_laser_data.tres
-
-units/defender/light_missile/Blue_Fighter_Rocket.tres      -> units/defender/light_missile/blue_light_missile_frames.tres
-units/defender/light_missile/blue_fighter_rocket_body.tscn -> units/defender/light_missile/blue_light_missile_body.tscn
-units/defender/light_missile/blue_fighter_rocket_data.tres -> units/defender/light_missile/blue_light_missile_data.tres
-
-units/defender/orbital_laser/Blue_Orbital_Laser.tres     -> units/defender/orbital_laser/blue_orbital_laser_frames.tres
-
-units/defender/orbital_missile/Blue_Orbital_Rocket.tres       -> units/defender/orbital_missile/blue_orbital_missile_frames.tres
-units/defender/orbital_missile/blue_orbital_rocket_body.tscn  -> units/defender/orbital_missile/blue_orbital_missile_body.tscn
-units/defender/orbital_missile/blue_orbital_rocket_data.tres  -> units/defender/orbital_missile/blue_orbital_missile_data.tres
-
-units/defender/orbital_shieldgen/Blue_Orbital_Shield_Gen.tres       -> units/defender/orbital_shield_gen/blue_orbital_shield_gen_frames.tres
-units/defender/orbital_shieldgen/blue_orbital_shield_gen_body.tscn  -> units/defender/orbital_shield_gen/blue_orbital_shield_gen_body.tscn
-units/defender/orbital_shieldgen/blue_orbital_shield_gen_data.tres  -> units/defender/orbital_shield_gen/blue_orbital_shield_gen_data.tres
-
-# ---------------------------------------------------------------- levels & scripts
-
-levels/tutorials/level_tut_1.tscn  -> levels/tutorials/tutorial_1.tscn
-levels/tutorials/level_tut_2.tscn  -> levels/tutorials/tutorial_2.tscn
-levels/tutorials/level_tut_3.tscn  -> levels/tutorials/tutorial_3.tscn
-levels/tutorials/tutorial_1.tres   -> levels/tutorials/tutorial_1_data.tres
-levels/tutorials/tutorial_2.tres   -> levels/tutorials/tutorial_2_data.tres
-levels/tutorials/tutorial_3.tres   -> levels/tutorials/tutorial_3_data.tres
-
-units/_shared/behaviours/targeting/no_targetting.gd -> units/_shared/behaviours/targeting/no_targeting.gd
-# Base class of UnitData and ProjectileData, so it fits units/_shared better. Optional.
-levels/_shared/placeable.gd -> units/_shared/placeable.gd
-
-# ---------------------------------------------------------------- audio streams
-# Grouped by event; named <who>_<event>. Shared sounds have no team prefix.
-
-audio/streams/player_laser.tres          -> audio/streams/weapons/red_light_laser_fire.tres
-audio/streams/player_big_laser.tres      -> audio/streams/weapons/red_heavy_laser_fire.tres
-audio/streams/enemy_ship_laser.tres      -> audio/streams/weapons/blue_light_laser_fire.tres
-audio/streams/enemy_platform_laser.tres  -> audio/streams/weapons/blue_orbital_laser_fire.tres
-audio/streams/missile_launch.tres        -> audio/streams/weapons/missile_launch.tres
-
-audio/streams/player_missile_impact.tres -> audio/streams/impacts/red_missile_impact.tres
-audio/streams/enemy_missile_impact.tres  -> audio/streams/impacts/blue_missile_impact.tres
-
-audio/streams/player_ship_die.tres       -> audio/streams/deaths/red_light_death.tres
-audio/streams/play_bigship_die.tres      -> audio/streams/deaths/red_heavy_death.tres
-audio/streams/enemy_ship_die.tres        -> audio/streams/deaths/blue_light_death.tres
-audio/streams/enemy_platform_die.tres    -> audio/streams/deaths/blue_orbital_death.tres
-audio/streams/shield_gen_die.tres        -> audio/streams/deaths/blue_shield_gen_death.tres
-audio/streams/planet_die.tres            -> audio/streams/deaths/planet_death.tres
-audio/streams/shield_die.tres            -> audio/streams/deaths/planet_shield_death.tres
-
-# ---------------------------------------------------------------- sprite sheets
-# <team>_<unit>_<animation>.png, using the animation names from Unit.STATE_* (idle, move, attack, die).
-# NOTE: Aseprite will still export the old names unless you also rename the sources in art/.
-
-spritesheets/Attackers-dropship-idle-Sheet.png      -> spritesheets/red_dropship_idle.png
-spritesheets/Attackers-dropship-attack-Sheet.png    -> spritesheets/red_dropship_attack.png
-spritesheets/Attackers-dropship-death-Sheet.png     -> spritesheets/red_dropship_die.png
-spritesheets/Attacker- Droppod-idle-Sheet.png       -> spritesheets/red_droppod_idle.png
-spritesheets/Attacker- Droppod-die-Sheet.png        -> spritesheets/red_droppod_die.png
-
-spritesheets/Attacker-Bombarbment-idle-Sheet.png    -> spritesheets/red_heavy_laser_idle.png
-spritesheets/Attacker-Bombarbment-firing-Sheet.png  -> spritesheets/red_heavy_laser_attack.png
-spritesheets/Attacker-Bombarbment-v2-death-Sheet.png -> spritesheets/red_heavy_laser_die.png
-
-spritesheets/attacker - fighter - laser-Sheet.png        -> spritesheets/red_light_laser_idle.png
-spritesheets/attacker - fighter - laser-firing-Sheet.png -> spritesheets/red_light_laser_attack.png
-spritesheets/attacker - fighter - laser-death-Sheet.png  -> spritesheets/red_light_laser_die.png
-
-spritesheets/attacker- fighter-rockets-idol-Sheet.png    -> spritesheets/red_light_missile_idle.png
-spritesheets/attacker- fighter-rockets-firing-Sheet.png  -> spritesheets/red_light_missile_attack.png
-spritesheets/attacker- fighter-rockets-death-Sheet.png   -> spritesheets/red_light_missile_die.png
-spritesheets/Attacker-missile-moving-Sheet.png           -> spritesheets/red_light_missile_projectile_move.png
-spritesheets/Attacker-missile-death-Sheet.png            -> spritesheets/red_light_missile_projectile_die.png
-
-spritesheets/missile-idle-Sheet.png                 -> spritesheets/red_rocket_idle.png
-spritesheets/missile-death-Sheet.png                -> spritesheets/red_rocket_die.png
-
-spritesheets/Defender- fighter - laser-idle-Sheet.png   -> spritesheets/blue_light_laser_idle.png
-spritesheets/Defender- fighter - laser-firing-Sheet.png -> spritesheets/blue_light_laser_attack.png
-spritesheets/Defender - fighter - laser-death-Sheet.png -> spritesheets/blue_light_laser_die.png
-
-spritesheets/Defender- fighter-rockets-idol-Sheet.png   -> spritesheets/blue_light_missile_idle.png
-spritesheets/Defender- fighter-rockets-firing-Sheet.png -> spritesheets/blue_light_missile_attack.png
-spritesheets/Defender- fighter-rockets-death-Sheet.png  -> spritesheets/blue_light_missile_die.png
-
-spritesheets/Defender-ground-laser-idle-Sheet.png   -> spritesheets/blue_ground_laser_idle.png
-spritesheets/Defender-ground-laser-firing-Sheet.png -> spritesheets/blue_ground_laser_attack.png
-spritesheets/Defender-ground-laser-death-Sheet.png  -> spritesheets/blue_ground_laser_die.png
-
-spritesheets/Defender-ground-missile-idle-Sheet.png   -> spritesheets/blue_ground_missile_idle.png
-spritesheets/Defender-ground-missile-firing-Sheet.png -> spritesheets/blue_ground_missile_attack.png
-spritesheets/Defender-ground-missile-death-Sheet.png  -> spritesheets/blue_ground_missile_die.png
-
-spritesheets/Defender-Ground-Shield Gen- idle-Sheet.png  -> spritesheets/blue_ground_shield_gen_idle.png
-spritesheets/Defender-Ground-Shield Gen-death-Sheet.png  -> spritesheets/blue_ground_shield_gen_die.png
-
-spritesheets/efender-platform-laser-ideal-Sheet.png      -> spritesheets/blue_orbital_laser_idle.png
-spritesheets/Defender-platform-laser-firing-Sheet.png    -> spritesheets/blue_orbital_laser_attack.png
-spritesheets/Defender-platform-laser-death-Sheet.png     -> spritesheets/blue_orbital_laser_die.png
-
-spritesheets/platform-missile-idle-Sheet.png        -> spritesheets/blue_orbital_missile_idle.png
-spritesheets/platform-missile-firing-Sheet.png      -> spritesheets/blue_orbital_missile_attack.png
-spritesheets/platform-missile-death-Sheet.png       -> spritesheets/blue_orbital_missile_die.png
-
-spritesheets/Defender-platform-shield gen-idle-Sheet.png  -> spritesheets/blue_orbital_shield_gen_idle.png
-spritesheets/Defender-platform-shield gen-death-Sheet.png -> spritesheets/blue_orbital_shield_gen_die.png
-
-spritesheets/Defender-missile-moving-Sheet.png      -> spritesheets/blue_missile_projectile_move.png
-spritesheets/Defender-missile-death-Sheet.png       -> spritesheets/blue_missile_projectile_die.png
-
-spritesheets/new planet fix.png                     -> spritesheets/planet.png
-spritesheets/Shield Layer-idle-Sheet.png            -> spritesheets/planet_shield_idle.png
-spritesheets/Shield Layer-death-Sheet.png           -> spritesheets/planet_shield_die.png
-
-spritesheets/Button-idle.png                        -> spritesheets/ui_button_idle.png
-spritesheets/Button-pressed.png                     -> spritesheets/ui_button_pressed.png
-
-# ---------------------------------------------------------------- deleted: nothing references these
-# Their Aseprite sources are kept (moved to art/old/ below), so they can be re-exported if needed.
-
-DELETE spritesheets/Attacker- Droppod-moving-Sheet.png
-DELETE spritesheets/Attacker-Bombarbment-death-Sheet.png
-DELETE spritesheets/Defender-ground-laser-ideal-Sheet.png
-DELETE spritesheets/platform-laser-firing-Sheet.png
-DELETE spritesheets/platform-laser-ideal-Sheet.png
-DELETE spritesheets/missile-moving-sheet.png
-DELETE spritesheets/missile.png
-# shield.tscn has its own embedded copy of these frames.
-DELETE planet/art/Blue_ShieldLayer.tres
-# planet.tscn and main_menu.tscn use the planet sheet directly.
-DELETE planet/art/planet_sprite.tres
-DELETE ui/art/Button.tres
-
-# ---------------------------------------------------------------- aseprite sources (outside Godot)
-# Paths are still relative to godot-source/, hence the ../art/ prefix.
-# Single-animation sources match their sheet name. Multi-animation sources (several tags in one
-# file) drop the animation. Lines ending in "?" are guesses about which source makes which sheet: check them.
-
-../art/Attackers-dropship-idle.aseprite        -> ../art/red_dropship_idle.aseprite
-../art/Attackers-dropship-attack.aseprite      -> ../art/red_dropship_attack.aseprite
-../art/Attackers-dropship-death.aseprite       -> ../art/red_dropship_die.aseprite
-../art/Attacker- Droppod.aseprite              -> ../art/red_droppod_idle.aseprite
-../art/Attacker- Droppod-die.aseprite          -> ../art/red_droppod_die.aseprite
-
-../art/Attacker-Bombarbment-idle.aseprite      -> ../art/red_heavy_laser_idle.aseprite
-../art/Attacker-Bombarbment-v2-death.aseprite  -> ../art/red_heavy_laser_die.aseprite
-../art/Attacker-Bombarbment-death.aseprite     -> ../art/old/red_heavy_laser_die_v1.aseprite
-
-../art/attacker - fighter - laser.aseprite        -> ../art/red_light_laser_idle.aseprite
-../art/attacker - fighter - laser-firing.aseprite -> ../art/red_light_laser_attack.aseprite
-../art/attacker - fighter - laser-death.aseprite  -> ../art/red_light_laser_die.aseprite
-
-../art/attacker- fighter-rockets.aseprite         -> ../art/red_light_missile.aseprite
-../art/attacker- fighter-rockets-idol.aseprite    -> ../art/red_light_missile_idle.aseprite
-../art/attacker- fighter-rockets-firing.aseprite  -> ../art/red_light_missile_attack.aseprite
-../art/attacker- fighter-rockets-death.aseprite   -> ../art/red_light_missile_die.aseprite
-../art/Attacker-missile-moving.aseprite           -> ../art/red_light_missile_projectile_move.aseprite
-../art/Attacker-missile-death.aseprite            -> ../art/red_light_missile_projectile_die.aseprite
-
-../art/missile.aseprite                        -> ../art/red_rocket_idle.aseprite
-../art/missile-death.aseprite                  -> ../art/red_rocket_die.aseprite
-
-../art/Defender- fighter - laser-idle.aseprite   -> ../art/blue_light_laser_idle.aseprite
-../art/Defender- fighter - laser-firing.aseprite -> ../art/blue_light_laser_attack.aseprite
-../art/Defender - fighter - laser-death.aseprite -> ../art/blue_light_laser_die.aseprite
-
-../art/Defender- fighter-rockets-idol.aseprite   -> ../art/blue_light_missile_idle.aseprite
-../art/Defender- fighter-rockets-firing.aseprite -> ../art/blue_light_missile_attack.aseprite
-../art/Defender- fighter-rockets-death.aseprite  -> ../art/blue_light_missile_die.aseprite
-
-../art/Defender-ground-laser-idle.aseprite     -> ../art/blue_ground_laser_idle.aseprite
-../art/Defender-ground-laser-firing.aseprite   -> ../art/blue_ground_laser_attack.aseprite
-../art/Defender-ground-laser-death.aseprite    -> ../art/blue_ground_laser_die.aseprite
-
-../art/Defender-ground-missile-idle.aseprite   -> ../art/blue_ground_missile_idle.aseprite
-../art/Defender-ground-missile-firing.aseprite -> ../art/blue_ground_missile_attack.aseprite
-../art/Defender-ground-missile-death.aseprite  -> ../art/blue_ground_missile_die.aseprite
-
-../art/Defender-Ground-Shield Gen- idle.aseprite -> ../art/blue_ground_shield_gen_idle.aseprite
-../art/Defender-Ground-Shield Gen-death.aseprite -> ../art/blue_ground_shield_gen_die.aseprite
-
-../art/platform-laser-ideal.aseprite           -> ../art/blue_orbital_laser_idle.aseprite
-../art/platform-laser-firing.aseprite          -> ../art/blue_orbital_laser_attack.aseprite 
-../art/Defender-platform-laser-death.aseprite  -> ../art/blue_orbital_laser_die.aseprite
-../art/platform-laser.aseprite                 -> ../art/blue_orbital_laser.aseprite
-../art/platform.aseprite                       -> ../art/blue_orbital_platform.aseprite
-
-../art/platform-missile-idle.aseprite          -> ../art/blue_orbital_missile_idle.aseprite
-../art/platform-missile-firing.aseprite        -> ../art/blue_orbital_missile_attack.aseprite
-../art/platform-missile-death.aseprite         -> ../art/blue_orbital_missile_die.aseprite
-
-../art/Defender-platform-shield gen-idle.aseprite  -> ../art/blue_orbital_shield_gen_idle.aseprite
-../art/Defender-platform-shield gen-death.aseprite -> ../art/blue_orbital_shield_gen_die.aseprite
-
-../art/Defender-missile-moving.aseprite        -> ../art/blue_missile_projectile_move.aseprite
-../art/Defender-missile-death.aseprite         -> ../art/blue_missile_projectile_die.aseprite
-../art/Defender-missile-death-Sheet.aseprite   -> ../art/old/blue_missile_projectile_die_sheet.aseprite
-
-../art/new planet fix.aseprite                 -> ../art/planet.aseprite
-../art/Shield Layer.aseprite                   -> ../art/planet_shield.aseprite
-../art/Shield Layer-idle.aseprite              -> ../art/planet_shield_idle.aseprite
-../art/Shield Layer-death.aseprite             -> ../art/planet_shield_die.aseprite
-
-../art/Button.aseprite                         -> ../art/ui_button_idle.aseprite
-../art/Button-pressed.aseprite                 -> ../art/ui_button_pressed.aseprite
-
-../art/colour pallet.aseprite                  -> ../art/palette.aseprite
-../art/test.aseprite                           -> ../art/old/test.aseprite
-../palnet green.aseprite                       -> ../art/old/planet_green.aseprite
-../art/old/palnet green.png                    -> ../art/old/planet_green.png
+# ---------------------------------------------------------------- ground_laser -> ground_gun
+# units/defender/ground_laser/blue_ground_laser_body.tscn   -> units/defender/ground_gun/blue_ground_gun_body.tscn
+# units/defender/ground_laser/blue_ground_laser_data.tres   -> units/defender/ground_gun/blue_ground_gun_data.tres
+# units/defender/ground_laser/blue_ground_laser_frames.tres -> units/defender/ground_gun/blue_ground_gun_frames.tres
+# ../art/blue_ground_laser_attack.aseprite                  -> ../art/blue_ground_gun_attack.aseprite
+# ../art/blue_ground_laser_die.aseprite                     -> ../art/blue_ground_gun_die.aseprite
+# ../art/blue_ground_laser_idle.aseprite                    -> ../art/blue_ground_gun_idle.aseprite
+# spritesheets/blue_ground_laser_attack.png                 -> spritesheets/blue_ground_gun_attack.png
+# spritesheets/blue_ground_laser_die.png                    -> spritesheets/blue_ground_gun_die.png
+# spritesheets/blue_ground_laser_idle.png                   -> spritesheets/blue_ground_gun_idle.png

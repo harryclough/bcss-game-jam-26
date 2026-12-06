@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://0c0oxx244fo1"]
+
+[ext_resource type="PackedScene" uid="uid://dvaqrrylsh7nl" path="res://units/_shared/unit_body.tscn" id="1_rnpgf"]
+[ext_resource type="SpriteFrames" uid="uid://b68itr1jb84la" path="res://units/defender/orbital_gun/blue_orbital_gun_frames.tres" id="2_2td3h"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ah5sb"]
+radius = 14.0
+height = 28.0
+
+[node name="UnitBody" unique_id=506580141 instance=ExtResource("1_rnpgf")]
+hit_frame = 2
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1230997534]
+position = Vector2(1, -2)
+sprite_frames = ExtResource("2_2td3h")
+animation = &"attack"
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(1282907758) index="0" unique_id=708515912]
+position = Vector2(1, 2)
+shape = SubResource("CapsuleShape2D_ah5sb")
