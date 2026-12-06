@@ -17,6 +17,7 @@ var collision_circle: CircleShape2D
 var radius: float
 var shields: Array[ShieldData] = []
 var shield_nodes: Array[Node2D] = []
+var shield_armor: Armor
 
 func setup(data: PlanetData, units_root: Node) -> void:
 	# Give this planet its own shape so resizing doesn't affect others
@@ -24,6 +25,7 @@ func setup(data: PlanetData, units_root: Node) -> void:
 	collision.shape = collision_circle
 	radius = collision_circle.radius
 	rotation_speed = data.rotation_speed
+	shield_armor = data.shield_armor
 	
 	shield_die_sound = data.shield_die_sound
 	planet_die_sound = data.planet_die_sound
@@ -32,10 +34,11 @@ func setup(data: PlanetData, units_root: Node) -> void:
 	setup_target_data(data.target_data)
 
 	var shield_radius := radius
-	for template in data.shields:
-		var shield_data: ShieldData = template.duplicate()
+	for i in range(data.shields.size()):
+		var shield_data: ShieldData = data.shields[i].duplicate()
 		shield_radius += shield_data.extra_radius
 		shield_data.actual_radius = shield_radius
+		shield_data.index = i
 		shields.append(shield_data)
 
 		var shield := data.shield_scene.instantiate() as AnimatedSprite2D
@@ -49,6 +52,8 @@ func setup(data: PlanetData, units_root: Node) -> void:
 			var pos := position + gen_rad * Vector2.UP
 			var generator := data.generator_unit.spawn(self, units_root, pos, 0)
 			generator.died.connect(_on_generator_died.bind(shield_data))
+			generator.damaged.connect(func(d: float)->void: take_damage(d / 2.0))
+			shield_broken.connect(func(r: int)->void: if r <= i: _damage_generator(generator))
 		shield_nodes.append(shield)
 
 	collision_circle.radius = outer_radius()
@@ -62,6 +67,9 @@ func _draw() -> void:
 		var color := Color.AQUAMARINE
 		color.a = 0.1
 		draw_circle(position, outer_radius(), color)
+
+func damage_mult(type: Weapon.DamageType) -> float:
+	return shield_armor.mult(type) if shield_depth() > 0 else data.armor.mult(type)
 
 func rotation() -> float:
 	return body.rotation
@@ -138,3 +146,6 @@ func _on_generator_died(_generator: Targetable, shield_data: ShieldData) -> void
 	if i == -1:
 		return
 	_remove_shield(i)
+
+func _damage_generator(_generator: Targetable) -> void:
+	_generator.take_damage(_generator.data.max_hp / 2.0)

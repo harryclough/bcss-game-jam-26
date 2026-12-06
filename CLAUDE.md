@@ -27,7 +27,7 @@ A 2D strategy game made for the BCSS Game Jam 2026 and still being developed aft
 ### Layout (`godot-source/`)
 - `autoload/`: the `Game`, `Config` and `Sound` singletons.
 - `units/_shared/`: unit base code and scenes; `behaviours/movement/` and `behaviours/targeting/`.
-- `units/attacker/<unit>/`, `units/defender/<unit>/`: one folder per unit with its `_data.tres`, `_body.tscn` and `_frames.tres`, plus any projectile it fires. Projectiles used by several units go in that side's `_shared/`. Rosters and teams: `units/attacker/attacker_roster.tres`, `units/teams/`.
+- `units/attacker/<unit>/`, `units/defender/<unit>/`: one folder per unit with its `_data.tres`, `_body.tscn` and `_frames.tres`, plus any projectile it fires. Projectiles used by several units go in that side's `_shared/`. Rosters and teams: `units/attacker/attacker_roster.tres`, `units/teams/`. Shared `Armor` resources (one per armour class, no team prefix, also used by the planet): `units/armor/`.
 - `weapons/` (with `projectiles/`), `planet/` (with `presets/`), `levels/` (`_shared/` code, `campaign/`, `tutorials/`, `test/`, `_level_template.tres`), `ui/`.
 - `audio/sfx/` holds the raw `.wav` files; `audio/streams/{weapons,impacts,deaths}/` holds the streams that game data references.
 - `spritesheets/` holds the exported PNG sheets. Their Aseprite sources are in `art/` at the repo root, outside the Godot project (the editor hides `.aseprite` files, so they're easy to delete by accident).
@@ -50,16 +50,16 @@ Most content is `Resource` subclasses edited as `.tres` files in the inspector:
 - `Placeable` is the base for anything the player can place. It holds cost, size and display info. Its subclasses are `UnitData` (spawns a `Unit`) and `ProjectileData` (launches a `Projectile`). Placing one increases its `current_cost` by `cost_increase`.
 - `PlayerData` holds the player's placeables, budget and team. `TeamData` holds the team id, colours and collision layer/mask.
 - `LevelData` holds the planet (`PlanetData`), enemies (`LevelEnemies` → a list of `EnemyPlacement`, e.g. `RadialEnemies`), the player data and a budget override.
-- `TargetData` holds max hp, team, armour type and target-type flags.
+- `TargetData` holds max hp, team, an `Armor` and target-type flags. `Armor` holds per-`Weapon.DamageType` damage multipliers (missing entries count as 1.0) and is shared between units of the same armour class.
 
 ### Units and combat
-- `Targetable` (a `Node2D`) is the base for anything that can be hit. It has hp, team, a `TargetType` bitflag and an `ArmorType`, and emits the `damaged` and `died` signals. `Unit` and `Planet` both extend it.
+- `Targetable` (a `Node2D`) is the base for anything that can be hit. It has hp, team and a `TargetType` bitflag, gets its armour from its `TargetData`, and emits the `damaged` and `died` signals. `Unit` and `Planet` both extend it.
 - `Unit` is built from a `UnitData`. It duplicates its behaviour resources per instance (strategy pattern):
   - `MovementBehaviour`: `ShipMovement`, `OrbitMovement`, `GroundMovement` (attached to the planet surface) and `ShipOrbitMovement`.
   - `TargetingBehaviour`: `InRangeTargeting` and `NoTargeting`. The default target choice prefers the weapon's `preferred_targets` first, then picks the nearest target, with distance scaled by damage effectiveness.
   - `Weapon`: `DirectWeapon` (instant `Payload`) and `ProjectileWeapon` (fires `ProjectileData`). `shield_pen` controls how many shield layers it can shoot through.
   - `UnitBody` is the visual and hurtbox scene. It drives animation states (`idle`, `move`, `attack`, `die`), and its `attack_hit` signal is what actually fires the weapon.
-- `Payload` applies damage. `Payload.damage_mult(armor_type, damage_type)` is the damage-type vs armour-type effectiveness matrix.
+- `Payload` applies damage: its damage times the target armour's multiplier for its damage type. Weapons have a `damage_type` (`GUN`, `CANNON`, `MISSILE`, `ROCKET`, `DROPPOD`).
 - `Planet` has layered shields (`ShieldData`), each optionally tied to a generator unit. The outer shield takes damage before the planet itself. Breaking a shield emits `shield_broken`, which affects targeting and ground units. Destroying the planet means victory.
 - Projectiles: `ColliderProjectile` (straight line, hits via an `Area2D` hurtbox) and `HomingProjectile`.
 
@@ -71,8 +71,9 @@ Most content is `Resource` subclasses edited as `.tres` files in the inspector:
 
 ## Checking scripts
 
-Godot 4.6.2 is at `C:/Program Files/Godot/Godot.exe`. From `godot-source/`:
-- Parse/type-check one script: `"C:/Program Files/Godot/Godot.exe" --headless --path . --check-only --script res://path/to/file.gd`. This mode doesn't register autoloads, so "Identifier not found: Game/Config/Sound" errors there are expected and harmless.
+Godot 4.6.2 is at `C:/Program Files/Godot/Godot_v4.6.2-stable_win64_console.exe` (the console build, so output reaches the terminal). Other versions sit in the same folder; use 4.6.2. From `godot-source/`:
+- Check that the whole project compiles: `"C:/Program Files/Godot/Godot_v4.6.2-stable_win64_console.exe" --headless --path . --editor --quit`. This loads autoloads, so it shows the real first error. Scripts depend on each other in cycles (e.g. `Armor` → `Weapon` → targeting → `Targetable`), so one parse error makes many others fail with "Failed to compile depended scripts" or "Could not find X in the current scope". Look for the first `Parse Error` in the output, not the last symptom.
+- Parse/type-check one script: `"C:/Program Files/Godot/Godot_v4.6.2-stable_win64_console.exe" --headless --path . --check-only --script res://path/to/file.gd`. This mode doesn't register autoloads, so "Identifier not found: Game/Config/Sound" errors there are expected. Any script that depends on one using an autoload also fails here, so for most scripts use the whole-project check above.
 - Check for broken file references, e.g. after moving or renaming files (from the repo root): `python tools/check_paths.py`. It also compares against the last commit and flags external resources that became embedded (`EMBEDDED`), which happens when the editor loses a reference during a rename.
 - Scripts preload by UID (`preload("uid://...")  # file_name.tscn`), so moving files in the editor doesn't break them.
-- Smoke-test a scene: `"C:/Program Files/Godot/Godot.exe" --headless --path . res://path/to/scene.tscn --quit-after 600`. Leak messages at exit are normal with `--quit-after`.
+- Smoke-test a scene: `"C:/Program Files/Godot/Godot_v4.6.2-stable_win64_console.exe" --headless --path . res://path/to/scene.tscn --quit-after 600`. Leak messages at exit are normal with `--quit-after`.

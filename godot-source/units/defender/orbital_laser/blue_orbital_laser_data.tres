@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://b5exdcatduv5l" path="res://audio/streams/deaths/blue_orbital_death.tres" id="5_3yacs"]
 [ext_resource type="Script" uid="uid://dawt4nlrfdrbt" path="res://units/_shared/unit_audio_data.gd" id="6_nq2s7"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="7_glqau"]
+[ext_resource type="Resource" uid="uid://b8d8po181pitw" path="res://units/armor/platform.tres" id="7_y2fx2"]
 [ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://units/teams/enemy_team.tres" id="8_ti1ln"]
 [ext_resource type="Script" uid="uid://bcfugb5pm1642" path="res://units/_shared/behaviours/targeting/in_range_targeting.gd" id="9_l7kbw"]
 [ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://weapons/payload.gd" id="10_3qffb"]
@@ -28,7 +29,7 @@ metadata/_custom_type_script = "uid://dawt4nlrfdrbt"
 script = ExtResource("7_glqau")
 team = ExtResource("8_ti1ln")
 max_hp = 120.0
-armor_type = 2
+armor = ExtResource("7_y2fx2")
 classed_as = 2
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
 
@@ -38,15 +39,12 @@ metadata/_custom_type_script = "uid://bcfugb5pm1642"
 
 [sub_resource type="Resource" id="Resource_7pxor"]
 script = ExtResource("10_3qffb")
-damage = 20.0
-damage_type = 1
 metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 
 [sub_resource type="Resource" id="Resource_d4l86"]
 script = ExtResource("11_15bbb")
-payload = SubResource("Resource_7pxor")
 range = 110.0
-base_cooldown = 0.65
+payload = SubResource("Resource_7pxor")
 preferred_targets = 16777201
 metadata/_custom_type_script = "uid://d045avau7xf1i"
 

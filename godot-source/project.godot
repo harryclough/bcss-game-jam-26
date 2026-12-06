@@ -8,6 +8,10 @@
 
 config_version=5
 
+[addons]
+
+diagnostic_list/auto_refresh=true
+
 [application]
 
 config/name="Planet Attack"

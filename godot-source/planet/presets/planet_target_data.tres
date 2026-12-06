@@ -1,18 +1,13 @@
 [gd_resource type="Resource" script_class="TargetData" format=3 uid="uid://1muefmya4hml"]
 
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="1_3242i"]
+[ext_resource type="Resource" uid="uid://dda0qabfbfegy" path="res://units/armor/planet.tres" id="1_yrjb7"]
 [ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://units/teams/enemy_team.tres" id="2_me864"]
 
 [resource]
 script = ExtResource("1_3242i")
 team = ExtResource("2_me864")
 max_hp = 450.0
-damage_multipliers = Dictionary[int, float]({
-0: 0.25,
-1: 1.0,
-2: 0.5,
-3: 0.25,
-4: 2.0
-})
+armor = ExtResource("1_yrjb7")
 classed_as = 4
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"

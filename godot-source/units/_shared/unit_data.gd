@@ -4,7 +4,6 @@ class_name UnitData extends Placeable
 @export var target_data: TargetData
 @export var sounds: UnitAudioData
 
-@export_group("Combat")
 @export var weapon: Weapon
 @export var targeting: TargetingBehaviour
 @export var movement: MovementBehaviour

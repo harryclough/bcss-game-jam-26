@@ -32,6 +32,8 @@ func can_pen_shield(target: Targetable) -> bool:
 
 func setup(unit: Unit) -> void:
 	self.unit = unit
+	if not payload:
+		payload = Payload.new()
 	payload.damage = damage
 	payload.damage_type = damage_type
 	cooldown = randf() / fire_rate

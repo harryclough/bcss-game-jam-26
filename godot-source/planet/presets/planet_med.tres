@@ -5,22 +5,18 @@
 [ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://planet/planet.tscn" id="3_gy5g7"]
 [ext_resource type="Script" uid="uid://b5scbffu75uvn" path="res://planet/planet_data.gd" id="4_snk2i"]
 [ext_resource type="AudioStream" uid="uid://d4b7e8m3c4t5b" path="res://audio/streams/deaths/planet_shield_death.tres" id="5_ayk88"]
+[ext_resource type="Resource" uid="uid://d2qhxg8o11x1h" path="res://units/armor/shield.tres" id="5_q5obd"]
 [ext_resource type="PackedScene" uid="uid://32hhesvgi35f" path="res://planet/shield.tscn" id="6_suej3"]
 [ext_resource type="Script" uid="uid://b3qbkwgms1wp0" path="res://planet/shield_data.gd" id="7_ill20"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="8_esenb"]
+[ext_resource type="Resource" uid="uid://dda0qabfbfegy" path="res://units/armor/planet.tres" id="8_vnic8"]
 [ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://units/teams/enemy_team.tres" id="9_n3hv2"]
 
 [sub_resource type="Resource" id="Resource_lm4ug"]
 script = ExtResource("8_esenb")
 team = ExtResource("9_n3hv2")
-max_hp = 450.0
-damage_multipliers = Dictionary[int, float]({
-0: 0.25,
-1: 1.0,
-2: 0.5,
-3: 0.25,
-4: 2.0
-})
+max_hp = 400.0
+armor = ExtResource("8_vnic8")
 classed_as = 4
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
 
@@ -30,6 +26,7 @@ scene = ExtResource("3_gy5g7")
 target_data = SubResource("Resource_lm4ug")
 shield_die_sound = ExtResource("5_ayk88")
 planet_die_sound = ExtResource("2_yaqs8")
+shield_armor = ExtResource("5_q5obd")
 shield_scene = ExtResource("6_suej3")
 generator_unit = ExtResource("1_hgblx")
 base_hp_color = Color(0.80813736, 3.272891e-06, 7.70092e-07, 1)

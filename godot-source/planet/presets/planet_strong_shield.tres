@@ -4,23 +4,24 @@
 [ext_resource type="AudioStream" uid="uid://bxswlk40ss5l1" path="res://audio/streams/deaths/planet_death.tres" id="2_3k3uj"]
 [ext_resource type="PackedScene" uid="uid://dibv6e5i4c28h" path="res://planet/planet.tscn" id="3_j3t5p"]
 [ext_resource type="Script" uid="uid://b5scbffu75uvn" path="res://planet/planet_data.gd" id="4_1sww5"]
+[ext_resource type="Resource" uid="uid://d2qhxg8o11x1h" path="res://units/armor/shield.tres" id="5_2iwga"]
 [ext_resource type="AudioStream" uid="uid://d4b7e8m3c4t5b" path="res://audio/streams/deaths/planet_shield_death.tres" id="5_xf5il"]
 [ext_resource type="PackedScene" uid="uid://32hhesvgi35f" path="res://planet/shield.tscn" id="6_ecaa4"]
 [ext_resource type="Script" uid="uid://b3qbkwgms1wp0" path="res://planet/shield_data.gd" id="7_dabkp"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="8_2xi8g"]
+[ext_resource type="Resource" uid="uid://dda0qabfbfegy" path="res://units/armor/planet.tres" id="8_jcn2j"]
 [ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://units/teams/enemy_team.tres" id="9_df4a4"]
+
+[sub_resource type="Resource" id="Resource_2iwga"]
+script = ExtResource("7_dabkp")
+hp = 250.0
+metadata/_custom_type_script = "uid://b3qbkwgms1wp0"
 
 [sub_resource type="Resource" id="Resource_lm4ug"]
 script = ExtResource("8_2xi8g")
 team = ExtResource("9_df4a4")
-max_hp = 400.0
-damage_multipliers = Dictionary[int, float]({
-0: 0.25,
-1: 1.0,
-2: 0.5,
-3: 0.25,
-4: 2.0
-})
+max_hp = 500.0
+armor = ExtResource("8_jcn2j")
 classed_as = 4
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
 
@@ -30,8 +31,10 @@ scene = ExtResource("3_j3t5p")
 target_data = SubResource("Resource_lm4ug")
 shield_die_sound = ExtResource("5_xf5il")
 planet_die_sound = ExtResource("2_3k3uj")
+shield_armor = ExtResource("5_2iwga")
 shield_scene = ExtResource("6_ecaa4")
 generator_unit = ExtResource("1_0ner5")
+shields = Array[ExtResource("7_dabkp")]([SubResource("Resource_2iwga")])
 base_hp_color = Color(0.80813736, 3.272891e-06, 7.70092e-07, 1)
 shield_hp_color = Color(0.86116445, 0.7560202, 0, 1)
 metadata/_custom_type_script = "uid://b5scbffu75uvn"

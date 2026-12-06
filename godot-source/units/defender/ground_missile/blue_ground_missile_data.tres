@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://units/_shared/unit_data.gd" id="3_gr8sl"]
 [ext_resource type="AudioStream" uid="uid://msvh3sytiuip" path="res://audio/streams/weapons/missile_launch.tres" id="4_ist64"]
 [ext_resource type="Script" uid="uid://dawt4nlrfdrbt" path="res://units/_shared/unit_audio_data.gd" id="5_woctb"]
+[ext_resource type="Resource" uid="uid://b8d8po181pitw" path="res://units/armor/platform.tres" id="6_m6i5v"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="6_t7p1b"]
 [ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://units/teams/enemy_team.tres" id="7_23fsd"]
 [ext_resource type="Script" uid="uid://bcfugb5pm1642" path="res://units/_shared/behaviours/targeting/in_range_targeting.gd" id="8_ph48m"]
@@ -27,7 +28,7 @@ metadata/_custom_type_script = "uid://dawt4nlrfdrbt"
 script = ExtResource("6_t7p1b")
 team = ExtResource("7_23fsd")
 max_hp = 100.0
-armor_type = 2
+armor = ExtResource("6_m6i5v")
 classed_as = 2
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
 
@@ -44,16 +45,16 @@ metadata/_custom_type_script = "uid://c4p4v7ruxlhen"
 
 [sub_resource type="Resource" id="Resource_ehta6"]
 script = ExtResource("10_aqb1y")
-damage = 20.0
-damage_type = 2
 metadata/_custom_type_script = "uid://8t7vt1afkrw8"
 
 [sub_resource type="Resource" id="Resource_85jm5"]
 script = ExtResource("13_8epev")
 data = SubResource("Resource_6ff52")
-payload = SubResource("Resource_ehta6")
+damage = 20.0
+damage_type = 2
+fire_rate = 0.333
 range = 400.0
-base_cooldown = 3.0
+payload = SubResource("Resource_ehta6")
 preferred_targets = 16777203
 metadata/_custom_type_script = "uid://bos0inuhmtwu3"
 

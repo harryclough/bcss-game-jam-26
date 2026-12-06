@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://cxqpp1ncewd18" path="res://audio/streams/deaths/red_heavy_death.tres" id="5_0c56i"]
 [ext_resource type="Script" uid="uid://dawt4nlrfdrbt" path="res://units/_shared/unit_audio_data.gd" id="6_66xf8"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="7_f6yge"]
+[ext_resource type="Resource" uid="uid://34qa6sv0077p" path="res://units/armor/light.tres" id="7_hcmoa"]
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://units/teams/player_team.tres" id="8_pp048"]
 [ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://units/_shared/behaviours/targeting/targeting_behaviour.gd" id="9_0c56i"]
 [ext_resource type="AudioStream" uid="uid://c8k6j3iltbroo" path="res://audio/streams/impacts/red_missile_impact.tres" id="10_gybc1"]
@@ -30,6 +31,7 @@ metadata/_custom_type_script = "uid://dawt4nlrfdrbt"
 script = ExtResource("7_f6yge")
 team = ExtResource("8_pp048")
 max_hp = 60.0
+armor = ExtResource("7_hcmoa")
 classed_as = 1
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
 
@@ -54,7 +56,7 @@ script = ExtResource("14_it8rs")
 data = SubResource("Resource_8pedp")
 damage = 20.0
 damage_type = 4
-fire_rate = 0.35
+fire_rate = 0.333
 range = 80.0
 shield_pen = 1
 payload = SubResource("Resource_5miq6")

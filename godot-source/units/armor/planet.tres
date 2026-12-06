@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Armor" format=3 uid="uid://dda0qabfbfegy"]
+
+[ext_resource type="Script" uid="uid://d0xiyw37jbbib" path="res://units/_shared/armor.gd" id="1_7h4ub"]
+
+[resource]
+script = ExtResource("1_7h4ub")
+_damage_multipliers = Dictionary[int, float]({
+0: 0.5,
+1: 1.0,
+2: 0.5,
+3: 0.5,
+4: 4.0
+})
+metadata/_custom_type_script = "uid://d0xiyw37jbbib"

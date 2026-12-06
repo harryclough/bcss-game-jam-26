@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bq651dodkekh3" path="res://units/_shared/behaviours/movement/orbit_movement.gd" id="2_rd4p3"]
 [ext_resource type="Script" uid="uid://bkbjo3ofthl2r" path="res://units/_shared/unit_data.gd" id="3_002yn"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="4_1cril"]
+[ext_resource type="Resource" uid="uid://b8d8po181pitw" path="res://units/armor/platform.tres" id="4_6kehy"]
 [ext_resource type="Resource" uid="uid://dumopijeb842s" path="res://units/teams/enemy_team.tres" id="5_8pxjf"]
 [ext_resource type="Script" uid="uid://bcfugb5pm1642" path="res://units/_shared/behaviours/targeting/in_range_targeting.gd" id="6_nr3dt"]
 [ext_resource type="Script" uid="uid://cv2fjixmdxhtp" path="res://weapons/weapon.gd" id="7_fsf3y"]
@@ -16,6 +17,7 @@ metadata/_custom_type_script = "uid://bq651dodkekh3"
 script = ExtResource("4_1cril")
 team = ExtResource("5_8pxjf")
 max_hp = 100.0
+armor = ExtResource("4_6kehy")
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
 
 [sub_resource type="Resource" id="Resource_rjssf"]

@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://cxqpp1ncewd18" path="res://audio/streams/deaths/red_heavy_death.tres" id="6_6d018"]
 [ext_resource type="Script" uid="uid://dawt4nlrfdrbt" path="res://units/_shared/unit_audio_data.gd" id="7_so1qm"]
 [ext_resource type="Script" uid="uid://dkcjc4bcva8s5" path="res://units/_shared/target_data.gd" id="8_scgt0"]
+[ext_resource type="Resource" uid="uid://cc33sm6ms4bob" path="res://units/armor/heavy.tres" id="8_xhn7b"]
 [ext_resource type="Resource" uid="uid://dxc0jsquuoipa" path="res://units/teams/player_team.tres" id="9_sir3e"]
 [ext_resource type="Script" uid="uid://cd4nv02oprh8k" path="res://units/_shared/behaviours/targeting/targeting_behaviour.gd" id="10_rr5vo"]
 [ext_resource type="Script" uid="uid://8t7vt1afkrw8" path="res://weapons/payload.gd" id="11_yoxg1"]
@@ -28,10 +29,8 @@ metadata/_custom_type_script = "uid://dawt4nlrfdrbt"
 [sub_resource type="Resource" id="Resource_ur0jk"]
 script = ExtResource("8_scgt0")
 team = ExtResource("9_sir3e")
-max_hp = 300.0
-damage_multipliers = Dictionary[int, float]({
-0: 0.5
-})
+max_hp = 150.0
+armor = ExtResource("8_xhn7b")
 classed_as = 2
 metadata/_custom_type_script = "uid://dkcjc4bcva8s5"
 

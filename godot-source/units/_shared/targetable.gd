@@ -23,7 +23,7 @@ func setup_target_data(target_data: TargetData) -> void:
 	data = target_data
 
 func damage_mult(type: Weapon.DamageType) -> float:
-	return data.damage_multipliers.get(type, 1.0)
+	return data.armor.mult(type) if data.armor else 1.0
 
 func take_damage(amount: float) -> void:
 	if hp <= 0:
