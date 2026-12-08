@@ -24,7 +24,10 @@ func _ready() -> void:
 	var enemies := level_data.enemies
 	# A missing UpgradeSet means no upgrades
 	var player_upgrades: UpgradeSet = player_data.upgrades if player_data.upgrades else UpgradeSet.new()
-	var enemy_upgrades: UpgradeSet = level_data.enemy_upgrades if level_data.enemy_upgrades else UpgradeSet.new()
+	var level_enemy_upgrades: UpgradeSet = level_data.enemy_upgrades if level_data.enemy_upgrades else UpgradeSet.new()
+	# Enemies get the level's own upgrades plus the bonuses granted by the player's upgrades.
+	# Derived here, never stored, so removing a player upgrade also removes its enemy bonus.
+	var enemy_upgrades := level_enemy_upgrades.with_untargeted(player_upgrades.enemy_modifiers())
 
 	var planet := planet_data.spawn(combatants, enemy_upgrades)
 	placer.setup(player_data, player_upgrades, planet, combatants, level_data.budget_override)
