@@ -5,3 +5,8 @@ class_name ShieldData extends Resource
 
 var actual_radius: float
 var index: int
+
+func modified(mods: Array[StatModifier]) -> ShieldData:
+	var copy := duplicate() as ShieldData
+	copy.hp = StatModifier.apply_mods(StatModifier.Stats.HP, hp, mods)
+	return copy

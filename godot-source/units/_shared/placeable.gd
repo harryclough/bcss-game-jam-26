@@ -9,3 +9,9 @@ var current_cost: float
 @export_category("Display (Player only)")
 @export var display_name: String = "Name"
 @export var preview: SpriteFrames = null
+
+func modified(mods: Array[StatModifier]) -> Placeable:
+	var copy := duplicate() as Placeable
+	copy.cost = StatModifier.apply_mods(StatModifier.Stats.COST, copy.cost, mods)
+	copy.size = StatModifier.apply_mods(StatModifier.Stats.SIZE, copy.size, mods)
+	return copy

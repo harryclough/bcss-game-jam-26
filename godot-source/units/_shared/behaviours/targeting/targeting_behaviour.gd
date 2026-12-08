@@ -56,3 +56,7 @@ func find_best() -> Targetable:
 			best_preferred = preferred
 			best_dist_2 = dist_2
 	return best
+
+func modified(_mods: Array[StatModifier]) -> TargetingBehaviour:
+	# No stats yet
+	return duplicate()

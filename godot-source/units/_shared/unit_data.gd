@@ -20,3 +20,11 @@ func spawn(planet: Planet, units_root: Node, position: Vector2, rotation: float)
 	unit.body.rotation = rotation
 	units_root.add_child(unit)
 	return unit
+
+func modified(mods: Array[StatModifier]) -> UnitData:
+	var copy := super(mods) as UnitData
+	copy.target_data = target_data.modified(mods)
+	copy.weapon = weapon.modified(mods)
+	copy.targeting = targeting.modified(mods)
+	copy.movement = movement.modified(mods)
+	return copy

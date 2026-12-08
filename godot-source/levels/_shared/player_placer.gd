@@ -19,8 +19,11 @@ var budget: float
 var cost_increase: float
 
 
-func setup(player_data: PlayerData, planet: Planet, units_root: Node, budget_override: int = -1) -> void:
-	self.placeables = player_data.placeables
+func setup(player_data: PlayerData, upgrades: UpgradeSet, planet: Planet, units_root: Node,
+		budget_override: int = -1) -> void:
+	placeables.clear()
+	for placeable in player_data.placeables:
+		placeables.append(upgrades.apply(placeable))
 	self.planet = planet
 	position = planet.position
 	var indicator_scale := 2.0 * placementRadius / indicatorDiameter
@@ -32,9 +35,6 @@ func setup(player_data: PlayerData, planet: Planet, units_root: Node, budget_ove
 	
 	for placeable in self.placeables:
 		placeable.current_cost = placeable.cost
-	
-	#if placement_radius > 0:
-		#self.placementRadius = placement_radius
 	
 	placement_ui.setup(self)
 

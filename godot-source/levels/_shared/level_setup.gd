@@ -22,10 +22,13 @@ func _ready() -> void:
 	var planet_data := level_data.planet_data
 	var player_data: PlayerData = level_data.player_data if level_data.player_data else default_player
 	var enemies := level_data.enemies
-	
-	var planet := planet_data.spawn(combatants)
-	placer.setup(player_data, planet, combatants, level_data.budget_override)
-	enemies.spawn_all(planet, combatants)
+	# A missing UpgradeSet means no upgrades
+	var player_upgrades: UpgradeSet = player_data.upgrades if player_data.upgrades else UpgradeSet.new()
+	var enemy_upgrades: UpgradeSet = level_data.enemy_upgrades if level_data.enemy_upgrades else UpgradeSet.new()
+
+	var planet := planet_data.spawn(combatants, enemy_upgrades)
+	placer.setup(player_data, player_upgrades, planet, combatants, level_data.budget_override)
+	enemies.spawn_all(planet, combatants, enemy_upgrades)
 	
 	menu_node = pause_menu.instantiate() as PauseMenu
 	add_child(menu_node)

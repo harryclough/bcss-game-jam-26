@@ -13,3 +13,7 @@ func move(_delta: float) -> void:
 func _on_state(_state: StringName) -> void:
 	pass
 	
+func modified(mods: Array[StatModifier]) -> MovementBehaviour:
+	var copy := duplicate() as MovementBehaviour
+	copy.speed = StatModifier.apply_mods(StatModifier.Stats.SPEED, speed, mods)
+	return copy

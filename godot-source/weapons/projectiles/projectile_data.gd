@@ -8,6 +8,11 @@ class_name ProjectileData extends Resource
 
 var payload: Payload
 
+func modified(mods: Array[StatModifier]) -> ProjectileData:
+	var copy := duplicate() as ProjectileData
+	copy.speed = StatModifier.apply_mods(StatModifier.Stats.PROJECTILE_SPEED, speed, mods)
+	return copy
+
 func launch(team: TeamData, units_root: Node, position: Vector2, rotation: float,
 		payload: Payload, target: Targetable = null) -> Projectile:
 	var projectile := scene.instantiate() as Projectile

@@ -52,3 +52,13 @@ func fire() -> void:
 
 func _fire() -> void: # Override in subclasses
 	pass
+
+func modified(mods: Array[StatModifier]) -> Weapon:
+	var copy := duplicate() as Weapon
+	copy.damage    = StatModifier.apply_mods(StatModifier.Stats.DAMAGE, damage, mods)
+	copy.fire_rate = StatModifier.apply_mods(StatModifier.Stats.FIRE_RATE, fire_rate, mods)
+	copy.range     = StatModifier.apply_mods(StatModifier.Stats.RANGE, range, mods)
+	# setup() writes damage into the payload, so the copy needs its own
+	if payload:
+		copy.payload = payload.duplicate()
+	return copy

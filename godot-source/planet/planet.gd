@@ -19,7 +19,7 @@ var shields: Array[ShieldData] = []
 var shield_nodes: Array[Node2D] = []
 var shield_armor: Armor
 
-func setup(data: PlanetData, units_root: Node) -> void:
+func setup(data: PlanetData, units_root: Node, upgrades: UpgradeSet) -> void:
 	# Give this planet its own shape so resizing doesn't affect others
 	collision_circle = collision.shape.duplicate() as CircleShape2D
 	collision.shape = collision_circle
@@ -32,6 +32,10 @@ func setup(data: PlanetData, units_root: Node) -> void:
 
 	hurtbox.setup(self)
 	setup_target_data(data.target_data)
+
+	var generator_data: UnitData = null
+	if data.generator_unit:
+		generator_data = upgrades.apply(data.generator_unit) as UnitData
 
 	var shield_radius := radius
 	for i in range(data.shields.size()):
@@ -47,10 +51,10 @@ func setup(data: PlanetData, units_root: Node) -> void:
 		shield.position = position
 		shield.play(Unit.STATE_IDLE)
 		
-		if data.generator_unit:
+		if generator_data:
 			var gen_rad := shield_radius - shield_data.extra_radius + data.generator_radius
 			var pos := position + gen_rad * Vector2.UP
-			var generator := data.generator_unit.spawn(self, units_root, pos, 0)
+			var generator := generator_data.spawn(self, units_root, pos, 0)
 			generator.died.connect(_on_generator_died.bind(shield_data))
 			generator.damaged.connect(func(d: float)->void: take_damage(d / 2.0))
 			shield_broken.connect(func(r: int)->void: if r <= i: _damage_generator(generator))
